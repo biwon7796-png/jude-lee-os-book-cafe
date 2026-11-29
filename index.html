@@ -432,6 +432,10 @@
       margin-bottom: 10px;
       line-height: 1.4;
     }
+
+    .meta-hidden { display: none; }
+    .meta-reveal .meta-hidden { display: block; }
+
     .md-content h1 { font-size: 1.45rem; margin-top: 0; }
     .md-content h2 { font-size: 1.2rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
     .md-content h3 { font-size: 1.03rem; }
@@ -668,6 +672,7 @@
           <p id="readerSub" style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;"></p>
         </div>
         <div class="modal-header-actions">
+          <button class="btn" id="btnToggleMeta" title="문서 뒤쪽 메타데이터 보기/숨기기">📋 메타데이터</button>
           <button class="btn btn-danger" id="btnRemoveFromReader" title="이 연구를 서가에서 빼내기">🗑 서가에서 빼기</button>
           <button class="btn" id="btnCloseReader">닫기 ✕</button>
         </div>
@@ -783,7 +788,10 @@
       ['GREAT_QUESTIONS', 'questions',    '위대한 질문'],
       ['CHRONOLOGY',      'bible',        '성경 · 연대기'],
       ['DAILY_LIFE',      'bible',        '성경 · 생활문화'],
-      ['ATLAS',           'bible',        '성경 아틀라스']
+      ['ATLAS_CITY',      'bible',        '성경 · 고대도시'],
+      ['ATLAS',           'bible',        '성경 아틀라스'],
+      ['ARCHAEOLOGY',     'bible',        '성경 고고학'],
+      ['ANCIENT_TEXT',    'bible',        '고대 근동 원전']
     ];
 
     const KEY_EXTRA = 'jude_cafe_extra_items';
@@ -1107,6 +1115,12 @@
         return `<p>${t.replace(/\n/g, '<br />')}</p>`;
       }).join('\n');
 
+      // 메타데이터 섹션(## 메타데이터... 또는 ## 부록: 문서 관리 및 이관용 메타데이터...)을 뒤로 숨김 처리
+      html = html.replace(
+        /(<h2>(?:메타데이터[^<]*|부록:[^<]*메타데이터[^<]*)<\/h2>[\s\S]*?)(?=<hr \/>|<h2>|$)/g,
+        '<div class="meta-section meta-hidden">$1</div>'
+      );
+
       return html;
     }
 
@@ -1152,9 +1166,19 @@
       memoEl.value = localStorage.getItem('jude_memo_' + item.id) || '';
       document.getElementById('memoStatus').textContent = '자동 저장 준비';
 
+      const contentEl = document.getElementById('readerContent');
+      contentEl.classList.remove('meta-reveal');
+      document.getElementById('btnToggleMeta').textContent = '📋 메타데이터 보기';
       document.getElementById('readerBackdrop').classList.add('open');
       document.querySelector('#readerBackdrop .modal-body').scrollTop = 0;
     }
+
+
+    document.getElementById('btnToggleMeta').onclick = () => {
+      const contentEl = document.getElementById('readerContent');
+      const isShown = contentEl.classList.toggle('meta-reveal');
+      document.getElementById('btnToggleMeta').textContent = isShown ? '📋 메타데이터 숨기기' : '📋 메타데이터 보기';
+    };
 
     document.getElementById('btnRemoveFromReader').onclick = () => {
       if (currentItem) removeBookFromShelf(currentItem);
@@ -1194,7 +1218,7 @@
       const summaryMatch = text.match(/\*\*(?:핵심 요약|핵심 주장|핵심 원리|주요 인문학적 주제)\s*:?\*\*\s*:?\s*(.+)/);
       const summary = summaryMatch ? summaryMatch[1].trim().slice(0, 220) : text.replace(/[#*>`-]/g, '').trim().slice(0, 180);
 
-      const refs = Array.from(new Set(text.match(/\b(?:PHILOSOPHER|LITERATURE|AESTHETICS|ARCHITECTURE|IDEAS|PSYCHOLOGY|SCIENCE|GREAT-BOOKS|CIVILIZATION|MYTHOLOGY|GREAT-QUESTIONS|CHRON)-\d{3}\b/g) || []))
+      const refs = Array.from(new Set(text.match(/\b(?:PHILOSOPHER|LITERATURE|AESTHETICS|ARCHITECTURE|IDEAS|PSYCHOLOGY|SCIENCE|GREAT-BOOKS|CIVILIZATION|MYTHOLOGY|GREAT-QUESTIONS|CHRON|ATLAS-CITY|ARCHAEOLOGY|ANCIENT-TEXT)-\d{3}\b/g) || []))
         .filter(r => r !== id);
 
       return {
