@@ -15,14 +15,16 @@
     :root {
       --bg: #FAF6F0;
       --bg-soft: #F3ECE2;
+      --bg-warm: #EFE5D8;
       --card: #FFFDF9;
       --text: #2C2420;
-      --text-muted: #6E615A;
+      --text-muted: #665850;
       --accent: #6B2737;        /* 버건디 */
       --accent-hover: #531D2A;
-      --camel: #B68D6A;         /* 카멜 */
+      --accent-soft: color-mix(in srgb, #6B2737 8%, transparent);
+      --camel: #A87C56;         /* 카멜 */
       --danger: #9E3434;
-      --border: #E5DACB;
+      --border: #E3D6C5;
       --shadow: 0 8px 28px rgba(44, 36, 32, 0.06);
       --shadow-hover: 0 14px 36px rgba(107, 39, 55, 0.12);
       --code-bg: #F3ECE2;
@@ -30,11 +32,13 @@
     [data-theme="dark"] {
       --bg: #181311;
       --bg-soft: #221B18;
+      --bg-warm: #2B221E;
       --card: #261E1B;
       --text: #F2EAE1;
       --text-muted: #B2A398;
       --accent: #C76D7E;
       --accent-hover: #DF8898;
+      --accent-soft: color-mix(in srgb, #C76D7E 14%, transparent);
       --camel: #C9A686;
       --danger: #DF6B6B;
       --border: #3B302A;
@@ -48,7 +52,7 @@
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.8;
+      line-height: 1.82;
       transition: background-color 0.3s ease, color 0.3s ease;
       min-height: 100vh;
     }
@@ -145,14 +149,12 @@
       color: #FAF6F0;
     }
 
-    /* Main Container */
     main {
       max-width: 1220px;
       margin: 0 auto;
       padding: 34px 22px 80px;
     }
 
-    /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, var(--card) 0%, var(--bg-soft) 100%);
       border: 1px solid var(--border);
@@ -227,7 +229,6 @@
       color: var(--text-muted);
     }
 
-    /* Controls */
     .controls {
       display: flex;
       flex-direction: column;
@@ -274,7 +275,6 @@
       font-weight: 600;
     }
 
-    /* Grid & Cards */
     .shelf-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -381,7 +381,7 @@
       color: var(--text-muted);
     }
 
-    /* Modal */
+    /* 열람실 모달 — 실로암 비문 연구 노트 스타일 위계 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -399,15 +399,15 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       width: 100%;
-      max-width: 920px;
-      max-height: 88vh;
+      max-width: 940px;
+      max-height: 89vh;
       display: flex;
       flex-direction: column;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
       overflow: hidden;
     }
     .modal-header {
-      padding: 20px 26px;
+      padding: 22px 28px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: flex-start;
@@ -423,87 +423,140 @@
       flex-shrink: 0;
     }
     .modal-body {
-      padding: 28px 32px;
+      padding: 30px 36px 36px;
       overflow-y: auto;
       flex: 1;
     }
+    @media (max-width: 640px) {
+      .modal-body { padding: 22px 18px 28px; }
+    }
 
-    /* 메타데이터 숨김/표시 */
+    /* 위계별 타이포그래피 (글뭉치 방지 및 시각적 리듬 확보) */
+    .md-content .doc-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--camel);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .md-content h1 {
+      font-size: 1.52rem;
+      font-weight: 700;
+      line-height: 1.38;
+      margin: 4px 0 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--accent);
+      color: var(--text);
+    }
+    .md-content h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--accent);
+      margin-top: 28px;
+      margin-bottom: 14px;
+      padding: 8px 14px;
+      background: var(--bg-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+    }
+    .md-content h3 {
+      font-size: 1.03rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+      margin-top: 20px;
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--camel);
+    }
+    .md-content p {
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+      line-height: 1.84;
+      color: var(--text);
+    }
+    .md-content ul, .md-content ol {
+      margin: 10px 0 18px 22px;
+    }
+    .md-content li {
+      margin-bottom: 9px;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      padding-left: 4px;
+    }
+    .md-content blockquote {
+      border-left: 4px solid var(--camel);
+      background: var(--bg-soft);
+      padding: 14px 18px;
+      margin: 16px 0;
+      border-radius: 0 12px 12px 0;
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+    }
+    .md-content pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin: 16px 0;
+    }
+    .md-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 20px;
+      font-size: 0.88rem;
+      background: var(--card);
+    }
+    .md-content th, .md-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.65;
+    }
+    .md-content th {
+      background: var(--bg-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .md-content hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+
+    /* 메타데이터 숨김/표시 패널 */
     .meta-panel {
       display: none;
-      margin-top: 24px;
-      padding: 18px 20px;
+      margin-top: 26px;
+      padding: 20px 22px;
       border-radius: 14px;
       background: var(--bg-soft);
       border: 1px solid var(--border);
     }
     .meta-panel.open { display: block; }
     .meta-panel-title {
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--camel);
-      margin-bottom: 10px;
-      font-family: 'Noto Serif KR', serif;
-    }
-
-    .md-content h1, .md-content h2, .md-content h3 {
-      margin-top: 24px;
       margin-bottom: 12px;
-      line-height: 1.42;
-    }
-    .md-content h1 { font-size: 1.48rem; margin-top: 0; }
-    .md-content h2 {
-      font-size: 1.18rem;
-      color: var(--accent);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
-    }
-    .md-content h3 { font-size: 1.04rem; color: var(--text); }
-    .md-content p {
-      margin-bottom: 13px;
-      font-size: 0.96rem;
-      line-height: 1.82;
-    }
-    .md-content ul, .md-content ol {
-      margin: 10px 0 16px 22px;
-    }
-    .md-content li {
-      margin-bottom: 8px;
-      font-size: 0.95rem;
-      line-height: 1.76;
-    }
-    .md-content blockquote {
-      border-left: 3px solid var(--accent);
-      background: var(--bg-soft);
-      padding: 12px 16px;
-      margin: 14px 0;
-      border-radius: 0 10px 10px 0;
       font-family: 'Noto Serif KR', serif;
     }
-    .md-content pre {
-      background: var(--code-bg);
-      padding: 14px;
-      border-radius: 10px;
-      overflow-x: auto;
-      font-size: 0.84rem;
-      margin: 12px 0;
-    }
-    .md-content table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 14px 0;
-      font-size: 0.86rem;
-    }
-    .md-content th, .md-content td {
-      border: 1px solid var(--border);
-      padding: 8px 10px;
-      text-align: left;
-    }
-    .md-content th { background: var(--bg-soft); }
 
     .cross-refs {
-      margin-top: 22px;
-      padding-top: 16px;
+      margin-top: 24px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
     }
     .ref-chip {
@@ -540,7 +593,6 @@
       resize: vertical;
     }
 
-    /* Dropzone */
     .dropzone {
       border: 2px dashed var(--camel);
       border-radius: 14px;
@@ -556,7 +608,6 @@
       background: color-mix(in srgb, var(--accent) 10%, var(--bg-soft));
     }
 
-    /* Removed archive list */
     .removed-item {
       display: flex;
       align-items: center;
@@ -577,7 +628,6 @@
       color: var(--text-muted);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -634,7 +684,7 @@
         <div class="brand-mark">JL</div>
         <div class="brand-text">
           <h1>Jude Lee OS — 캡틴의 인문학 북카페</h1>
-          <p>UI + library.json 분리형 GitHub Pages 확장 도서관</p>
+          <p>실로암 비문 연구 노트 스타일 · UI + library.json 분리형 도서관</p>
         </div>
       </div>
       <div class="header-actions">
@@ -1097,35 +1147,59 @@
     }
 
     // 본문과 메타데이터 분리 (메타데이터는 뒤로 숨김 처리)
-    function splitMainAndMeta(rawMd) {
+    function splitMainAndMeta(rawMd, fallbackItem) {
       let md = (rawMd || '').replace(/\r\n/g, '\n');
 
-      // 첫 번째 줄이 'GREAT_BOOKS_002_플라톤_국가_20261117' 같은 파일명 단독 줄이면 깔끔하게 정리
-      md = md.replace(/^(?:PHILOSOPHER|LITERATURE|AESTHETICS|ARCHITECTURE|IDEAS|PSYCHOLOGY|SCIENCE|GREAT_BOOKS|CIVILIZATION|MYTHOLOGY|GREAT_QUESTIONS|CHRONOLOGY|DAILY_LIFE|ATLAS_CITY|ATLAS|ARCHAEOLOGY|ANCIENT_TEXT)_[A-Za-z0-9_가-힣]+\s*\n+/i, '');
+      // 첫 줄 파일명 코드 배지 추출 후 제목 위계 정돈
+      let kicker = '';
+      const firstLineMatch = md.match(/^(?:#\s*)?([A-Z][A-Z0-9_]+_\d{3}_[^\n]+|[A-Z][A-Z0-9_]+_[가-힣A-Za-z0-9_]+_\d{8})\s*\n+/);
+      if (firstLineMatch) {
+        kicker = firstLineMatch[1].trim();
+        md = md.slice(firstLineMatch[0].length);
+      } else if (fallbackItem && fallbackItem.id) {
+        kicker = `${fallbackItem.id} · ${fallbackItem.categoryLabel || ''}`;
+      }
 
-      // '메타데이터 (Notion 이관용 구조화)' 또는 '## 메타데이터...' 블록 분리
-      const metaHeaderRegex = /(?:^|\n)(?:#{1,3}\s*)?(?:부록:\s*문서 관리 및 이관용\s*)?메타데이터(?:\s*\([^)]*\))?[^\n]*\n([\s\S]*?)(?=\n---(?:\n|$)|\n#{1,3}\s+1\.\s+|\n##\s+(?:5분|원전|작품|연구|사상|건축|발견)[^\n]*\n|$)/;
-      const m = md.match(metaHeaderRegex);
+      // '메타데이터 (Notion 이관용 구조화)' 또는 '## 부록: 문서 관리 및 이관용 메타데이터' 분리
+      const metaRegex = /(?:^|\n)(?:#{1,4}\s*)?(?:부록:\s*문서 관리 및 이관용\s*)?메타데이터(?:\s*\([^)]*\))?[^\n]*\n([\s\S]*?)(?=\n---(?:\n|$)|\n#{1,4}\s+1\.\s+|\n#{1,4}\s+(?:5분|원전|작품|연구|사상|건축|발견)[^\n]*\n|$)/;
+      const m = md.match(metaRegex);
+      let metaText = '';
       if (m) {
-        const metaText = m[1].trim();
-        const mainText = (md.slice(0, m.index) + md.slice(m.index + m[0].length))
+        metaText = m[1].trim();
+        md = (md.slice(0, m.index) + md.slice(m.index + m[0].length))
           .replace(/^\s*---\s*\n+/, '')
           .replace(/\n{3,}/g, '\n\n')
           .trim();
-        return { mainMd: mainText || md, metaMd: metaText };
       }
-      return { mainMd: md, metaMd: '' };
+
+      // 첫 번째 H1이 없으면 보기 좋은 문서 H1 제목 부여
+      if (!/^#\s+/m.test(md) && fallbackItem && fallbackItem.title) {
+        md = `# ${fallbackItem.title}\n\n` + md;
+      }
+
+      return { kicker, mainMd: md, metaMd: metaText };
     }
 
-    // 문단/줄바꿈/리스트/표/인용문 마크다운 렌더러 (글뭉치 방지)
-    function renderMarkdown(md) {
+    // 실로암 비문 노트 스타일의 제목 위계 및 가독성 렌더러
+    function renderMarkdown(md, kicker = '') {
       if (!md) return '';
       let src = md.replace(/\r\n/g, '\n');
 
-      // 빈 줄 없이 이어지는 메타/항목 라벨 라인('원전 제목:', '저자:', '핵심 개념:' 등) 앞에 줄바꿈 확보
-      src = src.replace(/([^\n])\n((?:연구 ID|원전 제목|저자|시대|지역 및 문화권|주요 철학 분야|핵심 개념|논증 구조|사용한 원전 판본|관련 인문학 자산|참고문헌|검증 상태)\s*:)/g, '$1\n\n$2');
+      // 빈 줄 없이 이어지는 라벨('원전 제목:', '저자:', '핵심 개념:' 등) 앞에 줄바꿈 확보
+      src = src.replace(/([^\n])\n((?:연구 ID|원전 제목|저자|시대|지역 및 문화권|주요 철학 분야|핵심 개념|논증 구조|사용한 원전 판본|관련 인문학 자산|참고문헌|검증 상태|문명 및 문화권 명칭|지리적 범위|주요 도시|관련 역사 인물|핵심 문화적 특징|주요 유적과 유물|관련 철학·예술·문학|지도 및 이미지 출처)\s*:)/g, '$1\n\n$2');
+
+      // #### / ### / ## / # 계층 정리 (실로암 비문 스타일: 1. ... -> H2, 세부 주제 -> H3)
+      src = src.replace(/^####\s+(.+)$/gm, '<h3>$1</h3>');
+      src = src.replace(/^###\s+(.+)$/gm, '<h2>$1</h2>');
+      src = src.replace(/^##\s+(.+)$/gm, '<h2>$1</h2>');
+      src = src.replace(/^#\s+(.+)$/gm, '<h1>$1</h1>');
 
       let html = escapeHtml(src);
+
+      // escapeHtml 이후 태그 복원
+      html = html.replace(/&lt;h1&gt;([\s\S]*?)&lt;\/h1&gt;/g, '<h1>$1</h1>');
+      html = html.replace(/&lt;h2&gt;([\s\S]*?)&lt;\/h2&gt;/g, '<h2>$1</h2>');
+      html = html.replace(/&lt;h3&gt;([\s\S]*?)&lt;\/h3&gt;/g, '<h3>$1</h3>');
 
       // 코드 블록
       html = html.replace(/```[\s\S]*?```/g, m => {
@@ -1148,26 +1222,21 @@
       // 인용구
       html = html.replace(/^&gt;\s?(.*)$/gm, '<blockquote>$1</blockquote>');
 
-      // 제목
-      html = html.replace(/^###\s+(.*)$/gm, '<h3>$1</h3>');
-      html = html.replace(/^##\s+(.*)$/gm, '<h2>$1</h2>');
-      html = html.replace(/^#\s+(.*)$/gm, '<h1>$1</h1>');
-
       // 구분선
-      html = html.replace(/^---$/gm, '<hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />');
+      html = html.replace(/^---$/gm, '<hr />');
 
       // 강조 및 인라인 코드
       html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
       html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
       html = html.replace(/`([^`]+)`/g, '<code style="background:var(--code-bg);padding:2px 6px;border-radius:5px;font-size:0.86em;">$1</code>');
 
-      // 글머리 기호(*, -) 및 번호 목록(1.)을 각각 개별 문단/항목으로 분리
+      // 목록
       html = html.replace(/^\s*[-*]\s+(.*)$/gm, '<li>$1</li>');
       html = html.replace(/^\s*\d+\.\s+(.*)$/gm, '<li class="ol-item">$1</li>');
       html = html.replace(/(<li class="ol-item">.*<\/li>\n?)+/g, m => `<ol>${m.replace(/ class="ol-item"/g, '')}</ol>`);
       html = html.replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`);
 
-      // 문단 단위로 나누되, 한 문단 안에서도 단일 줄바꿈은 <br />로 살려 글뭉치를 막음
+      // 문단 분리 (단일 줄바꿈도 <br />로 살려 글뭉치 방지)
       html = html.split(/\n{2,}/).map(chunk => {
         const t = chunk.trim();
         if (!t) return '';
@@ -1175,7 +1244,8 @@
         return `<p>${t.replace(/\n+/g, '<br />')}</p>`;
       }).join('\n');
 
-      return html;
+      const kickerHtml = kicker ? `<div class="doc-kicker">${escapeHtml(kicker)}</div>\n` : '';
+      return kickerHtml + html;
     }
 
     function escapeHtml(str) {
@@ -1193,8 +1263,8 @@
       document.getElementById('readerTitle').textContent = item.title;
       document.getElementById('readerSub').textContent = `${item.subtitle || ''} · ${item.period || ''}`;
 
-      const { mainMd, metaMd } = splitMainAndMeta(item.content || item.summary);
-      document.getElementById('readerContent').innerHTML = renderMarkdown(mainMd);
+      const { kicker, mainMd, metaMd } = splitMainAndMeta(item.content || item.summary, item);
+      document.getElementById('readerContent').innerHTML = renderMarkdown(mainMd, kicker);
 
       const metaBtn = document.getElementById('btnToggleMeta');
       const metaPanel = document.getElementById('readerMetaPanel');
