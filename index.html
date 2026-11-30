@@ -184,23 +184,6 @@
 
       <!-- 우측 유틸리티 버튼 -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <!-- 서가에 새 책 꽂기 -->
-        <button id="openAddBookBtn" type="button"
-                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border transition hover:opacity-90"
-                style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary);">
-          <span>＋</span>
-          <span class="hidden md:inline">책 꽂기</span>
-        </button>
-
-        <!-- library.json 내보내기 -->
-        <button id="exportLibraryJsonBtn" type="button"
-                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border transition hover:opacity-90"
-                style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary);"
-                title="현재 서가 구성을 library.json으로 내려받기">
-          <span>⬇</span>
-          <span class="hidden lg:inline">JSON</span>
-        </button>
-
         <!-- 내 독서 노트 / 북마크 서랍 버튼 -->
         <button id="openDrawerBtn" type="button"
                 class="relative inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border transition hover:opacity-90"
@@ -555,38 +538,6 @@
         </button>
       </div>
     </aside>
-  </div>
-
-
-  <!-- 새 책 꽂기 모달 -->
-  <div id="addBookModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-    <div class="surface-card rounded-3xl w-full max-w-xl p-6 sm:p-7 fade-in" style="background-color: var(--bg-card);">
-      <div class="flex items-center justify-between pb-4 mb-5 border-b" style="border-color: var(--border-soft);">
-        <div>
-          <p class="text-[11px] uppercase tracking-wider font-medium" style="color: var(--accent-camel);">Add to Book Café</p>
-          <h2 class="font-editorial text-xl font-bold">서가에 새 책 꽂기</h2>
-        </div>
-        <button id="closeAddBookBtn" type="button" class="w-8 h-8 rounded-xl border flex items-center justify-center" style="border-color: var(--border-strong);">✕</button>
-      </div>
-      <div class="space-y-4">
-        <div class="surface-subtle rounded-2xl p-4 text-center">
-          <p class="text-xs sm:text-sm font-medium mb-2">.md 파일 또는 library.json 파일을 선택해 서가에 꽂아 보세요</p>
-          <input id="mdFileInput" type="file" accept=".md,.txt,.json" multiple class="hidden" />
-          <button id="pickMdFileBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold" style="background-color: var(--accent-burgundy); color: #FAF6F0;">파일 선택하기</button>
-        </div>
-        <div>
-          <label class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">제목</label>
-          <input id="newBookTitle" type="text" placeholder="예: 고대 도시: 에베소" class="w-full px-3.5 py-2 rounded-xl text-sm border" style="background-color: var(--bg-input); border-color: var(--border-strong); color: var(--text-primary);" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">한 줄 요약 또는 본문</label>
-          <textarea id="newBookBody" rows="4" placeholder="교양 노트로 꽂을 내용을 입력하세요..." class="w-full px-3.5 py-2.5 rounded-xl text-sm border" style="background-color: var(--bg-input); border-color: var(--border-strong); color: var(--text-primary);"></textarea>
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button id="saveNewBookBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold" style="background-color: var(--accent-sage); color: #FAF6F0;">서가에 꽂기</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- 토스트 알림 -->
@@ -1169,64 +1120,7 @@
           '역사적 맥락을 무시하고 현대의 잣대로 과거를 단죄하지도, 반대로 과거의 고통을 미화하지도 않는 균형 잡힌 시선은 어떻게 기를 수 있을까?'
         ]
       }
-    
-,
-      {
-        id: 'ATLAS-CITY-014',
-        category: '성경 연구',
-        title: '고대 도시: 게셀 (Gezer)',
-        subtitle: '해안 평야와 예루살렘 산지를 잇는 쉐펠라 북부의 고대 관문 성읍',
-        period: '청동기 시대 ~ 헬레니즘 시대 · 텔 게제르',
-        summary: '지중해 연안로와 예루살렘 산지 계곡 통로가 만나는 길목에서 가나안·이집트·이스라엘·헬레니즘 시대의 층위와 고대 농업 달력을 품은 관문 성읍.',
-        keywords: ['쉐펠라 관문', '거석 열주', '게셀 달력', '솔로몬 요새', '텔 게제르'],
-        quote: {
-          text: '해안과 산지가 만나는 길목에 자리한 도시는 언제나 교역과 변화, 그리고 시대의 긴장이 교차하는 자리였다.',
-          author: '성경 아틀라스 · 게셀(Gezer) 탐색 노트'
-        },
-        travel: '텔 게제르는 지중해 연안 평야에서 예루살렘 중앙 산지로 오가는 길목의 쉐펠라 북단 구릉에 자리합니다. 여러 세력이 오가는 교통의 요충지였기 때문에 중기 청동기의 거석 열주, 철기 시대의 방어 유구, 농사 주기를 기록한 게셀 달력, 헬레니즘 경계 비문 등 다층적인 흔적이 쌓였습니다.',
-        concepts: [
-          '쉐펠라 북부 관문: 해안 간선로와 산지 계곡 통로가 만나는 전략적 길목',
-          '중기 청동기 거석 열주: 고대 가나안 의례·기념 공간을 보여 주는 대표 유구',
-          '게셀 달력: 파종·수확·과일 수확 등 농경 작업 순서로 계절의 흐름을 담은 고대 명문',
-          '성경 본문과 고고학의 대화: 여호수아·열왕기상 기록과 층위·유물을 구분해 살피는 시선'
-        ],
-        works: '여호수아 10·12·16장, 열왕기상 9:15–17, 맥알리스터·데버·울프·오티즈 발굴 보고',
-        debate: '철기 시대 성문·성벽 유구의 층위 편년 논쟁과 문헌 기록·물질문화의 해석 경계.',
-        connections: ['ATLAS-012', 'CHRONOLOGY-014', 'DAILY-LIFE-014'],
-        questions: [
-          '해안과 산지가 만나는 길목의 도시처럼, 교차로에 선 공간이 공동체에 주는 기회와 과제는 무엇인가?',
-          '오래된 유물과 성경의 지명을 함께 읽을 때, 우리가 놓치지 말아야 할 균형 감각은 무엇일까?',
-          '내 삶의 일상에서도 여러 길이 만나는 자리에서 신중하게 선택해야 할 기준은 무엇인가?'
-        ]
-      },
-      {
-        id: 'ANCIENT-TEXT-015',
-        category: '성경 연구',
-        title: '실로암 터널 비문',
-        subtitle: '기원전 8세기 말 예루살렘 암반 수로 관통의 순간을 담은 고대 히브리어 금석문',
-        period: 'c. 701 BCE 직전 · 예루살렘',
-        summary: '기혼 샘에서 실로암 못까지 533m 암반을 양쪽에서 뚫어 한가운데서 만난 석공들의 극적인 순간을 고대 히브리어로 새긴 금석문.',
-        keywords: ['실로암 터널', '기혼 샘', '고대 히브리어', '히스기야 수로', '금석문'],
-        quote: {
-          text: '양쪽에서 뚫고 들어오던 두 손길이 마침내 서로의 소리를 듣고 맞닿았을 때, 물길이 열렸다.',
-          author: '실로암 터널 비문 · 고대 히브리어 금석문 맥락'
-        },
-        travel: '기원전 8세기 말 예루살렘에서는 성 밖 기혼 샘의 물을 성 안 실로암 못으로 끌어들이기 위해 단단한 석회암 암반 아래로 긴 수로를 뚫었습니다. 왕의 거창한 승전 선언 대신, 양쪽에서 파 들어오던 두 작업반이 서로의 소리를 들으며 마침내 관통한 현장의 순간을 남긴 이 비문은 고대 기술과 사람의 숨결을 가까이 느끼게 합니다.',
-        concepts: [
-          '양방향 암반 굴착: 기혼 샘과 실로암 못을 잇는 약 533m 지하 수로 토목 사업',
-          '현장의 숨결: 왕의 업적 찬양보다 굴착이 관통되던 순간을 전하는 고대 히브리어 금석문',
-          '문헌과 유물의 대조: 열왕기하 20:20·역대하 32:30의 기록과 실제 수로 유구의 만남'
-        ],
-        works: '열왕기하 20:20, 역대하 32:30, 실로암 터널 비문(이스탄불 고고학 박물관 소장 · 현장 복제판)',
-        debate: '수로 굴착 공법과 시공 단계, 성경 기록과의 세부 연대·층위 대조 연구.',
-        connections: ['ATLAS-012', 'CHRONOLOGY-014', 'ATLAS-CITY-014'],
-        questions: [
-          '거대한 역사 기록 속에서 이름 없는 현장의 숨결이 남긴 울림은 우리에게 무엇을 말해 주는가?',
-          '어둠 속에서 서로의 소리를 들으며 한 지점에서 만났다는 이야기는 협력과 신뢰에 대해 무엇을 비추는가?',
-          '오래된 돌에 새겨진 짧은 글귀를 읽으며 오늘 나에게 남는 여운은 무엇인가?'
-        ]
-      }
-];
+    ];
 
     // ============================================================
     // 상태 관리 (localStorage 연동)
@@ -1759,150 +1653,6 @@
           else closeDrawer();
         }
       });
-
-    // 서가에서 책 빼기 & 새 책 꽂기 & library.json 연동
-    const REMOVED_KEY = 'jude_os_bookcafe_removed_ids';
-    const CUSTOM_BOOKS_KEY = 'jude_os_bookcafe_custom_books';
-    let removedIds = JSON.parse(localStorage.getItem(REMOVED_KEY) || '[]');
-    let customBooks = JSON.parse(localStorage.getItem(CUSTOM_BOOKS_KEY) || '[]');
-
-    function getActiveStudies() {
-      const merged = [...STUDIES, ...customBooks];
-      const map = new Map();
-      merged.forEach(item => {
-        if (!removedIds.includes(item.id)) map.set(item.id, item);
-      });
-      return Array.from(map.values());
-    }
-
-    function removeStudyFromShelf(id) {
-      const target = getActiveStudies().find(s => s.id === id);
-      if (!target) return;
-      if (!confirm(`「${target.title}」 서가를 서가에서 빼낼까요?`)) return;
-      customBooks = customBooks.filter(s => s.id !== id);
-      localStorage.setItem(CUSTOM_BOOKS_KEY, JSON.stringify(customBooks));
-      if (!removedIds.includes(id)) {
-        removedIds.push(id);
-        localStorage.setItem(REMOVED_KEY, JSON.stringify(removedIds));
-      }
-      closeModal();
-      refreshBookCafeUI();
-      showToast(`「${target.title}」을(를) 서가에서 빼냈습니다.`);
-    }
-
-    function refreshBookCafeUI() {
-      const active = getActiveStudies();
-      const first = active[0] || STUDIES[0];
-      renderFeatured(first.id);
-      renderCategoryTabs();
-      renderCards();
-      updateDrawerBadge();
-    }
-
-    // 기존 STUDIES 참조를 getActiveStudies()로 감싸는 패치
-    (function patchBookCafe() {
-      const origGetFiltered = window.getFilteredStudies;
-      window.getFilteredStudies = function() {
-        const q = state.searchQuery.trim().toLowerCase();
-        return getActiveStudies().filter(s => {
-          if (state.activeCategory !== '전체' && s.category !== state.activeCategory) return false;
-          if (state.bookmarksOnly && !state.bookmarks.includes(s.id)) return false;
-          if (!q) return true;
-          return [s.id, s.category, s.title, s.subtitle, s.period, s.summary, s.travel, s.works, s.debate, ...(s.keywords || []), ...(s.concepts || [])]
-            .join(' ').toLowerCase().includes(q);
-        });
-      };
-
-      const origOpenModal = window.openModal;
-      window.openModal = function(id) {
-        const found = getActiveStudies().find(s => s.id === id);
-        if (!found) { showToast('해당 서가는 현재 서가에 없습니다.'); return; }
-        if (!STUDIES.some(s => s.id === id)) STUDIES.push(found);
-        return origOpenModal(id);
-      };
-
-      const addModal = document.getElementById('addBookModal');
-      document.getElementById('openAddBookBtn').addEventListener('click', () => {
-        addModal.classList.remove('hidden'); addModal.classList.add('flex');
-      });
-      document.getElementById('closeAddBookBtn').addEventListener('click', () => {
-        addModal.classList.add('hidden'); addModal.classList.remove('flex');
-      });
-      addModal.addEventListener('click', e => {
-        if (e.target.id === 'addBookModal') { addModal.classList.add('hidden'); addModal.classList.remove('flex'); }
-      });
-
-      document.getElementById('pickMdFileBtn').addEventListener('click', () => document.getElementById('mdFileInput').click());
-      document.getElementById('mdFileInput').addEventListener('change', async e => {
-        for (const file of e.target.files) {
-          const text = await file.text();
-          const title = file.name.replace(/\.(md|txt|json)$/i, '').replace(/_/g, ' ');
-          const id = `CAFE-${Date.now().toString().slice(-4)}`;
-          removedIds = removedIds.filter(x => x !== id);
-          localStorage.setItem(REMOVED_KEY, JSON.stringify(removedIds));
-          customBooks.push({
-            id, category: '사상사', title, subtitle: '서가에 새로 꽂은 교양 노트',
-            period: new Date().toISOString().slice(0, 10),
-            summary: text.replace(/[#*>`-]/g, '').trim().slice(0, 140) || title,
-            keywords: ['북카페', '교양탐색'],
-            quote: null,
-            travel: text.replace(/^#.*
-+/, '').slice(0, 600) || title,
-            concepts: ['핵심 맥락 이해', '일상 속 사유 연결'],
-            works: file.name, debate: '개인 교양 탐색 기록',
-            connections: [], questions: [`「${title}」을(를) 읽으며 오늘 떠오른 생각은 무엇인가?`]
-          });
-        }
-        localStorage.setItem(CUSTOM_BOOKS_KEY, JSON.stringify(customBooks));
-        addModal.classList.add('hidden'); addModal.classList.remove('flex');
-        refreshBookCafeUI();
-        showToast('새 책이 서가에 꽂혔습니다.');
-      });
-
-      document.getElementById('saveNewBookBtn').addEventListener('click', () => {
-        const title = document.getElementById('newBookTitle').value.trim();
-        const body = document.getElementById('newBookBody').value.trim();
-        if (!title && !body) { showToast('제목이나 내용을 입력해 주세요.'); return; }
-        const finalTitle = title || '새 교양 노트';
-        const id = `CAFE-${Date.now().toString().slice(-4)}`;
-        customBooks.push({
-          id, category: '사상사', title: finalTitle, subtitle: '서가에 새로 꽂은 교양 노트',
-          period: new Date().toISOString().slice(0, 10),
-          summary: (body || finalTitle).slice(0, 140),
-          keywords: ['북카페', '사유노트'],
-          quote: null, travel: body || finalTitle,
-          concepts: ['핵심 주제 탐색'], works: '개인 북카페 노트', debate: '교양 탐색',
-          connections: [], questions: [`「${finalTitle}」에서 가장 마음에 남은 문장은 무엇인가?`]
-        });
-        localStorage.setItem(CUSTOM_BOOKS_KEY, JSON.stringify(customBooks));
-        document.getElementById('newBookTitle').value = '';
-        document.getElementById('newBookBody').value = '';
-        addModal.classList.add('hidden'); addModal.classList.remove('flex');
-        refreshBookCafeUI();
-        showToast(`「${finalTitle}」을(를) 서가에 꽂았습니다.`);
-      });
-
-      document.getElementById('modalRemoveBookBtn').addEventListener('click', () => {
-        if (state.activeModalId) removeStudyFromShelf(state.activeModalId);
-      });
-
-      document.getElementById('exportLibraryJsonBtn').addEventListener('click', () => {
-        const items = getActiveStudies();
-        const blob = new Blob([JSON.stringify({
-          libraryName: 'Jude Lee OS — 캡틴의 인문학 북카페',
-          updatedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
-          totalCount: items.length,
-          items
-        }, null, 2)], { type: 'application/json;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = 'library.json'; a.click(); URL.revokeObjectURL(url);
-        showToast('library.json 파일을 내려받았습니다.');
-      });
-
-      refreshBookCafeUI();
-    })();
-
     });
   </script>
 </body>
