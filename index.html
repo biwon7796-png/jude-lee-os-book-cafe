@@ -1,828 +1,1909 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-theme="day">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jude Lee OS — 캡틴의 인문학 북카페</title>
-  <meta name="description" content="여유로운 북카페 서재에서 만나는 인문·과학·고전·역사 교양 탐색 도서관" />
+  <!-- Google Fonts: Gowun Batang, Noto Serif KR, Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Gowun Batang"', '"Noto Serif KR"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #FAF6F0;
-      --bg-soft: #F3ECE2;
-      --card: #FFFDF9;
-      --text: #2B231F;
-      --text-muted: #685A52;
-      --accent: #6B2737;        /* 버건디 */
-      --accent-hover: #521C29;
-      --camel: #B0845E;         /* 카멜 */
-      --danger: #9E3434;
-      --border: #E5D8C7;
-      --shadow: 0 8px 28px rgba(43, 35, 31, 0.05);
-      --shadow-hover: 0 14px 34px rgba(107, 39, 55, 0.11);
-      --code-bg: #F3ECE2;
-    }
-    [data-theme="dark"] {
-      --bg: #181311;
-      --bg-soft: #221B18;
-      --card: #261E1B;
-      --text: #F2EAE1;
-      --text-muted: #B2A398;
-      --accent: #C76D7E;
-      --accent-hover: #DF8898;
-      --camel: #C9A686;
-      --danger: #DF6B6B;
-      --border: #3B302A;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.5);
-      --code-bg: #1E1714;
+    /* ============================================================
+       디자인 토큰: 따스한 낮(크림 페이퍼) & 아늑한 밤 램프(다크 월넛)
+       (머스타드 옐로우 계열 미사용)
+       ============================================================ */
+    :root,
+    [data-theme="day"] {
+      --bg-page: #FAF6F0;
+      --bg-subtle: #F3ECE2;
+      --bg-card: #FFFDF9;
+      --bg-elevated: #FFFFFF;
+      --bg-input: #FFFFFF;
+      --text-primary: #2C221E;
+      --text-secondary: #5C4B42;
+      --text-muted: #857266;
+      --border-soft: #E5D9CA;
+      --border-strong: #D4C3AE;
+      --accent-burgundy: #7A2635;
+      --accent-burgundy-soft: #F6E9EC;
+      --accent-camel: #B07D56;
+      --accent-camel-soft: #F4EAE1;
+      --accent-navy: #243B53;
+      --accent-navy-soft: #E8EEF4;
+      --accent-sage: #3D5A4C;
+      --accent-sage-soft: #E8F0EC;
+      --shadow-card: 0 4px 20px -4px rgba(44, 34, 30, 0.07), 0 2px 6px -2px rgba(44, 34, 30, 0.04);
+      --shadow-hover: 0 12px 28px -6px rgba(44, 34, 30, 0.13), 0 4px 10px -3px rgba(44, 34, 30, 0.06);
+      --paper-grain: radial-gradient(rgba(122, 38, 53, 0.025) 1px, transparent 0);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [data-theme="night"] {
+      --bg-page: #181310;
+      --bg-subtle: #221B17;
+      --bg-card: #251E19;
+      --bg-elevated: #2D251F;
+      --bg-input: #1E1814;
+      --text-primary: #F2E9DC;
+      --text-secondary: #CBBBA7;
+      --text-muted: #988675;
+      --border-soft: #3B3028;
+      --border-strong: #514237;
+      --accent-burgundy: #C96A7A;
+      --accent-burgundy-soft: rgba(122, 38, 53, 0.32);
+      --accent-camel: #D19F78;
+      --accent-camel-soft: rgba(176, 125, 86, 0.22);
+      --accent-navy: #8BAFD0;
+      --accent-navy-soft: rgba(36, 59, 83, 0.45);
+      --accent-sage: #8BB59F;
+      --accent-sage-soft: rgba(61, 90, 76, 0.35);
+      --shadow-card: 0 6px 24px -4px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 14px 32px -6px rgba(0, 0, 0, 0.65);
+      --paper-grain: radial-gradient(rgba(209, 159, 120, 0.03) 1px, transparent 0);
+    }
+
     body {
-      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.85;
-      transition: background-color 0.3s ease, color 0.3s ease;
-      min-height: 100vh;
+      background-color: var(--bg-page);
+      background-image: var(--paper-grain);
+      background-size: 24px 24px;
+      color: var(--text-primary);
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
-    h1, h2, h3, .serif { font-family: 'Noto Serif KR', Georgia, serif; }
 
-    header {
-      position: sticky;
+    .font-editorial {
+      font-family: "Gowun Batang", "Noto Serif KR", Georgia, serif;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.35s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+    }
+
+    /* 책등 느낌의 좌측 포인트 바 */
+    .book-spine {
+      position: relative;
+      overflow: hidden;
+    }
+    .book-spine::before {
+      content: "";
+      position: absolute;
+      left: 0;
       top: 0;
-      z-index: 40;
-      background: color-mix(in srgb, var(--bg) 92%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .header-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 14px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: var(--accent); color: #FAF6F0;
-      display: grid; place-items: center;
-      font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 1.05rem;
-    }
-    .brand-text h1 { font-size: 1.1rem; font-weight: 700; }
-    .brand-text p { font-size: 0.78rem; color: var(--text-muted); }
-
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #FAF6F0; }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FAF6F0; }
-    .btn-danger { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); color: var(--danger); background: var(--card); }
-    .btn-danger:hover { background: var(--danger); border-color: var(--danger); color: #FAF6F0; }
-
-    main { max-width: 1180px; margin: 0 auto; padding: 34px 22px 80px; }
-
-    .hero {
-      background: linear-gradient(135deg, var(--card) 0%, var(--bg-soft) 100%);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 34px 32px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 28px;
-      align-items: center;
-      margin-bottom: 28px;
-    }
-    @media (max-width: 840px) { .hero { grid-template-columns: 1fr; padding: 26px 20px; } }
-    .hero-eyebrow { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 10px; }
-    .hero h2 { font-size: 1.8rem; line-height: 1.38; margin-bottom: 12px; }
-    .hero p { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 18px; }
-    .stats-row { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.84rem; color: var(--text-muted); }
-    .stats-row strong { color: var(--text); }
-
-    .daily-cup {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--camel);
-      border-radius: 16px;
-      padding: 20px 22px;
-    }
-    .daily-cup-label { font-size: 0.76rem; font-weight: 700; color: var(--camel); margin-bottom: 8px; }
-    .daily-cup-question { font-family: 'Noto Serif KR', serif; font-size: 0.98rem; line-height: 1.68; margin-bottom: 12px; }
-    .daily-cup-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: var(--text-muted); }
-
-    .controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
-    .search-input {
-      width: 100%; padding: 12px 16px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.94rem; outline: none;
-    }
-    .search-input:focus { border-color: var(--accent); }
-    .category-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill {
-      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text-muted); font-size: 0.82rem; cursor: pointer; transition: all 0.2s ease;
-    }
-    .pill:hover { border-color: var(--accent); color: var(--accent); }
-    .pill.active { background: var(--accent); border-color: var(--accent); color: #FAF6F0; font-weight: 600; }
-
-    .shelf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
-    .book-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
-      box-shadow: var(--shadow); cursor: pointer; transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
-    }
-    .book-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--card-accent, var(--accent)); }
-    .book-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--camel); }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-    .card-top-right { display: flex; align-items: center; gap: 8px; }
-    .card-remove-btn {
-      width: 24px; height: 24px; border-radius: 6px; border: 1px solid transparent;
-      background: transparent; color: var(--text-muted); font-size: 0.78rem; cursor: pointer;
-      display: grid; place-items: center; opacity: 0.45; transition: all 0.18s ease;
-    }
-    .book-card:hover .card-remove-btn { opacity: 1; }
-    .card-remove-btn:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); border-color: color-mix(in srgb, var(--danger) 40%, transparent); color: var(--danger); }
-    .badge { font-size: 0.74rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--bg-soft); color: var(--accent); border: 1px solid var(--border); }
-    .card-id { font-size: 0.74rem; color: var(--text-muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .book-card h3 { font-size: 1.16rem; line-height: 1.44; margin-bottom: 6px; }
-    .card-sub { font-size: 0.82rem; color: var(--camel); margin-bottom: 12px; }
-    .card-summary {
-      font-size: 0.89rem; color: var(--text-muted);
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 16px;
-    }
-    .card-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-top: 12px; border-top: 1px dashed var(--border); font-size: 0.78rem; color: var(--text-muted);
+      bottom: 0;
+      width: 5px;
+      background-color: var(--spine-color, #7A2635);
+      opacity: 0.9;
     }
 
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(20, 15, 13, 0.62); backdrop-filter: blur(5px);
-      z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px;
+    /* 스크롤바 정돈 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
-      width: 100%; max-width: 820px; max-height: 88vh; display: flex; flex-direction: column;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32); overflow: hidden;
+    ::-webkit-scrollbar-track {
+      background: var(--bg-subtle);
     }
-    .modal-header {
-      padding: 20px 28px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
-      background: var(--bg-soft); flex-wrap: wrap;
-    }
-    .modal-header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .modal-body { padding: 34px 40px 40px; overflow-y: auto; flex: 1; }
-    @media (max-width: 640px) { .modal-body { padding: 24px 20px 30px; } }
-
-    .cafe-article h1 {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 1.56rem; line-height: 1.4; font-weight: 700;
-      margin-bottom: 18px; color: var(--text);
-    }
-    .cafe-article blockquote {
-      background: var(--bg-soft);
-      border-left: 4px solid var(--accent);
-      border-radius: 0 14px 14px 0;
-      padding: 16px 20px;
-      margin: 0 0 28px;
-      font-family: 'Noto Serif KR', serif;
-      font-size: 0.98rem;
-      line-height: 1.78;
-      color: var(--text);
-    }
-    .cafe-article h2 {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 1.15rem; font-weight: 700; color: var(--accent);
-      margin: 30px 0 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .cafe-article p {
-      margin-bottom: 16px;
-      font-size: 0.97rem;
-      line-height: 1.88;
-      color: var(--text);
-    }
-    .cafe-article ul, .cafe-article ol {
-      margin: 12px 0 22px 20px;
-    }
-    .cafe-article li {
-      margin-bottom: 12px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: color-mix(in srgb, var(--bg-soft) 55%, transparent);
-      border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
-      font-size: 0.95rem;
-      line-height: 1.78;
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
     }
 
-    .meta-panel {
-      display: none; margin-top: 24px; padding: 18px 20px;
-      border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--border);
-      font-size: 0.86rem; color: var(--text-muted);
+    /* 모달·서랍 애니메이션 */
+    .fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
     }
-    .meta-panel.open { display: block; }
-    .meta-panel ul { margin: 8px 0 0 18px; }
-    .meta-panel li { margin-bottom: 6px; }
-
-    .cross-refs { margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--border); }
-    .ref-chip {
-      display: inline-block; margin: 4px 6px 4px 0; padding: 5px 11px; border-radius: 8px;
-      background: var(--bg-soft); border: 1px solid var(--border); color: var(--accent); font-size: 0.8rem; cursor: pointer;
-    }
-    .ref-chip:hover { background: var(--accent); color: #FAF6F0; }
-
-    .memo-box {
-      margin-top: 26px; background: var(--bg-soft); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px 20px;
-    }
-    .memo-box textarea {
-      width: 100%; min-height: 105px; margin-top: 10px; padding: 12px;
-      border-radius: 10px; border: 1px solid var(--border); background: var(--card);
-      color: var(--text); font-family: inherit; font-size: 0.92rem; resize: vertical;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .dropzone {
-      border: 2px dashed var(--camel); border-radius: 14px; padding: 28px 20px;
-      text-align: center; background: var(--bg-soft); cursor: pointer; margin-bottom: 16px;
+    /* 필터 탭 스크롤바 숨김 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-    .dropzone.dragover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg-soft)); }
-    .removed-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); margin-bottom: 10px;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
-    .removed-item-info strong { display: block; font-size: 0.94rem; }
-    .removed-item-info span { font-size: 0.78rem; color: var(--text-muted); }
-
-    .toast {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
-      background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); display: flex; align-items: center; gap: 14px;
-      font-size: 0.86rem; z-index: 200; opacity: 0; pointer-events: none; transition: all 0.25s ease;
-    }
-    .toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
-    .toast button {
-      background: var(--camel); color: #181311; border: none; border-radius: 7px;
-      padding: 5px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-    }
-    .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
-    footer { text-align: center; padding: 26px 20px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-muted); }
   </style>
 </head>
-<body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-mark">JL</div>
-        <div class="brand-text">
-          <h1>Jude Lee OS — 캡틴의 인문학 북카페</h1>
-          <p>여유롭게 거닐며 교양을 쌓는 개인 서재</p>
+<body class="min-h-screen antialiased selection:bg-[#7A2635]/20 selection:text-[#7A2635]">
+
+  <!-- ============================================================
+       상단 북카페 헤더 (Sticky)
+       ============================================================ -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b transition-colors"
+          style="background-color: color-mix(in srgb, var(--bg-page) 88%, transparent); border-color: var(--border-soft);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- 브랜드 로고 -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm"
+             style="background-color: var(--accent-burgundy); color: #FAF6F0;">
+          <!-- 북카페 찻잔 & 책 아이콘 -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <p class="text-[11px] uppercase tracking-[0.18em] font-medium" style="color: var(--accent-camel);">
+            Captain's Humanities Book Café
+          </p>
+          <h1 class="font-editorial text-base sm:text-xl font-bold truncate" style="color: var(--text-primary);">
+            Jude Lee OS — 캡틴의 인문학 북카페
+          </h1>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="btn" id="btnImport">＋ 서가에 책 꽂기</button>
-        <button class="btn" id="btnArchive">📦 빼낸 책 <span id="removedCountBadge">(0)</span></button>
-        <button class="btn" id="btnExportJson">⬇ library.json 내보내기</button>
-        <button class="btn" id="btnTheme">🌙 밤 램프</button>
+
+      <!-- 우측 유틸리티 버튼 -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- 서가에 새 책 꽂기 -->
+        <button id="openAddBookBtn" type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border transition hover:opacity-90"
+                style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary);">
+          <span>＋</span>
+          <span class="hidden md:inline">책 꽂기</span>
+        </button>
+
+        <!-- library.json 내보내기 -->
+        <button id="exportLibraryJsonBtn" type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border transition hover:opacity-90"
+                style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary);"
+                title="현재 서가 구성을 library.json으로 내려받기">
+          <span>⬇</span>
+          <span class="hidden lg:inline">JSON</span>
+        </button>
+
+        <!-- 내 독서 노트 / 북마크 서랍 버튼 -->
+        <button id="openDrawerBtn" type="button"
+                class="relative inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border transition hover:opacity-90"
+                style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary);">
+          <svg class="w-4 h-4" style="color: var(--accent-burgundy);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span class="hidden sm:inline">내 독서 노트</span>
+          <span id="drawerBadgeCount"
+                class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-semibold"
+                style="background-color: var(--accent-burgundy-soft); color: var(--accent-burgundy);">0</span>
+        </button>
+
+        <!-- 낮/밤 램프 모드 토글 -->
+        <button id="themeToggleBtn" type="button" aria-label="낮/밤 램프 모드 전환"
+                class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border transition hover:opacity-90"
+                style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary);">
+          <span id="themeIcon" class="text-base leading-none">🕯️</span>
+          <span id="themeLabel" class="hidden md:inline">밤 램프 모드</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div>
-        <div class="hero-eyebrow">Jude Lee OS Humanities Book Café</div>
-        <h2>한 잔의 커피와 함께 펼치는<br />캡틴의 인문학 교양 서재</h2>
-        <p>
-          복잡한 논문이나 딱딱한 요약 대신, 누구나 편하게 읽고 생각의 결을 넓혀 갈 수 있도록 다듬은 북카페 노트를 모았습니다.
+  <!-- ============================================================
+       히어로 섹션: 북카페 인사 + 추천 서가 + 오늘의 사유 한 잔
+       ============================================================ -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-8">
+    <!-- 상단 감성 인트로 & 아카이브 현황 -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-3"
+             style="background-color: var(--accent-camel-soft); color: var(--accent-camel);">
+          <span>☕</span>
+          <span>PRIVATE ARCHIVE · 12개 연구실 · 총 19편의 인문학 서재</span>
+        </div>
+        <h2 class="font-editorial text-2xl sm:text-4xl font-bold leading-snug mb-3" style="color: var(--text-primary);">
+          철학·문학·예술·건축·과학·성경 역사가<br class="hidden sm:inline" />
+          한 잔의 사유로 만나는 개인 서재
+        </h2>
+        <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+          시대를 가로지르는 19편의 연구 기록을 종이책처럼 천천히 펼쳐 보세요. 각 서가의 교차 링크를 따라가며 질문하고, 나만의 사유 메모를 책상 위에 차곡차곡 쌓아 둘 수 있습니다.
         </p>
-        <div class="stats-row">
-          <span>서가 도서 <strong id="statTotal">0</strong>권</span>
-          <span>교양 분야 <strong id="statCats">0</strong>개</span>
-          <span>정돈 일시 <strong id="statUpdated">-</strong></span>
+      </div>
+
+      <!-- 미니 통계 칩 -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="surface-subtle rounded-2xl px-4 py-3 text-center">
+          <p class="text-[11px]" style="color: var(--text-muted);">수록 연구</p>
+          <p class="font-editorial text-xl font-bold" style="color: var(--accent-burgundy);">19편</p>
+        </div>
+        <div class="surface-subtle rounded-2xl px-4 py-3 text-center">
+          <p class="text-[11px]" style="color: var(--text-muted);">연구 분야</p>
+          <p class="font-editorial text-xl font-bold" style="color: var(--accent-navy);">12개실</p>
+        </div>
+        <div class="surface-subtle rounded-2xl px-4 py-3 text-center">
+          <p class="text-[11px]" style="color: var(--text-muted);">사유 질문</p>
+          <p class="font-editorial text-xl font-bold" style="color: var(--accent-sage);">57개</p>
         </div>
       </div>
-      <div class="daily-cup">
-        <div class="daily-cup-label">☕ 오늘의 사유 한 잔</div>
-        <div class="daily-cup-question" id="dailyQuestion">서재를 불러오는 중입니다...</div>
-        <div class="daily-cup-footer">
-          <span id="dailySource">-</span>
-          <button class="btn" id="btnRandomCup" style="padding: 5px 10px; font-size: 0.78rem;">다른 질문 뽑기</button>
+    </div>
+
+    <!-- 2단 히어로 카드: 오늘의 북카페 추천 서가 & 오늘의 사유 한 잔 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- 오늘의 북카페 추천 서가 -->
+      <div id="featuredCard"
+           class="lg:col-span-7 surface-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between cursor-pointer group relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-40 h-40 rounded-full blur-3xl opacity-20 pointer-events-none"
+             style="background-color: var(--accent-burgundy);"></div>
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full"
+                  style="background-color: var(--accent-burgundy-soft); color: var(--accent-burgundy);">
+              ✨ 오늘의 북카페 추천 서가
+            </span>
+            <button id="shuffleFeaturedBtn" type="button"
+                    class="text-xs px-2.5 py-1 rounded-lg border transition hover:opacity-80"
+                    style="border-color: var(--border-strong); color: var(--text-muted);">
+              다른 서가 추천 ↻
+            </button>
+          </div>
+          <p id="featuredMeta" class="text-xs font-medium mb-1.5" style="color: var(--accent-camel);"></p>
+          <h3 id="featuredTitle" class="font-editorial text-xl sm:text-2xl font-bold mb-2 group-hover:underline decoration-1 underline-offset-4"></h3>
+          <p id="featuredSummary" class="text-sm leading-relaxed line-clamp-3 mb-5" style="color: var(--text-secondary);"></p>
+        </div>
+        <div class="flex items-center justify-between pt-4 border-t" style="border-color: var(--border-soft);">
+          <div id="featuredTags" class="flex flex-wrap gap-1.5"></div>
+          <span class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold shrink-0 ml-3" style="color: var(--accent-burgundy);">
+            서재 펼치기 →
+          </span>
         </div>
       </div>
-    </section>
 
-    <section class="controls">
-      <input type="text" id="searchInput" class="search-input" placeholder="관심 있는 주제, 인물, 개념, 질문을 검색해 보세요..." />
-      <div class="category-pills" id="categoryPills"></div>
-    </section>
+      <!-- 오늘의 사유 한 잔 (랜덤 질문/인용 뽑기) -->
+      <div class="lg:col-span-5 surface-subtle rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full"
+                  style="background-color: var(--accent-sage-soft); color: var(--accent-sage);">
+              🍵 오늘의 사유 한 잔
+            </span>
+            <span id="randomTypeBadge" class="text-[11px] font-medium" style="color: var(--text-muted);">사유 질문</span>
+          </div>
+          <blockquote id="randomQuoteText"
+                      class="font-editorial text-base sm:text-lg leading-relaxed mb-4"
+                      style="color: var(--text-primary);">
+          </blockquote>
+          <p id="randomQuoteSource" class="text-xs font-medium" style="color: var(--accent-camel);"></p>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-5 mt-5 border-t" style="border-color: var(--border-soft);">
+          <button id="drawRandomBtn" type="button"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition hover:opacity-90"
+                  style="background-color: var(--accent-sage); color: #FAF6F0;">
+            <span>새로운 사유 뽑기</span>
+            <span>✦</span>
+          </button>
+          <button id="openRandomSourceBtn" type="button"
+                  class="text-xs sm:text-sm font-medium underline underline-offset-4 hover:opacity-80"
+                  style="color: var(--text-secondary);">
+            해당 서가 읽기
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="shelf-grid" id="shelfGrid"></section>
-    <div class="empty-state" id="emptyState" style="display:none;">
-      검색 조건에 맞는 책이 없습니다. 다른 단어나 서가를 골라 보세요.
+  <!-- ============================================================
+       서가 탐색: 실시간 검색창 + 분야별 필터 탭
+       ============================================================ -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+    <div class="surface-card rounded-2xl p-4 sm:p-5">
+      <!-- 검색바 -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+               style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+          <input id="searchInput" type="text"
+                 placeholder="제목, 철학자·작가, 핵심 개념(예: 언어게임, 모노노아와레, 튜링, 갈릴리)을 검색해 보세요..."
+                 class="w-full pl-10 pr-10 py-2.5 rounded-xl text-sm border focus:outline-none transition"
+                 style="background-color: var(--bg-input); border-color: var(--border-strong); color: var(--text-primary);" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs px-1.5 py-0.5 rounded"
+                  style="color: var(--text-muted);">✕</button>
+        </div>
+        <div class="flex items-center justify-between sm:justify-end gap-3 text-xs shrink-0" style="color: var(--text-muted);">
+          <span id="resultCountLabel">전체 19편의 서가</span>
+          <button id="filterBookmarksOnlyBtn" type="button"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-medium transition"
+                  style="border-color: var(--border-strong); color: var(--text-secondary);">
+            <span>🔖</span>
+            <span>찜한 서가만</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 분야별 필터 탭 -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- JS로 동적 렌더링 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       북카페 큐레이션 카드 그리드
+       ============================================================ -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- JS로 19편 카드 렌더링 -->
+    </div>
+
+    <!-- 검색 결과 없음 안내 -->
+    <div id="emptyState" class="hidden text-center py-20 surface-subtle rounded-3xl mt-4">
+      <p class="text-3xl mb-3">📚</p>
+      <h3 class="font-editorial text-lg font-bold mb-1" style="color: var(--text-primary);">일치하는 서가를 찾지 못했습니다</h3>
+      <p class="text-sm mb-5" style="color: var(--text-secondary);">검색어를 바꾸거나 '전체' 서가 탭을 선택해 보세요.</p>
+      <button id="resetFiltersBtn" type="button"
+              class="px-4 py-2 rounded-xl text-sm font-medium"
+              style="background-color: var(--accent-burgundy); color: #FAF6F0;">
+        모든 서가 보기
+      </button>
     </div>
   </main>
 
-  <footer>
-    Jude Lee OS — Personal Humanities Book Café
+  <!-- ============================================================
+       푸터
+       ============================================================ -->
+  <footer class="border-t py-10 text-center text-xs" style="border-color: var(--border-soft); color: var(--text-muted);">
+    <div class="max-w-7xl mx-auto px-4">
+      <p class="font-editorial text-sm mb-1" style="color: var(--text-secondary);">
+        Jude Lee OS — Captain's Humanities Book Café
+      </p>
+      <p>PRIVATE_CANDIDATE 개인 인문학 연구 아카이브 · 모든 개인 사유 메모는 현재 브라우저에 안전하게 자동 저장됩니다.</p>
+    </div>
   </footer>
 
-  <div class="modal-backdrop" id="readerBackdrop">
-    <div class="modal">
-      <div class="modal-header">
+  <!-- ============================================================
+       몰입형 '서재 열람실' 모달 (상세 보기)
+       ============================================================ -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm">
+    <div class="surface-card rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden fade-in"
+         style="background-color: var(--bg-card);">
+      <!-- 모달 상단 바 -->
+      <div class="px-5 sm:px-8 py-4 border-b flex items-center justify-between gap-3 shrink-0"
+           style="border-color: var(--border-soft); background-color: var(--bg-subtle);">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modalCategoryBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full shrink-0"></span>
+          <span id="modalResearchId" class="text-xs font-mono truncate" style="color: var(--text-muted);"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modalBookmarkBtn" type="button"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition"
+                  style="border-color: var(--border-strong); color: var(--text-primary);">
+            <span id="modalBookmarkIcon">☆</span>
+            <span id="modalBookmarkText">서재 찜하기</span>
+          </button>
+          <button id="closeModalBtn" type="button" aria-label="열람실 닫기"
+                  class="w-8 h-8 rounded-xl flex items-center justify-center border transition hover:opacity-80"
+                  style="border-color: var(--border-strong); color: var(--text-primary);">✕</button>
+        </div>
+      </div>
+
+      <!-- 모달 본문 스크롤 영역 -->
+      <div id="modalScrollBody" class="overflow-y-auto px-5 sm:px-10 py-7 space-y-8">
+        <!-- 제목 & 메타데이터 요약 바 -->
         <div>
-          <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px;">
-            <span class="badge" id="readerBadge">분야</span>
-            <span class="card-id" id="readerId">ID</span>
-            <span class="card-id" id="readerDate">DATE</span>
+          <p id="modalPeriod" class="text-xs sm:text-sm font-medium mb-2" style="color: var(--accent-camel);"></p>
+          <h2 id="modalTitle" class="font-editorial text-2xl sm:text-3xl font-bold leading-snug mb-2"></h2>
+          <p id="modalSubtitle" class="text-sm sm:text-base leading-relaxed mb-4" style="color: var(--text-secondary);"></p>
+          <div id="modalKeywords" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- 대표 인용문 (있을 경우 표시) -->
+        <div id="modalQuoteBox" class="hidden rounded-2xl p-5 border-l-4"
+             style="background-color: var(--bg-subtle); border-left-color: var(--accent-burgundy);">
+          <p id="modalQuoteText" class="font-editorial text-base sm:text-lg leading-relaxed mb-2"></p>
+          <p id="modalQuoteAuthor" class="text-xs font-medium" style="color: var(--text-muted);"></p>
+        </div>
+
+        <!-- ① 5분 핵심 여행 -->
+        <section>
+          <h3 class="font-editorial text-lg font-bold mb-3 flex items-center gap-2" style="color: var(--accent-burgundy);">
+            <span>①</span><span>5분 핵심 여행</span>
+          </h3>
+          <p id="modalTravel" class="text-sm sm:text-[15px] leading-8" style="color: var(--text-primary);"></p>
+        </section>
+
+        <!-- ② 핵심 개념 & 주요 발견 -->
+        <section>
+          <h3 class="font-editorial text-lg font-bold mb-3 flex items-center gap-2" style="color: var(--accent-navy);">
+            <span>②</span><span>핵심 개념 &amp; 주요 발견</span>
+          </h3>
+          <ul id="modalConcepts" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></ul>
+        </section>
+
+        <!-- ③ 대표 원전·작품·학술 쟁점 -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="surface-subtle rounded-2xl p-5">
+            <h4 class="font-editorial text-sm font-bold mb-2" style="color: var(--accent-camel);">📖 대표 원전 · 작품 · 자료</h4>
+            <p id="modalWorks" class="text-sm leading-relaxed" style="color: var(--text-secondary);"></p>
           </div>
-          <h2 class="serif" id="readerTitle" style="font-size:1.32rem;">제목</h2>
-          <p id="readerSub" style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;"></p>
-        </div>
-        <div class="modal-header-actions">
-          <button class="btn" id="btnToggleMeta">📋 메타데이터 보기</button>
-          <button class="btn btn-danger" id="btnRemoveFromReader">🗑 서가에서 빼기</button>
-          <button class="btn" id="btnCloseReader">닫기 ✕</button>
-        </div>
-      </div>
-      <div class="modal-body">
-        <article class="cafe-article" id="readerContent"></article>
-        <div class="meta-panel" id="readerMetaPanel">
-          <strong style="color:var(--camel);">서지 · 관리 메타데이터</strong>
-          <div id="readerMetaBody"></div>
-        </div>
-        <div class="cross-refs" id="readerCrossRefs" style="display:none;">
-          <div style="font-size:0.84rem; font-weight:700; margin-bottom:6px;">🔗 이어서 펼쳐볼 책</div>
-          <div id="crossRefChips"></div>
-        </div>
-        <div class="memo-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <strong class="serif">✍️ 캡틴의 사유 메모장</strong>
-            <div style="display:flex; gap:8px; align-items:center;">
-              <span id="memoStatus" style="font-size:0.78rem; color:var(--text-muted);">자동 저장됨</span>
-              <button class="btn" id="btnExportMemo" style="padding:4px 10px; font-size:0.78rem;">메모 .md 저장</button>
-            </div>
+          <div class="surface-subtle rounded-2xl p-5">
+            <h4 class="font-editorial text-sm font-bold mb-2" style="color: var(--accent-sage);">⚖️ 주요 학술 쟁점 · 현대적 의미</h4>
+            <p id="modalDebate" class="text-sm leading-relaxed" style="color: var(--text-secondary);"></p>
           </div>
-          <textarea id="memoTextarea" placeholder="읽으며 떠오른 생각이나 질문에 대한 나만의 답을 편하게 적어 보세요."></textarea>
-        </div>
-      </div>
-    </div>
-  </div>
+        </section>
 
-  <div class="modal-backdrop" id="importBackdrop">
-    <div class="modal" style="max-width:660px;">
-      <div class="modal-header">
-        <div>
-          <h2 class="serif" style="font-size:1.22rem;">＋ 서가에 새 책 꽂기</h2>
-          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">.md 파일이나 library.json을 끌어다 놓아 바로 추가할 수 있습니다.</p>
-        </div>
-        <button class="btn" id="btnCloseImport">닫기 ✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="dropzone" id="dropzone">
-          <p style="font-weight:600; margin-bottom:6px;">여기로 .md 또는 library.json 파일을 끌어다 놓으세요</p>
-          <input type="file" id="filePicker" multiple accept=".md,.txt,.json" style="display:none;" />
-          <button class="btn btn-primary" id="btnPickFiles">파일 선택하기</button>
-        </div>
-        <input type="text" id="pasteTitle" class="search-input" placeholder="제목 또는 파일명 (예: PHILOSOPHER_015_플라톤_20261201)" style="margin-bottom:8px;" />
-        <textarea id="pasteBody" style="width:100%; min-height:130px; padding:12px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-family:inherit; font-size:0.88rem;" placeholder="연구 본문을 붙여넣으세요..."></textarea>
-        <div style="margin-top:10px; display:flex; justify-content:flex-end;">
-          <button class="btn btn-primary" id="btnAddPaste">서가에 추가하기</button>
-        </div>
-        <p id="importLog" style="margin-top:12px; font-size:0.82rem; color:var(--accent);"></p>
-      </div>
-    </div>
-  </div>
+        <!-- ④ 연결된 서가 (클릭 시 즉시 이동) -->
+        <section>
+          <h3 class="font-editorial text-lg font-bold mb-3 flex items-center gap-2" style="color: var(--accent-sage);">
+            <span>④</span><span>연결된 서가</span>
+            <span class="text-xs font-sans font-normal" style="color: var(--text-muted);">(클릭하면 해당 서재로 바로 이동합니다)</span>
+          </h3>
+          <div id="modalConnections" class="flex flex-wrap gap-2.5"></div>
+        </section>
 
-  <div class="modal-backdrop" id="archiveBackdrop">
-    <div class="modal" style="max-width:660px;">
-      <div class="modal-header">
-        <div>
-          <h2 class="serif" style="font-size:1.22rem;">📦 빼낸 책 보관함</h2>
-          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">빼낸 책을 다시 서가에 꽂거나 보관함을 정리할 수 있습니다.</p>
-        </div>
-        <button class="btn" id="btnCloseArchive">닫기 ✕</button>
-      </div>
-      <div class="modal-body">
-        <div id="archiveList"></div>
-        <div id="archiveActions" style="margin-top:16px; display:none; justify-content:flex-end; gap:8px;">
-          <button class="btn" id="btnRestoreAll">모두 다시 서가에 꽂기</button>
-          <button class="btn btn-danger" id="btnPurgeArchive">보관함 목록 비우기</button>
-        </div>
-      </div>
-    </div>
-  </div>
+        <!-- ⑤ 캡틴의 사유 질문 3개 + 나의 사유 메모장 -->
+        <section class="rounded-2xl p-5 sm:p-6 border" style="background-color: var(--bg-subtle); border-color: var(--border-strong);">
+          <h3 class="font-editorial text-lg font-bold mb-4 flex items-center gap-2" style="color: var(--accent-burgundy);">
+            <span>⑤</span><span>캡틴의 사유 질문 3개</span>
+          </h3>
+          <ol id="modalQuestions" class="space-y-3 mb-6 text-sm leading-relaxed" style="color: var(--text-primary);"></ol>
 
-  <div class="toast" id="toast">
-    <span id="toastMsg">서가에서 빼냈습니다.</span>
-    <button id="btnUndoRemove">되돌리기</button>
-  </div>
-
-  <script>
-    const CATEGORY_COLORS = {
-      philosophy: '#6B2737', literature: '#8C4A32', aesthetics: '#7A3E48',
-      architecture: '#3B5B6B', ideas: '#4B5D4E', psychology: '#6A4C73',
-      science: '#2E5A78', great_books: '#7C4D2B', civilization: '#5E4B3C',
-      mythology: '#6D3B47', questions: '#2C4C5B', bible: '#4D5D53', etc: '#6E615A'
-    };
-    const KEY_EXTRA = 'jude_cafe_extra_items';
-    const KEY_REMOVED_IDS = 'jude_cafe_removed_ids';
-    const KEY_REMOVED_ITEMS = 'jude_cafe_removed_items';
-
-    let libraryData = { libraryName: 'Jude Lee OS — 캡틴의 인문학 북카페', updatedAt: '-', items: [] };
-    let activeCategory = 'all';
-    let currentItem = null;
-    let lastRemovedItem = null;
-    let toastTimer = null;
-
-    function getExtraItems() { return JSON.parse(localStorage.getItem(KEY_EXTRA) || '[]'); }
-    function setExtraItems(arr) { localStorage.setItem(KEY_EXTRA, JSON.stringify(arr)); }
-    function getRemovedIds() { return JSON.parse(localStorage.getItem(KEY_REMOVED_IDS) || '[]'); }
-    function setRemovedIds(arr) { localStorage.setItem(KEY_REMOVED_IDS, JSON.stringify(Array.from(new Set(arr)))); }
-    function getRemovedItems() { return JSON.parse(localStorage.getItem(KEY_REMOVED_ITEMS) || '[]'); }
-    function setRemovedItems(arr) { localStorage.setItem(KEY_REMOVED_ITEMS, JSON.stringify(arr)); }
-
-    async function loadLibrary() {
-      let baseItems = [];
-      try {
-        const res = await fetch('./library.json', { cache: 'no-store' });
-        if (res.ok) {
-          const json = await res.json();
-          libraryData.updatedAt = json.updatedAt || '-';
-          baseItems = Array.isArray(json.items) ? json.items : [];
-        }
-      } catch (e) {}
-
-      const removedSet = new Set(getRemovedIds());
-      const map = new Map();
-      baseItems.forEach(item => { if (!removedSet.has(item.id)) map.set(item.id, item); });
-      getExtraItems().forEach(item => { if (!removedSet.has(item.id)) map.set(item.id, item); });
-
-      libraryData.items = Array.from(map.values()).sort((a, b) =>
-        (b.date || '').localeCompare(a.date || '') || (b.id || '').localeCompare(a.id || '')
-      );
-      renderAll();
-    }
-
-    function renderAll() {
-      document.getElementById('statTotal').textContent = libraryData.items.length;
-      document.getElementById('statCats').textContent = new Set(libraryData.items.map(i => i.categoryLabel)).size;
-      document.getElementById('statUpdated').textContent = libraryData.updatedAt;
-      document.getElementById('removedCountBadge').textContent = `(${getRemovedItems().length})`;
-      if (activeCategory !== 'all' && !libraryData.items.some(i => i.category === activeCategory)) activeCategory = 'all';
-      renderCategoryPills();
-      renderShelf();
-      pickRandomQuestion();
-    }
-
-    function renderCategoryPills() {
-      const container = document.getElementById('categoryPills');
-      const counts = {};
-      libraryData.items.forEach(i => { counts[i.category] = (counts[i.category] || 0) + 1; });
-      const uniqueCats = [];
-      const seen = new Set();
-      libraryData.items.forEach(i => {
-        if (!seen.has(i.category)) { seen.add(i.category); uniqueCats.push({ key: i.category, label: i.categoryLabel }); }
-      });
-      container.innerHTML = '';
-      const allBtn = document.createElement('button');
-      allBtn.className = 'pill' + (activeCategory === 'all' ? ' active' : '');
-      allBtn.textContent = `전체 서가 (${libraryData.items.length})`;
-      allBtn.onclick = () => { activeCategory = 'all'; renderCategoryPills(); renderShelf(); };
-      container.appendChild(allBtn);
-
-      uniqueCats.forEach(c => {
-        const btn = document.createElement('button');
-        btn.className = 'pill' + (activeCategory === c.key ? ' active' : '');
-        btn.textContent = `${c.label} (${counts[c.key]})`;
-        btn.onclick = () => { activeCategory = c.key; renderCategoryPills(); renderShelf(); };
-        container.appendChild(btn);
-      });
-    }
-
-    function renderShelf() {
-      const grid = document.getElementById('shelfGrid');
-      const empty = document.getElementById('emptyState');
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const filtered = libraryData.items.filter(item => {
-        if (activeCategory !== 'all' && item.category !== activeCategory) return false;
-        if (!q) return true;
-        return [item.title, item.subtitle, item.summary, item.id, item.content].some(v => (v || '').toLowerCase().includes(q));
-      });
-
-      grid.innerHTML = '';
-      if (filtered.length === 0) { empty.style.display = 'block'; return; }
-      empty.style.display = 'none';
-
-      filtered.forEach(item => {
-        const card = document.createElement('article');
-        card.className = 'book-card';
-        card.style.setProperty('--card-accent', CATEGORY_COLORS[item.category] || '#6B2737');
-        const hasMemo = Boolean(localStorage.getItem('jude_memo_' + item.id));
-        card.innerHTML = `
-          <div>
-            <div class="card-top">
-              <span class="badge">${escapeHtml(item.categoryLabel)}</span>
-              <div class="card-top-right">
-                <span class="card-id">${escapeHtml(item.id)}</span>
-                <button class="card-remove-btn" title="서가에서 빼기">✕</button>
+          <div class="pt-4 border-t" style="border-color: var(--border-strong);">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label for="modalMemoInput" class="text-xs sm:text-sm font-semibold flex items-center gap-1.5" style="color: var(--text-primary);">
+                <span>✍️</span><span>나의 사유 메모장</span>
+              </label>
+              <div class="flex items-center gap-2">
+                <span id="memoSavedStatus" class="text-[11px]" style="color: var(--accent-sage);">자동 저장됨</span>
+                <button id="downloadSingleMdBtn" type="button"
+                        class="text-xs px-3 py-1.5 rounded-lg font-medium border transition hover:opacity-85"
+                        style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary);">
+                  이 메모 .md 저장
+                </button>
               </div>
             </div>
-            <h3>${escapeHtml(item.title)}</h3>
-            <div class="card-sub">${escapeHtml(item.subtitle || '')}</div>
-            <p class="card-summary">${escapeHtml(item.summary || '')}</p>
+            <textarea id="modalMemoInput" rows="4"
+                      placeholder="이 서가를 읽으며 떠오른 생각이나 질문에 대한 나만의 답을 자유롭게 적어 두세요. 입력하는 즉시 브라우저에 자동 저장됩니다."
+                      class="w-full rounded-xl p-3.5 text-sm leading-relaxed border focus:outline-none"
+                      style="background-color: var(--bg-input); border-color: var(--border-strong); color: var(--text-primary);"></textarea>
           </div>
-          <div class="card-footer">
-            <span>${escapeHtml(item.period || item.date || '')}</span>
-            <span>${hasMemo ? '✍️ 메모 있음 · ' : ''}펼쳐보기 →</span>
-          </div>`;
-        card.onclick = () => openReader(item);
-        card.querySelector('.card-remove-btn').onclick = e => { e.stopPropagation(); removeBookFromShelf(item); };
-        grid.appendChild(card);
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       '내 책상 위 독서 노트' 서랍 (Drawer)
+       ============================================================ -->
+  <div id="notesDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs">
+    <aside id="notesDrawer"
+           class="ml-auto h-full w-full max-w-md flex flex-col border-l shadow-2xl"
+           style="background-color: var(--bg-card); border-color: var(--border-soft);">
+      <div class="px-6 py-5 border-b flex items-center justify-between" style="border-color: var(--border-soft); background-color: var(--bg-subtle);">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider font-medium" style="color: var(--accent-camel);">My Reading Desk</p>
+          <h2 class="font-editorial text-lg font-bold">내 책상 위 독서 노트</h2>
+        </div>
+        <button id="closeDrawerBtn" type="button"
+                class="w-8 h-8 rounded-xl flex items-center justify-center border"
+                style="border-color: var(--border-strong); color: var(--text-primary);">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <!-- 찜한 서가 목록 -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider mb-3 flex items-center justify-between" style="color: var(--text-muted);">
+            <span>🔖 찜한 서가 (북마크)</span>
+            <span id="drawerBookmarkCount">0편</span>
+          </h3>
+          <div id="drawerBookmarksList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 작성한 사유 메모 목록 -->
+        <div class="pt-4 border-t" style="border-color: var(--border-soft);">
+          <h3 class="text-xs font-semibold uppercase tracking-wider mb-3 flex items-center justify-between" style="color: var(--text-muted);">
+            <span>✍️ 기록한 사유 메모</span>
+            <span id="drawerMemoCount">0건</span>
+          </h3>
+          <div id="drawerMemosList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- 하단 일괄 내보내기 -->
+      <div class="p-5 border-t" style="border-color: var(--border-soft); background-color: var(--bg-subtle);">
+        <button id="exportAllMdBtn" type="button"
+                class="w-full py-3 rounded-xl text-sm font-semibold transition hover:opacity-90 flex items-center justify-center gap-2"
+                style="background-color: var(--accent-burgundy); color: #FAF6F0;">
+          <span>📥</span>
+          <span>전체 북마크·사유 메모 Markdown(.md) 내려받기</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+
+  <!-- 새 책 꽂기 모달 -->
+  <div id="addBookModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="surface-card rounded-3xl w-full max-w-xl p-6 sm:p-7 fade-in" style="background-color: var(--bg-card);">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b" style="border-color: var(--border-soft);">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider font-medium" style="color: var(--accent-camel);">Add to Book Café</p>
+          <h2 class="font-editorial text-xl font-bold">서가에 새 책 꽂기</h2>
+        </div>
+        <button id="closeAddBookBtn" type="button" class="w-8 h-8 rounded-xl border flex items-center justify-center" style="border-color: var(--border-strong);">✕</button>
+      </div>
+      <div class="space-y-4">
+        <div class="surface-subtle rounded-2xl p-4 text-center">
+          <p class="text-xs sm:text-sm font-medium mb-2">.md 파일 또는 library.json 파일을 선택해 서가에 꽂아 보세요</p>
+          <input id="mdFileInput" type="file" accept=".md,.txt,.json" multiple class="hidden" />
+          <button id="pickMdFileBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold" style="background-color: var(--accent-burgundy); color: #FAF6F0;">파일 선택하기</button>
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">제목</label>
+          <input id="newBookTitle" type="text" placeholder="예: 고대 도시: 에베소" class="w-full px-3.5 py-2 rounded-xl text-sm border" style="background-color: var(--bg-input); border-color: var(--border-strong); color: var(--text-primary);" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">한 줄 요약 또는 본문</label>
+          <textarea id="newBookBody" rows="4" placeholder="교양 노트로 꽂을 내용을 입력하세요..." class="w-full px-3.5 py-2.5 rounded-xl text-sm border" style="background-color: var(--bg-input); border-color: var(--border-strong); color: var(--text-primary);"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="saveNewBookBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold" style="background-color: var(--accent-sage); color: #FAF6F0;">서가에 꽂기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast"
+       class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium shadow-lg"
+       style="background-color: #2C221E; color: #FAF6F0;">
+  </div>
+
+  <!-- ============================================================
+       애플리케이션 데이터 (19편 전편 수록) 및 인터랙션 스크립트
+       ============================================================ -->
+  <script>
+    // 분야별 스타일 정의 (머스타드 옐로우 계열 미사용)
+    const CATEGORY_META = {
+      '전체': { color: '#7A2635', bg: '#F6E9EC' },
+      '철학': { color: '#7A2635', bg: '#F6E9EC' },
+      '문학': { color: '#6B3A4E', bg: '#F4EAF0' },
+      '미학·예술': { color: '#9E5A3C', bg: '#F5EAE4' },
+      '건축·공간': { color: '#3D5A4C', bg: '#E8F0EC' },
+      '사상사': { color: '#243B53', bg: '#E8EEF4' },
+      '심리학': { color: '#4B6358', bg: '#EBF2EE' },
+      '과학사': { color: '#2E4C6D', bg: '#E8EFF6' },
+      '고전 원전': { color: '#7D4E38', bg: '#F4ECE6' },
+      '문명사': { color: '#5A4A42', bg: '#EFEBE8' },
+      '신화·상징': { color: '#5B3758', bg: '#F2EBF1' },
+      '위대한 질문': { color: '#8A3343', bg: '#F7EAED' },
+      '성경 연구': { color: '#2F5249', bg: '#E7F0ED' }
+    };
+
+    // 19편의 연구 데이터
+    const STUDIES = [
+      {
+        id: 'PHILOSOPHER-013',
+        category: '철학',
+        title: '루트비히 비트겐슈타인',
+        subtitle: '언어의 한계에서 삶의 형식으로 — 스스로 철학을 전복한 20세기 언어철학의 거장',
+        period: '1889–1951 · 오스트리아·영국',
+        summary: '전기 《논리철학논고》의 그림 이론과 침묵에서 후기 《철학적 탐구》의 언어게임·사용으로서의 의미·삶의 형식으로 나아가며 20세기 인문학의 언어적 전환을 연 철학자.',
+        keywords: ['언어게임', '그림 이론', '가족유사성', '삶의 형식', '사적 언어'],
+        quote: {
+          text: '철학에서 너의 목표는 무엇인가? — 파리에게 파리통에서 빠져나가는 출구를 보여 주는 것.',
+          author: '루트비히 비트겐슈타인, 《철학적 탐구》 §309'
+        },
+        travel: '젊은 시절 참호 속에서 쓴 《논리철학논고》에서 비트겐슈타인은 언어를 세계의 사실을 비추는 정밀한 그림으로 보았고, 윤리·미학·삶의 의미처럼 사실 너머의 영역에 대해서는 "말할 수 없는 것에 대해서는 침묵해야 한다"고 선언했습니다. 그러나 10년 뒤 케임브리지로 돌아온 후기 비트겐슈타인은 언어가 하나의 거울이 아니라 망치와 톱이 가득 든 공구함과 같음을 깨닫고, 단어의 의미는 공동체의 삶의 형식 속에서 실제로 어떻게 쓰이는가(사용)에 달려 있다고 전복했습니다.',
+        concepts: [
+          '그림 이론: 유의미한 명제는 세계 속 가능한 사태의 논리적 그림',
+          '말할 수 있는 것과 보여지는 것: 윤리와 삶의 의미는 설명이 아니라 삶으로 드러남',
+          '언어게임과 사용으로서의 의미: 단어의 뜻은 사전이 아니라 구체적 사용 규칙에 있음',
+          '가족유사성과 삶의 형식: 단일한 본질 대신 부분적 닮음과 공유된 실천의 바탕',
+          '사적 언어 불가능성 논증: 혼자만 이해하는 감각 언어는 기준이 없어 불가능함'
+        ],
+        works: '《논리철학논고》(1921/1922), 《철학적 탐구》(1953), 《확실성에 관하여》(1969)',
+        debate: '빈 학파의 논리실증주의적 오독(윤리 폐기 vs 보호) 논쟁, 사울 크립키의 규칙 따르기 회의주의 해석 논쟁, 칼 포퍼와의 철학 본질 논쟁.',
+        connections: ['SCIENCE-014', 'IDEAS-013'],
+        questions: [
+          '요즘 내 머릿속을 맴도는 답답한 고민 가운데, 문제를 풀려 애쓰기보다 그 고민을 표현하는 나의 언어와 전제를 바꾸면 출구가 보일 것 같은 것은 무엇인가?',
+          '내가 중요하게 여기는 단어 하나(예: 성공, 신앙, 가족, 쉼)를 떠올릴 때, 머리로 정의하는 뜻과 매일의 행동(사용)이 보여 주는 뜻은 일치하는가?',
+          '말과 글이 넘쳐나는 세상에서, 더 길게 설명하기보다 오히려 침묵과 태도로 보여 주어야 비로소 진실해지는 영역은 무엇일까?'
+        ]
+      },
+      {
+        id: 'PHILOSOPHER-014',
+        category: '철학',
+        title: '아리스토텔레스',
+        subtitle: '이 땅의 현실을 관찰하며 좋은 삶과 공동체의 문법을 세운 인류 지성의 설계자',
+        period: '384–322 BCE · 고대 그리스',
+        summary: '플라톤의 이데아를 개별 사물 안으로 끌어내린 질료와 형상, 4원인설, 가능태와 현실태, 그리고 습관과 실천적 지혜로 피어나는 에우다이모니아(인간의 번영)의 철학.',
+        keywords: ['질료와 형상', '4원인설', '에우다이모니아', '중용', '프로네시스'],
+        quote: {
+          text: '우리는 올바른 일을 행함으로써 올바른 사람이 되고, 절제 있는 일을 행함으로써 절제 있는 사람이 되며, 용감한 일을 행함으로써 용감한 사람이 된다.',
+          author: '아리스토텔레스, 《니코마코스 윤리학》 제2권 1장'
+        },
+        travel: '라파엘로의 〈아테네 학당〉에서 스승 플라톤이 하늘을 가리킬 때, 아리스토텔레스는 손바닥을 펴 우리가 발을 딛고 선 이 땅을 가리킵니다. 의사의 아들이었던 그는 레스보스 섬에서 해양 생물을 직접 해부하고 그리스 158개 도시국가의 헌법을 수집하며 경험적 관찰과 엄밀한 논리(삼단논법)를 결합했습니다. 그에게 덕(훌륭함)은 머리로 외우는 이론이 아니라, 삶의 구체적 상황 속에서 지나침과 모자람 사이의 적정선(중용)을 반복 실천해 몸에 새기는 습관입니다.',
+        concepts: [
+          '질료와 형상(Hylomorphism): 본질(형상)은 하늘이 아니라 개별 사물 안에 질료와 결합해 실재',
+          '4원인설: 질료인·형상인·작용인·목적인(텔로스)으로 자연의 존재 이유를 설명',
+          '가능태와 현실태: 도토리가 참나무가 되듯 변화는 잠재력에서 실현으로의 이행',
+          '에우다이모니아와 중용: 덕에 따른 영혼의 이성적 활동과 상황별 적정선',
+          '실천적 지혜(프로네시스)와 폴리스적 동물: 공동체 안에서 길러지는 판단의 지혜'
+        ],
+        works: '《오르가논》, 《형이상학》, 《니코마코스 윤리학》, 《정치학》, 《시학》',
+        debate: '17세기 과학혁명의 목적론 물리학 비판, 《정치학》의 자연적 노예론·여성관의 시대적 한계, 현대 덕 윤리학의 행동 지침 모호성 논쟁.',
+        connections: ['LITERATURE-014', 'IDEAS-014', 'GREAT-BOOKS-013'],
+        questions: [
+          '최근 내가 추구하는 가치 가운데 머리로 아는 것과 몸의 습관 사이에 가장 큰 간격이 느껴지는 부분은 무엇이며, 오늘의 작은 실천은 무엇일까?',
+          '요즘 마주한 관계나 일의 갈등 속에서, 내가 지나침(과잉)으로 치우치기 쉬운 태도와 모자람(부족)으로 움츠러들기 쉬운 태도는 각각 무엇인가?',
+          '유용함과 즐거움을 넘어 상대방 그 자체의 선함을 기뻐해 주는 덕의 우정(필리아)을 내 곁에서 어떻게 더 깊이 가꾸어 갈 수 있을까?'
+        ]
+      },
+      {
+        id: 'LITERATURE-013',
+        category: '문학',
+        title: '무라사키 시키부 《겐지 이야기》',
+        subtitle: '사라져 가는 아름다움 앞에서 인간 마음의 결을 비춘 11세기 장편 심리소설',
+        period: '11세기 초 (c. 1001–1014) · 일본 헤이안 시대',
+        summary: '총 54첩·795수 와카로 이루어진 세계 최초급 장편 심리소설. 모노노아와레의 미학, 자유간접화법, 제25첩 〈반딧불〉의 픽션 진리론, 우지 10첩의 실존적 여운.',
+        keywords: ['모노노아와레', '자유간접화법', '와카', '우지 10첩', '무상'],
+        quote: {
+          text: '정사(역사서)는 세상의 일부분만 기록할 뿐이지만, 이야기(소설)는 세상에 실제로 있을 법한 인간 마음의 선악과 깊은 진실을 고스란히 담아낸다.',
+          author: '무라사키 시키부, 《겐지 이야기》 제25첩 〈반딧불〉 요지'
+        },
+        travel: '서기 1008년 교토의 헤이안 궁정에서 한 과부 여관이 붓을 들어 인류 최초의 본격 장편 심리소설을 써 내려갔습니다. 빛나는 황자 히카루 겐지의 청춘과 유배, 영광, 그리고 과거의 업보가 되돌아오는 노년과 상실에 이르기까지, 작가는 화려한 비단 휘장 뒤에 숨겨진 질투·집착·기다림·덧없음을 현미경처럼 비춥니다. 겐지 사후 우지 10첩에서 우키후네가 두 남자의 소유를 거부하고 스스로 출가하는 결말은 천 년을 넘어 깊은 울림을 남깁니다.',
+        concepts: [
+          '모노노아와레(物の哀れ): 사라져 가는 사물과 인간 마음의 연약함에 깊이 감응하는 미학',
+          '800년 앞선 내면 독백과 자유간접화법: 로쿠조노 미야스도코로의 질투와 생령 심리 묘사',
+          '795수 와카(和歌)의 유기적 결합: 계절 자연에 마음을 실어 주고받는 간접 소통 서사',
+          '제25첩 〈반딧불〉의 소설론: 동아시아 최초의 허구(픽션)의 진리론',
+          '〈구모가쿠레〉 공백 첩과 우지 10첩의 열린 결말'
+        ],
+        works: '《겐지 이야기》(54첩, 김난주 역·전용신 역 / Royall Tyler 영역), 《무라사키 시키부 일기》, 국보 〈겐지 이야기 에마키〉(12세기)',
+        debate: '모토오리 노리나가의 모노노아와레 순수문학론 vs 중세 불교 교훈서 해석, 제3부 우지 10첩의 작가 논란 및 현대 페미니즘 비평.',
+        connections: ['GREAT-QUESTIONS-013', 'ARCHITECTURE-011'],
+        questions: [
+          '빠르게 소비하고 잊어버리는 일상 속에서, 내가 최근 잠시 발걸음을 멈추고 그 덧없음과 아름다움에 마음이 움직였던 순간은 언제였는가?',
+          '이력서나 연표(공적 역사)에는 한 줄도 적히지 않지만 내 존재를 진짜로 설명해 주는 가장 중요한 마음의 이야기는 무엇인가?',
+          '타인의 기대나 사회적 역할의 휘장 뒤에서 벗어나, 오롯이 나 자신의 이름으로 서기 위해 내가 놓아야 할 집착이나 시선은 무엇일까?'
+        ]
+      },
+      {
+        id: 'LITERATURE-014',
+        category: '문학',
+        title: '소포클레스 《오이디푸스 왕》',
+        subtitle: '파멸을 예감하면서도 끝까지 "나는 누구인가"를 묻는 인간의 비극적 위엄',
+        period: 'c. 429–425 BCE · 고대 그리스 아테네',
+        summary: '아리스토텔레스가 《시학》에서 극찬한 서양 비극의 전범. 비극적 아이러니, 급전과 발견의 일치, 봄과 맹목의 상징을 통해 운명과 인간 자유의지의 충돌을 그린다.',
+        keywords: ['비극적 아이러니', '하마르티아', '급전과 발견', '봄과 맹목', '카타르시스'],
+        quote: {
+          text: '인생의 마지막 날을 고통 없이 건너기 전까지는 그 어떤 필멸자도 행복하다고 부르지 말라.',
+          author: '소포클레스, 《오이디푸스 왕》 엑소도스(합창단)'
+        },
+        travel: '역병에 신음하는 테베를 구하려 오이디푸스 왕은 선왕 라이오스 살해범을 끝까지 추적하겠다고 맹세합니다. 관객은 이미 결말을 알지만 무대 위 가장 명석한 인간 오이디푸스만 자신이 추적하는 재앙의 원인이 곧 자기 자신임을 모릅니다. 이오카스테의 만류에도 안전한 무지 속에 숨지 않고 진실의 문을 열어젖힌 뒤, 스스로 두 눈을 찌르고 책임을 짊어지는 모습은 운명에 굴복하지 않는 인간의 비극적 존엄을 보여 줍니다.',
+        concepts: [
+          '비극적 아이러니: 관객만 아는 진실 앞에서 주인공이 자신에게 저주를 내리는 이중 대사',
+          '급전(Peripeteia)과 발견(Anagnōrisis)의 일치: 선의의 소식이 동시에 파국과 정체 폭로가 됨',
+          '봄과 맹목의 역설: 눈 뜬 맹인(왕) vs 눈먼 예언자(테이레시아스)',
+          '하마르티아(Hamartia): 도덕적 죄가 아닌 치명적 무지와 인식적 오판',
+          '운명과 자유의지의 긴장: 과거는 신탁이나, 진실 추적과 책임은 전적인 자유의지'
+        ],
+        works: '소포클레스 《오이디푸스 왕》(천병희 역·강대진 역), 아리스토텔레스 《시학》, 앵그르 〈오이디푸스와 스핑크스〉, 스트라빈스키 오페라-오라토리오 〈오이디푸스 왕〉',
+        debate: '아리스토텔레스 하마르티아의 도덕 결함설 vs 인식 오판설(E. R. 도즈), 프로이트 오이디푸스 콤플렉스 해석과 원전 의미의 구분 논쟁.',
+        connections: ['PHILOSOPHER-014', 'IDEAS-013'],
+        questions: [
+          '내 삶의 자리에서 불편하지만 끝까지 직면해야 할 진실과, 두려움 때문에 모른 척 덮어 두고 싶은 안전한 무지 사이에서 나는 어떤 선택을 하고 있는가?',
+          '세상을 설명하는 말은 능숙하지만, 정작 내면의 가장 가까운 진실 앞에서는 눈이 가려져 있는 부분은 없는가?',
+          '내가 통제할 수 없었던 환경이나 과거의 상처(운명) 앞에서, 피해의식에 머무르지 않고 인간으로서의 존엄과 책임을 지켜 낸다는 것은 어떤 모습일까?'
+        ]
+      },
+      {
+        id: 'AESTHETICS-013',
+        category: '미학·예술',
+        title: '북유럽 르네상스',
+        subtitle: '현미경 같은 눈과 유화 글레이징으로 일상의 세부에 신성을 비춘 알프스 이북의 미학',
+        period: '15–16세기 (c. 1420–1580) · 플랑드르·독일',
+        summary: '유화 글레이징의 광학적 극사실주의, 일상 사물 속 위장된 상징주의, 판화의 자율적 예술화와 세계 풍경화를 열어젖힌 얀 반 에이크·뒤러·브뤼헐·홀바인의 예술 세계.',
+        keywords: ['유화 글레이징', '위장된 상징주의', '동판화', '세계 풍경화', '광학적 사실주의'],
+        quote: {
+          text: '얀 반 에이크가 여기 있었다 (Johannes de eyck fuit hic 1434).',
+          author: '얀 반 에이크, 〈아르놀피니 부부의 초상〉 뒷벽 라틴어 서명'
+        },
+        travel: '알프스 남쪽 이탈리아가 고대 그리스 조각의 이상적 비례를 추구할 때, 북쪽 플랑드르와 독일의 화가들은 현미경 같은 눈으로 창가의 오렌지, 낡은 나막신, 볼록 거울 속 화가의 뒷모습, 겨울 눈밭의 지친 사냥꾼들을 정직하게 응시했습니다. 반투명 유화 물감을 겹겹이 쌓은 글레이징과 구텐베르크 인쇄술을 만난 목판화·동판화는 종교개혁 이후 초상화·풍속화·순수 풍경화라는 근대 회화의 문을 열었습니다.',
+        concepts: [
+          '유화 글레이징: 반투명 유화 층을 쌓아 금속·유리·모피·직물의 깊은 광채를 구현',
+          '위장된 상징주의(파노프스키): 일상 방 안의 촛불·강아지·나막신에 신학적 의미를 녹임',
+          '판화의 자율적 예술화: 뒤러가 동판화·목판화를 독립 예술로 격상하고 모노그램 저작권 의식 확립',
+          '개성적 진실의 존중: 이상화 대신 주름·늙음·추위·죽음(메멘토 모리)을 정면 묘사',
+          '세계 풍경화: 브뤼헐이 신화 없이 평범한 농부와 겨울 자연을 대작의 주연으로 세움'
+        ],
+        works: '얀 반 에이크 〈아르놀피니 부부의 초상〉(1434), 뒤러 〈멜랑콜리아 I〉(1514), 브뤼헐 〈눈 속의 사냥꾼들〉(1565), 홀바인 〈대사들〉(1533), 보스 〈세속적 쾌락의 동산〉',
+        debate: '파노프스키의 위장된 상징주의 vs 론 캠벨의 부르주아 물질 과시 실증 반론, "이탈리아 중심·북유럽 변방" 통념 해체(스베틀라나 알퍼스).',
+        connections: ['AESTHETICS-014', 'IDEAS-014'],
+        questions: [
+          '오늘 나의 평범한 일상 공간 속에서 너무 익숙해서 지나쳐 버렸지만, 천천히 들여다보면 깊은 의미와 아름다움이 깃들어 있는 사물이나 순간은 무엇인가?',
+          '뒤러의 〈멜랑콜리아 I〉처럼 좋은 도구와 계획을 갖추고도 한계 앞에서 잠시 멈추어 서게 되는 순간, 그 고뇌는 나를 막는 벽인가 사유를 깊게 만드는 문인가?',
+          '내 삶의 겨울 같은 계절을 조금 높은 언덕에서 내려다본다면, 고단한 수고와 함께 여전히 곁에서 반짝이고 있는 소박한 기쁨은 어디에 놓여 있을까?'
+        ]
+      },
+      {
+        id: 'AESTHETICS-014',
+        category: '미학·예술',
+        title: '표현주의',
+        subtitle: '바깥의 인상이 아니라 영혼의 불안과 내적 필연성을 폭발시킨 20세기 아방가르드',
+        period: 'c. 1905–1925 · 독일·오스트리아',
+        summary: '다리파(키르히너), 청기사파(칸딘스키·마르크), 빈 표현주의(에곤 실레), 케테 콜비츠가 비자연주의적 색채와 목판화·추상회화로 시대의 소외와 고통을 증언한 사조.',
+        keywords: ['내적 필연성', '다리파', '청기사파', '목판화 부활', '추상회화'],
+        quote: {
+          text: '인간의 위대함은 그가 목적이 아니라 하나의 다리(Brücke)라는 데 있다.',
+          author: '프리드리히 니체(다리파 명칭의 영감) / 칸딘스키 《예술에서의 정신적인 것에 대하여》'
+        },
+        travel: '1905년 드레스덴의 낡은 정육점 작업실에서 건축학도들이 결성한 다리파는 각진 선과 원색 충돌로 베를린 대도시의 소외와 신경증을 폭발시켰고, 1911년 뮌헨의 청기사파(칸딘스키·마르크)는 음악처럼 순수한 색채의 울림을 통해 서양 미술 최초의 본격 추상회화로 도약했습니다. 1차 대전의 참상을 거친 케테 콜비츠의 흑백 목판화와 나치의 퇴폐미술 탄압은 표현주의가 20세기 인간의 맨얼굴이었음을 증언합니다.',
+        concepts: [
+          '내적 필연성(칸딘스키): 사물의 고유색이 아니라 영혼의 울림이 요구하는 색채 해방',
+          '독일 목판화의 부활: 북유럽 르네상스 목판화를 되살려 가공되지 않은 감정과 고통 각인',
+          '다리파 vs 청기사파 vs 빈 표현주의: 도시 불안·영적 추상·심리적 신체 노출의 세 결',
+          '보링거의 추상 충동: 불안한 세계 앞에서 정신적 질서를 찾는 비고전 미학의 정당화',
+          '음악과 회화의 공감각: 쇤베르크의 무조 음악과 칸딘스키 추상회화의 역사적 연대'
+        ],
+        works: '키르히너 〈거리, 베를린〉(1913), 칸딘스키 〈구성 VII〉(1913), 마르크 〈큰 푸른 말들〉(1911), 에곤 실레 〈꽈리 열매가 있는 자화상〉(1912), 케테 콜비츠 〈어머니들〉(1921–1922)',
+        debate: '1930년대 마르크스주의 표현주의 논쟁(루카치의 비이성주의 비판 vs 블로흐·브레히트의 저항 예술 옹호), 원시주의 시선 비판 및 2019년 에밀 놀데 아카이브 재검증.',
+        connections: ['AESTHETICS-013', 'ARCHITECTURE-012'],
+        questions: [
+          '오늘 나의 마음 풍경을 사실적인 사진이 아니라 표현주의적 색채와 선으로 표현한다면, 지금 내 안의 가장 솔직한 색과 결은 어떤 모습일까?',
+          '예술이나 타인의 이야기를 마주할 때 너무 서둘러 정답과 분류를 규정하려 하다가, 정작 그 안에 담긴 생생한 울림과 정서를 놓치고 있지는 않은가?',
+          '내 삶의 아픔이나 시대의 어둠을 외면하지도 절망에 잠기지도 않으면서, 타인을 향한 공감과 창조적 표현으로 바꾼다는 것은 어떤 용기를 필요로 할까?'
+        ]
+      },
+      {
+        id: 'ARCHITECTURE-011',
+        category: '건축·공간',
+        title: '타지마할',
+        subtitle: '죽음의 비탄을 빛과 물, 절대 대칭의 낙원 정원으로 승화시킨 17세기 무굴 건축',
+        period: '1632–1648 · 인도 아그라 (무굴 제국)',
+        summary: '강변 테라스 정원과 하슈트 비히슈트 팔각 평면, 양파형 이중 돔, 지진 대비 기울인 미나레트와 원근 보정 서예로 지상의 천국을 구현한 무굴 제국의 걸작.',
+        keywords: ['차르바그', '하슈트 비히슈트', '이중 돔', '시각 착시 보정', '마흐타브 바그'],
+        quote: {
+          text: '시간의 뺨 위에 맺힌 눈물 한 방울.',
+          author: '라빈드라나트 타고르(타지마할에 대한 시적 헌사)'
+        },
+        travel: '1631년 황후 뭄타즈 마할을 잃은 샤 자한 황제가 야무나강변에 세운 타지마할은 단순한 낭만적 무덤을 넘어, 꾸란 속 천국의 정원과 영원의 질서를 기하학적 대칭으로 구현한 우주 모형입니다. 영묘를 정원 한가운데가 아니라 북쪽 강변 테라스 위로 밀어 올려 하늘과 강물만 배경으로 두는 실루엣을 완성했고, 하루의 태양 고도에 따라 반투명 마크라나 대리석이 연분홍·순백·황금·은빛으로 표정을 바꿉니다.',
+        concepts: [
+          '강변 테라스 정원(Riverfront Terrace): 영묘를 북쪽 강변에 배치해 하늘을 배경 삼는 차르바그 변주',
+          '하슈트 비히슈트(8실 팔각 평면)와 이중 돔: 외부의 73m 위엄과 내부의 인간적 척도 동시 구현',
+          '시각 착시 보정과 지진 공학: 바깥으로 1–2도 기울인 4개 미나레트와 위로 갈수록 커지는 꾸란 서예',
+          '재료의 위계적 대칭: 순백 대리석(영묘) vs 붉은 사암(모스크·자와브·정문)',
+          '마흐타브 바그 발굴: 검은 타지마할 전설을 반증한 야무나강 건너편 대칭 달빛 정원'
+        ],
+        works: '우스타드 아흐마드 라호리(수석 건축가 유력), 아마나트 칸(서예), UNESCO 세계유산(1983), 에바 코흐 《The Complete Taj Mahal》(2006)',
+        debate: '검은 타지마할 전설과 장인 손목 절단 괴담의 고고학적·사료적 반증, 웨인 베글리의 하나님의 보좌 상징 해석, 21세기 대기오염(대리석 암) 보존 논쟁.',
+        connections: ['ARCHITECTURE-012', 'LITERATURE-013'],
+        questions: [
+          '완벽한 대칭 속에 훗날 샤 자한의 석관이 놓이며 생긴 유일한 비대칭을 볼 때, 완벽한 설계와 인간적인 흔적 사이에서 공간의 진짜 감동은 어디서 비롯되는가?',
+          '타지마할 정문 아치처럼 처음부터 모든 것을 다 드러내지 않고, 보는 이가 한 걸음씩 다가서며 경이로움을 발견하게 만드는 나만의 프레임과 여백은 어떻게 설계할 수 있을까?',
+          '지진 시 본관을 보호하려 바깥으로 살짝 기울여 둔 첨탑처럼, 내가 아끼는 중심을 지키기 위해 미리 기울기를 계산해 두어야 할 안전장치는 무엇인가?'
+        ]
+      },
+      {
+        id: 'ARCHITECTURE-012',
+        category: '건축·공간',
+        title: '낙수장 (Fallingwater)',
+        subtitle: '폭포를 바라보는 집이 아니라 폭포와 함께 숨 쉬는 집 — 20세기 유기적 건축의 선언',
+        period: '1935–1939 · 프랭크 로이드 라이트 (미국 펜실베이니아)',
+        summary: '3단 철근콘크리트 캔틸레버 테라스, 거실 바닥의 자연 암반 벽난로, 모서리 유리창과 계곡 직결 해치 계단으로 대지와 하나 되는 유기적 건축을 구현한 걸작.',
+        keywords: ['유기적 건축', '캔틸레버', '상자 깨뜨리기', '자연 암반', '포스트텐셔닝'],
+        quote: {
+          text: '당신들이 폭포를 그저 가끔 쳐다보며 살기를 바라지 않습니다. 폭포와 함께, 폭포의 일부가 되어 살기를 바랍니다.',
+          author: '프랭크 로이드 라이트(건축주 에드거 카우프만에게)'
+        },
+        travel: '1935년 68세의 프랭크 로이드 라이트는 폭포 건너편에 별장을 지어 달라는 건축주의 상식을 뒤집고, 아예 폭포 물줄기 바로 위 바위에 집을 올려놓았습니다. 좁고 낮은 입구(압축)를 지나 거실에 들어서면 세 방향의 모서리 유리창과 캔틸레버 테라스(팽창)가 숲을 향해 열립니다. 1층 바닥의 원래 바위를 깨지 않고 벽난로로 삼은 이 집은 유럽 기계주의 모더니즘에 맞선 미국적·생태적 대답이었습니다.',
+        concepts: [
+          '3단 철근콘크리트 캔틸레버: 중앙 석조 코어에서 계곡 허공으로 엇갈리며 뻗어 나간 지층 같은 슬래브',
+          '자연 암반의 실내 유입: 거실 원래 바위를 벽난로 바닥(노석)으로 통합하고 현장 사암을 조적',
+          '상자 깨뜨리기(Breaking the Box): 모서리 기둥을 없앤 직각 유리창으로 실내외 경계 해체',
+          '압축과 팽창 및 해치 계단: 좁은 진입로에서 열린 거실로, 계곡 수면 직전까지 내려가는 동선',
+          '2002년 포스트텐셔닝 보강: 18cm 처짐 위기를 고장력 강철 케이블로 구출한 보존 공학'
+        ],
+        works: '프랭크 로이드 라이트 〈카우프만 저택(낙수장)〉(1935–1939), UNESCO 세계유산(2019), 미국 의회도서관 HABS 실측 도면',
+        debate: '시공 당시 구조공학자들과의 철근 배근 갈등과 2002년 보강 프로젝트, 폭포 위 높은 습도와 누수 현실, 대공황기 초호화 별장의 사회경제적 맥락.',
+        connections: ['ARCHITECTURE-011', 'AESTHETICS-014'],
+        questions: [
+          '일상에서 자연이나 예술, 사랑하는 사람들을 대할 때, 안전한 거리에서 감상하는 관찰자로 머무는 순간과 그 한가운데로 들어가 함께 숨 쉬는 참여자가 되는 순간은 어떤 차이를 만드는가?',
+          '낙수장의 좁고 낮은 입구 뒤에 열린 거실이 나타나듯, 내 삶의 작업과 하루의 리듬 속에서 더 깊은 팽창을 위해 기꺼이 통과해야 할 고요한 압축의 시간은 무엇일까?',
+          '완벽해서가 아니라 대담한 아름다움을 지키기 위해 세대를 넘어 계속 돌보고 보수해 가는 과정이 우리에게 들려주는 인간 창조의 진실은 무엇일까?'
+        ]
+      },
+      {
+        id: 'IDEAS-013',
+        category: '사상사',
+        title: '그리스의 로고스와 합리적 탐구',
+        subtitle: '신들의 변덕에서 자연의 법칙과 공개 비판, 우주적 이성으로 열린 서양 지성의 문',
+        period: '기원전 6–3세기 · 이오니아·아테네·알렉산드리아',
+        summary: '아르케·코스모스·로고스·퓌시스 vs 노모스·연역 증명(아포데익시스)을 통해 폴리스 광장의 공개 토론 문화와 서구 과학·철학의 논증 표준을 세운 사상 혁명.',
+        keywords: ['로고스', '아르케', '코스모스', '퓌시스 vs 노모스', '아포데익시스'],
+        quote: {
+          text: '내가 아니라 로고스에 귀 기울인다면, 만물이 하나임을 인정하는 것이 지혜롭다.',
+          author: '헤라클레이토스 단편 DK B50'
+        },
+        travel: '기원전 6세기 밀레토스의 탈레스가 자연 현상을 신의 분노 대신 자연 자체의 원리로 설명하자, 제자 아낙시만드로스는 스승의 권위를 떠받들지 않고 정면으로 반박했습니다. 폴리스 광장(아고라)에서 신분이 아니라 근거 제시(로고스)로 토론하던 정치 문화가 자연 탐구로 옮겨 가며 철학과 증명 과학(유클리드 《원론》)이 태어났고, 후대 스토아의 우주적 로고스와 요한복음 1장의 신학 언어로까지 이어졌습니다.',
+        concepts: [
+          '아르케(Archē)와 코스모스(Kósmos): 만물 배후의 보편 근원 원리와 질서 정연한 우주',
+          '로고스(Lógos): 말·비율·근거 제시에서 우주 전체를 관통하는 보편 이성으로 확장',
+          '퓌시스(자연 본성) vs 노모스(인간 관습): 보편 진리와 사회 약속 사이의 윤리적 대결',
+          '엘렝코스(문답 반박)와 아포데익시스(연역 증명): 통념(독사)과 참된 지식(에피스테메)의 구분',
+          '폴리스 광장(아고라)의 공개 비판 문화와 유클리드 공리적 증명 표준'
+        ],
+        works: '헤라클레이토스·파르메니데스 단편, 히포크라테스 《신성병에 관하여》, 플라톤 《국가》, 아리스토텔레스 《분석론》, 유클리드 《원론》(c. 300 BCE)',
+        debate: '소피스트 수사학적 상대주의 vs 소크라테스 보편 진리 충돌, 19세기식 뮈토스→로고스 단선 진보 도식에 대한 현대 고전학 수정(리처드 벅스턴·G. E. R. 로이드), 현대의 이성 중심주의 비판.',
+        connections: ['PHILOSOPHER-014', 'SCIENCE-014', 'LITERATURE-014'],
+        questions: [
+          '나의 삶과 배움의 자리에서 상대를 공격하지 않으면서도 통념에 정직하게 "왜 그러한가?"를 묻고, 내 생각도 타인의 반박 앞에 열어 둘 수 있는 태도는 얼마나 살아 있는가?',
+          '내가 일상에서 말과 글(로고스)을 사용할 때, 논쟁에서 이기려는 힘으로 쓰고 있는 순간과 진실을 더 맑게 보기 위해 묻는 도구로 쓰고 있는 순간은 어떻게 구별되는가?',
+          '논리와 AI의 계산 능력이 극대화된 오늘날, 합리적 검증으로 끝까지 따져야 할 영역과 경외와 이야기로 품어야 할 영역의 경계를 나는 어디에 두고 싶은가?'
+        ]
+      },
+      {
+        id: 'IDEAS-014',
+        category: '사상사',
+        title: '스콜라철학',
+        subtitle: '이해를 추구하는 신앙, 공개 토론의 방법론, 그리고 현대 대학 제도의 탄생',
+        period: '11–14세기 (및 16세기 살라망카) · 서유럽 대학',
+        summary: '렉티오·콰에스티오·디스푸타티오라는 엄밀한 토론법으로 아리스토텔레스 철학과 신앙을 종합하고, 보편 논쟁과 오컴의 면도날을 거쳐 근대 대학과 과학의 토대를 놓은 사상.',
+        keywords: ['이해를 추구하는 신앙', '디스푸타티오', '보편 논쟁', '오컴의 면도날', '중세 대학'],
+        quote: {
+          text: '의심함으로써 우리는 탐구에 이르고, 탐구함으로써 우리는 진리를 깨닫는다.',
+          author: '피에르 아벨라르두스, 《예와 아니오(Sic et Non)》 서문'
+        },
+        travel: '흔히 스콜라철학을 헛된 말장난으로 오해하지만, 실제 12–13세기 파리와 옥스퍼드 대학의 강의실은 누구의 질문에도 논리적으로 방어해야 하는 치열한 공개 토론장(디스푸타티오)이었습니다. 아퀴나스의 신앙·이성 종합에서 오컴의 유명론·경험 중시, 그리고 14세기 임페투스 이론과 16세기 살라망카 학파의 국제법 선구에 이르기까지, 오늘날의 대학 학부·학위·공개 논문 심사 제도가 바로 이곳에서 탄생했습니다.',
+        concepts: [
+          '이해를 추구하는 신앙(안셀무스): 신앙의 내용을 인간 이성의 명료함으로 탐구하는 태도',
+          '스콜라 방법론(Lectio·Quaestio·Disputatio): 상대 반론을 가장 공정히 정리한 뒤 개념 구분으로 종합',
+          '보편 논쟁: 극단적 실재론 vs 아퀴나스의 온건 실재론 vs 오컴의 유명론',
+          '오컴의 면도날과 의지주의: 불필요한 가정을 제거하고 신의 자유와 개별 경험 관찰을 중시',
+          '14세기 옥스퍼드 계산학파·파리 임페투스 이론과 16세기 살라망카 학파 국제법'
+        ],
+        works: '안셀무스 《프로슬로기온》, 아벨라르두스 《예와 아니오》, 롬바르두스 《명제집》, 아퀴나스 《신학대전》, 오컴 《논리학 대전》',
+        debate: '12세기 수도원 신학(베르나르두스) vs 스콜라 변증법(아벨라르두스), 13세기 지성주의 vs 14세기 유명론 대립, 르네상스·근대의 현학성 비판과 20세기 중세학 재평가.',
+        connections: ['PHILOSOPHER-014', 'IDEAS-013', 'AESTHETICS-013'],
+        questions: [
+          '내가 누군가와 의견이 다를 때, 상대의 입장을 깎아내리지 않고 상대 스스로 고개를 끄덕일 만큼 공정하게 먼저 요약해 본 적이 얼마나 있는가?',
+          '삶과 진리를 탐구할 때, 차분한 분석과 논리적 검증이 꼭 필요한 자리와 분석을 멈추고 경외와 체험으로 머물러야 할 자리를 어떻게 균형 있게 지키고 있는가?',
+          '오컴의 면도날처럼 지금 나의 일과 계획 속에서 너무 복잡하게 덧씌워진 군더더기를 걷어내고 가장 핵심적인 본질 하나만 남긴다면 무엇이 남을까?'
+        ]
+      },
+      {
+        id: 'PSYCHOLOGY-013',
+        category: '심리학',
+        title: '칼 로저스의 인간중심 접근',
+        subtitle: '고치려 들지 않고 있는 그대로 수용할 때 비로소 시작되는 치유와 성장의 역설',
+        period: '1942–1980년대 · 미국 인본주의 심리학',
+        summary: '실현 경향성, 가치의 조건과 자기개념 불일치, 그리고 APA 대규모 메타분석(근거 수준 A)으로 입증된 일치성·무조건적 긍정적 존중·공감적 이해의 3대 핵심 조건.',
+        keywords: ['실현 경향성', '가치의 조건', '무조건적 긍정적 존중', '공감적 이해', '일치성'],
+        quote: {
+          text: '흥미로운 역설은, 내가 나 자신을 있는 그대로 수용할 때 비로소 내가 변화할 수 있다는 사실이다.',
+          author: '칼 로저스, 《진정한 사람되기》 (1961)'
+        },
+        travel: '어두운 지하실의 감자 한 알이 창문 틈 빛을 향해 싹을 틔우듯, 칼 로저스는 인간에게도 안전한 관계의 토양이 주어지면 스스로 성장하고 통합하려는 실현 경향성이 있다고 보았습니다. 조건부 사랑에서 생긴 가치의 조건이 진짜 경험과 자기개념을 갈라놓아 불안을 낳지만, 진솔함(일치성)·존재 자체의 존중·깊은 공감이 만나는 관계 속에서 방어벽이 내려가고 진정한 변화가 시작됩니다.',
+        concepts: [
+          '실현 경향성: 안전한 환경에서 스스로 성장·통합하려는 유기체의 내재적 동기',
+          '가치의 조건과 자기개념 불일치: 조건부 사랑이 만든 가면과 실제 경험 사이의 괴리가 불안을 유발',
+          '치유적 관계의 3대 핵심 조건: 일치성(진솔성) · 무조건적 긍정적 존중 · 공감적 이해',
+          '수용과 변화의 역설: 외부 교정 압력은 방어를 높이고, 온전한 수용이 변화의 문을 엶',
+          '충분히 기능하는 사람: 완성품이 아니라 경험에 열려 끊임없이 성장하는 과정의 인간'
+        ],
+        works: '칼 로저스 《내담자 중심 치료》(1951), 〈치료적 성격 변화의 필요충분조건〉(1957), 《진정한 사람되기》(1961), APA 관계 메타분석(Norcross & Lambert, 2019)',
+        debate: '3대 관계 태도의 효과는 강한 근거(A)이나 위스콘신 조현병 연구(1967) 등에서 중증 장애의 단독 충분조건은 아님이 확인됨; 롤로 메이의 낙관주의·악의 문제 비판 및 문화적 적용 한계.',
+        connections: ['GREAT-BOOKS-013', 'GREAT-QUESTIONS-013'],
+        questions: [
+          '어린 시절이나 살아오면서 내 안에 굳어진 문장 가운데 "나는 [ ____ ]할 때만 가치 있는 사람이다"라는 숨겨진 조건이 있다면 무엇인가?',
+          '지금 내가 가장 서둘러 고치고 싶어서 다그치고 있는 약점 하나를 판단하지 않고 잠시 있는 그대로 바라보아 줄 때 어떤 새로운 마음이 올라오는가?',
+          '가까운 가족이나 동료와 대화할 때, 내가 고쳐 주어야 할 대상으로 대하는 순간과 스스로 답을 찾을 힘을 지닌 한 사람으로 신뢰하며 경청하는 순간은 어떤 차이를 만드는가?'
+        ]
+      },
+      {
+        id: 'SCIENCE-014',
+        category: '과학사',
+        title: '계산 이론과 튜링 기계',
+        subtitle: '알고리즘의 수학적 정의, 보편 컴퓨터의 탄생, 그리고 계산 불가능성의 증명',
+        period: '1936 · 앨런 튜링 · 알론조 처치',
+        summary: '무한 테이프와 유한 상태표로 계산을 정의한 튜링 기계, 하드웨어와 소프트웨어를 분리한 보편 튜링 기계, 대각선 논법으로 밝힌 정지 문제 계산 불가능성.',
+        keywords: ['튜링 기계', '보편 튜링 기계', '정지 문제', '처치-튜링 명제', '튜링 테스트'],
+        quote: {
+          text: '기계적 절차로 풀 수 없는 문제가 있음을 증명하려면, 먼저 기계적으로 계산한다는 것이 무엇인지부터 엄밀히 정의해야 한다.',
+          author: '앨런 튜링, 1936년 〈계산 가능한 수에 관하여〉 핵심 문제의식'
+        },
+        travel: '1935년 22세의 앨런 튜링은 힐베르트의 결정 문제를 풀기 위해 모눈종이 앞에서 계산하는 인간 계산원의 행동을 극한까지 단순화해 튜링 기계를 고안했습니다. 원래는 "수학에는 알고리즘으로 풀 수 없는 한계(정지 문제)가 있다"는 부정적 증명을 위해 만든 사고실험이었지만, 그 과정에서 다른 모든 기계의 설계도(소프트웨어)를 읽어 실행하는 보편 튜링 기계가 탄생하며 오늘날 디지털 문명의 설계도가 열렸습니다.',
+        concepts: [
+          '튜링 기계: 무한 테이프·읽기/쓰기 헤드·유한 상태표만으로 모든 알고리즘 계산을 정의',
+          '보편 튜링 기계(UTM): 프로그램을 데이터로 읽어 실행하는 하드웨어·소프트웨어 분리의 원리',
+          '정지 문제의 계산 불가능성: 모든 프로그램의 멈춤 여부를 판별하는 만능 알고리즘은 존재 불가',
+          '처치-튜링 명제: 튜링 기계·람다 대수·재귀함수 등 모든 계산 모델의 수학적 동치성',
+          '계산 가능성 vs 복잡도(P vs NP) 및 양자컴퓨터의 확장 처치-튜링 명제'
+        ],
+        works: 'Alan M. Turing 〈On Computable Numbers〉(1936) · 〈Computing Machinery and Intelligence〉(1950), Alonzo Church(1936), Andrew Hodges 《Alan Turing: The Enigma》',
+        debate: '양자컴퓨터도 정지 문제의 벽은 넘지 못한다는 사실과 속도 혁명의 구분, 튜링 테스트(1950) vs 존 설의 중국어 방 반론, 미해결 밀레니엄 난제 P vs NP.',
+        connections: ['PHILOSOPHER-013', 'IDEAS-013'],
+        questions: [
+          '내가 복잡하다고 느끼며 미루고 있는 문제나 작업 가운데, 튜링처럼 핵심 동작 몇 가지로 가장 단순하게 분해해 보면 새로운 해법이 보일 것 같은 것은 무엇인가?',
+          '나의 일과 삶, 공동체 운영에서 완벽한 자동화 규칙이나 매뉴얼만으로 해결할 수 없어 매 순간 사람의 깨어 있는 판단과 책임이 개입해야 하는 영역은 어디인가?',
+          'AI가 인간의 언어를 정교하게 흉내 내는 오늘날, 결코 알고리즘으로 환원되지 않는 나만의 고유한 인간적 이해와 사유의 자리는 무엇이라고 생각하는가?'
+        ]
+      },
+      {
+        id: 'GREAT-BOOKS-013',
+        category: '고전 원전',
+        title: '한나 아렌트 《인간의 조건》',
+        subtitle: '노동과 소비에 갇힌 현대인에게 공적 행위, 탄생성, 용서와 약속의 존엄을 되묻다',
+        period: '1958 · 20세기 정치철학',
+        summary: '노동(Labor)·작업(Work)·행위(Action)의 3분법, 복수성과 탄생성, 근대의 세계 소외 진단, 그리고 행위의 비가역성과 예측 불가능성을 구원하는 용서와 약속의 정치철학.',
+        keywords: ['활동적 삶', '노동·작업·행위', '복수성', '탄생성', '용서와 약속'],
+        quote: {
+          text: '행위 과정의 비가역성에 대한 유일한 구원책은 용서하는 능력이다. 예측 불가능성에 대한 구원책은 약속을 하고 지키는 능력에 있다.',
+          author: '한나 아렌트, 《인간의 조건》 제5장 33절'
+        },
+        travel: '1957년 스푸트니크 발사와 공장 자동화의 물결을 보며 한나 아렌트는 "우리가 지금 무엇을 하고 있는지 사유하기"를 제안했습니다. 그녀는 인간의 활동을 생존을 위한 순환(노동), 내구성 있는 세계 제작(작업), 서로 다른 시민들이 광장에서 말하며 새 시작을 여는 정치적 활동(행위)으로 나누고, 소비사회가 모든 것을 노동으로 환원해 버린 세계 소외 속에서 인간이 다시 탄생성(새로운 시작)을 회복할 길을 찾습니다.',
+        concepts: [
+          '활동적 삶(Vita Activa): 노동(생물학적 순환) · 작업(인공 세계 제작) · 행위(타자와의 말과 시작)',
+          '복수성(Plurality): 평등하면서도 결코 똑같지 않은 고유한 인간들의 공존 조건',
+          '탄생성(Natality): 인간은 죽기 위해가 아니라 세상에 없던 새로운 일을 시작하기 위해 태어남',
+          '사회적 영역의 부상과 세계 소외: 정치가 국민 가계 관리로 축소되고 사적 내면으로 도피함',
+          '용서와 약속: 과거의 복수 연쇄를 끊는 용서와 불확실한 미래에 신뢰의 섬을 세우는 약속'
+        ],
+        works: '한나 아렌트 《인간의 조건》(1958, 이진우·태정호 역), 《전체주의의 기원》(1951), 《예루살렘의 아이히만》(1963)',
+        debate: '공적·사적 영역의 엄격한 구분이 여성·경제 정의 문제를 배제할 위험(피트킨·프레이저·벤하비브), 마르크스 노동관 도식화 반론, 고대 그리스 폴리스 이상화 논란.',
+        connections: ['PHILOSOPHER-014', 'GREAT-QUESTIONS-013', 'PSYCHOLOGY-013'],
+        questions: [
+          '지난 한 주 동안 내가 보낸 시간을 노동·작업·행위 세 틀로 돌아본다면, 나의 에너지는 어느 영역에 가장 많이 쓰였고 지금 가장 목마른 영역은 무엇인가?',
+          '자동화와 AI가 수많은 작업을 대신해 주는 시대에, 바쁘게 효율을 높이는 관성에서 잠시 멈추어 서서 꼭 되물어 보아야 할 나의 지금 행위는 무엇인가?',
+          '내 삶의 관계와 공동체 안에서 새로운 시작(탄생성)을 열기 위해 지금 내가 건네거나 받아들여야 할 용서 혹은 약속이 있다면 그것은 무엇일까?'
+        ]
+      },
+      {
+        id: 'CIVILIZATION-013',
+        category: '문명사',
+        title: '중국 초기 청동기 문명',
+        subtitle: '황허의 갑골문·청동 제기와 장강 삼성퇴의 청동 가면이 공존한 다원적 청동기 세계',
+        period: 'c. 1900–771 BCE · 황허·장강 유역',
+        summary: '얼리터우·상(은허)·서주와 쓰촨 삼성퇴의 다원적 청동기 문명. 분할 거푸집 청동 제기, 갑골문·금문, 여성 군사 지휘관 부호묘, 서주 주공의 천명 사상과 예악 질서.',
+        keywords: ['분할 거푸집', '갑골문', '은허 부호묘', '삼성퇴', '천명 사상'],
+        quote: {
+          text: '하늘은 특정 혈통만 영원히 편애하지 않으며, 오직 덕을 닦고 백성을 보호하는 자에게 천명을 맡긴다.',
+          author: '서주 초기 주공 단의 천명(天命)·경덕보민 사상 요지'
+        },
+        travel: '기원전 1200년경 은허의 궁전 마당에서는 거북 배딱지를 불로 지져 갈라진 금으로 미래를 묻고 동아시아 최초의 체계적 문자(갑골문)를 새겼으며, 같은 시각 쓰촨 분지 삼성퇴에서는 거대한 청동 가면과 높이 4m 청동 신목에 제사를 올렸습니다. 기원전 1046년경 상나라를 무너뜨린 서주는 인신 공희를 축소하고 도덕적 책임에 기반한 천명 사상과 예악 질서를 세워 이후 3,000년 동아시아 문명의 원형을 주조했습니다.',
+        concepts: [
+          '분할 거푸집(Piece-Mold) 주조술: 점토 거푸집을 조립해 〈후무무정〉 같은 대형 청동 제기를 제작',
+          '갑골문과 금문: 오늘날 한자 문명으로 3,300년간 직접 계승된 살아 있는 문자 전통',
+          '황허 중원과 장강 삼성퇴의 다원 공존: 단일 중원 서사를 넘어선 상호 교류권(Interaction Sphere)',
+          '부호묘(婦好墓): 1만 3천 병력을 지휘한 상나라 왕실 여성 사령관의 실물 고고학 증거',
+          '서주의 천명(天命)과 예악·종법제: 신정 왕권에서 도덕적 정치 책임으로의 패러다임 전환'
+        ],
+        works: '허난 안양 은허(UNESCO 세계유산) 및 부호묘, 〈후무무정〉·〈이궤〉·〈하존〉, 쓰촨 삼성퇴 제사갱(1–8호), 《시경》·《서경》',
+        debate: '얼리터우 문화의 하(夏) 왕조 비정 논쟁(문자 부재 신중론), 상나라 대규모 인신 공희의 신정 정치적 성격, 삼성퇴 3–8호 제사갱(2020–2022)과 서주 건국 연대 논쟁.',
+        connections: ['MYTHOLOGY-013', 'CHRONOLOGY-014'],
+        questions: [
+          '거북 등껍질 대신 데이터 예측과 알고리즘으로 미래의 불안을 달래는 오늘날, 미래를 통제하려는 욕망과 통제할 수 없는 시간을 겸손히 받아들이는 지혜는 어떻게 다른가?',
+          '서주의 천명 사상처럼 오늘 내가 맡고 있는 작은 자리(가정·작업실·공동체)에서 신뢰와 권한이 유지되려면, 내가 결코 잃지 말아야 할 나만의 덕(책임)은 무엇인가?',
+          '내가 당연하게 받아들이고 있는 하나의 중심 서사 바깥에서, 내가 아직 미처 보지 못했거나 귀 기울이지 못했던 또 다른 중심(다양한 목소리)은 어디에 있을까?'
+        ]
+      },
+      {
+        id: 'MYTHOLOGY-013',
+        category: '신화·상징',
+        title: '에누마 엘리시',
+        subtitle: '태초의 물과 혼돈 괴물의 투쟁 속에서 세워진 바빌로니아의 우주 질서와 인간관',
+        period: '기원전 12세기 말 성립 유력 · 고대 바빌로니아',
+        summary: '태초의 압수와 티아마트, 마르두크의 혼돈 괴물 격퇴와 시신 분할 창조, 반역신 킹구의 피로 빚은 인간, 아키투 새해 축제, 그리고 구약 창세기 1장과의 비교문화 대조.',
+        keywords: ['티아마트', '마르두크', '카오스캄프', '킹구의 피', '아키투 축제'],
+        quote: {
+          text: '저 위 하늘이 아직 이름 불리지 않았을 때, 아래 대지가 아직 이름을 얻지 못했을 때...',
+          author: '《에누마 엘리시》 제1서판 제1–2행'
+        },
+        travel: '태초의 두 물(담수 압수·염수 티아마트)에서 태어난 젊은 신들의 소음으로 시작된 갈등은, 영웅신 마르두크가 폭풍과 화살로 혼돈 괴물 티아마트를 물리치고 그 시신을 반으로 갈라 하늘과 땅을 세우는 우주적 승리로 이어집니다. 매년 봄 바빌론 에사길라 신전의 아키투 축제에서 낭송되던 이 서사시는, 반역신 킹구의 피로 신들의 노역을 대신할 인간을 빚었다고 노래하며 고대 제국의 세계관을 선명히 드러냅니다.',
+        concepts: [
+          '압수·티아마트와 이름의 창조력: 이름을 부여하는 행위가 곧 존재와 우주 질서의 확립',
+          '혼돈 괴물과의 투쟁(Chaoskampf): 우주는 무력으로 혼돈을 제압해 유지하는 위태로운 승리',
+          '킹구의 피로 빚은 인간: 신들의 노역(제물·운하)을 대신 떠맡는 종으로서의 인간관',
+          '에사길라 신전과 마르두크의 50개 이름: 전통 최고신 엔릴을 대체한 바빌론 국가 신학',
+          '창세기 1장과의 비교문화 대조: 공유된 고대 근동 표상 속 신통기 부재·말씀 창조·하나님의 형상이라는 전복'
+        ],
+        works: '니네베 아슈르바니팔 도서관 7개 설형문자 점토판(대영박물관), 〈바빌론 이슈타르 문 무슈후슈 용 부조〉(페르가몬 박물관), W. G. Lambert 《Babylonian Creation Myths》(2013)',
+        debate: '성립 연대 논쟁(함무라비 시대 vs 네부카드네자르 1세 시대 주류), 창세기 1장과의 직접 문헌 의존설 비판 및 탈신화화 대항 서사 해석, 아키투 축제의 정치 통제 의례 성격.',
+        connections: ['CIVILIZATION-013', 'CHRONOLOGY-014'],
+        questions: [
+          '오늘날 우리가 살아가는 현대 사회 역시 인간을 존엄한 목적 그 자체로 대하는가, 아니면 거대한 시스템의 유지와 노역을 위해 소모되는 존재처럼 취급하고 있지는 않은가?',
+          '내 삶과 사유의 세계에서 아직 막연한 불안이나 혼돈(이름 없는 물)으로 떠돌고 있지만, 정확한 이름을 붙여 주는 순간 비로소 다룰 수 있게 될 문제나 감정은 무엇인가?',
+          '바빌로니아인들이 매년 봄 아키투 축제에서 질서를 갱신했듯, 나에게도 한 해나 하루를 새롭게 열기 위해 반복해서 되새기고 싶은 나만의 질서와 감사의 언어는 무엇인가?'
+        ]
+      },
+      {
+        id: 'GREAT-QUESTIONS-013',
+        category: '위대한 질문',
+        title: '인간은 과거를 어떻게 기억하는가?',
+        subtitle: '기억의 궁전과 집단 기억, 감각의 회복과 증언의 윤리 사이에서',
+        period: '통합 인문학 · 고대~현대',
+        summary: '아우구스티누스·알박스·리쾨르의 철학, 프루스트와 프리모 레비의 문학, 달리와 마야 린의 시각예술, 말러와 쇼스타코비치의 음악, 현대 인지심리학으로 탐구한 기억의 본질.',
+        keywords: ['기억의 궁전', '집단 기억', '비자발적 기억', '화해의 망각', '재구성적 기억'],
+        quote: {
+          text: '기억은 충실함을 추구하고 역사는 진실을 추구하며, 진실을 정직하게 애도한 뒤에야 원한에서 풀려나는 화해의 망각이 열린다.',
+          author: '폴 리쾨르, 《기억, 역사, 망각》 (2000) 핵심 논지'
+        },
+        travel: '기억은 머릿속 비디오테이프가 아니라 현재의 내가 과거를 매 순간 다시 불러내고 재구성하는 창조적 행위입니다. 홍차에 적신 마들렌 한 입에서 잃어버린 시간 전체를 되살리는 프루스트의 경이와, 권력의 망각 강요에 맞서 아우슈비츠와 바비 야르의 이름을 끝까지 새기는 프리모 레비·마야 린·쇼스타코비치의 증언은, 우리가 무엇을 기억하고 무엇을 화해의 망각으로 건네줄지 묻습니다.',
+        concepts: [
+          '기억의 궁전(아우구스티누스): 과거를 현재에 품어 자아 정체성을 지탱하는 내면의 광장',
+          '집단 기억과 사회적 틀(모리스 알박스): 개인 기억도 가족·언어·공동체의 틀 안에서 유지됨',
+          '비자발적 기억(프루스트) vs 증언의 의무(프리모 레비): 감각적 회복과 윤리적 저항의 양극',
+          '정당한 기억과 화해의 망각(폴 리쾨르): 기억의 과잉·조작·강요를 경계하는 기억의 윤리',
+          '재구성적 기억과 망각의 적응 기능(바틀렛·로프터스·섁터): 미래 대비를 위한 가변적 기억'
+        ],
+        works: '아우구스티누스 《고백록》 10권, 리쾨르 《기억, 역사, 망각》, 프루스트 《스완네 집 쪽으로》, 프리모 레비 《이것이 인간인가》, 달리 〈기억의 지속〉, 마야 린 〈베트남 참전용사 기념비〉, 말러 〈죽은 아이를 그리는 노래〉, 쇼스타코비치 〈교향곡 13번 바비 야르〉',
+        debate: '기억의 심리적 취약성(오정보 효과·왜곡)과 역사적 증언 의무 사이의 긴장, 그리고 모든 실수를 영구 저장하는 디지털 완전 기억 시대의 망각 권리 문제.',
+        connections: ['GREAT-BOOKS-013', 'LITERATURE-013', 'PSYCHOLOGY-013'],
+        questions: [
+          '어떤 특정한 계절의 냄새, 노래 한 소절, 혹은 오래된 물건을 마주했을 때 잊고 있던 과거의 한 시절이 통째로 눈앞에 되살아났던 순간은 언제였는가?',
+          '내가 오래도록 마음속에 간직해 온 중요한 기억(혹은 아픈 기억) 하나는 당시의 사실 그대로인가, 아니면 지금의 내가 의미를 부여하며 다시 써 내려간 이야기인가?',
+          '오늘 나의 삶과 공동체에서 절대 잊지 말고 끝까지 증언해야 할 기억과, 이제는 평온히 내려놓고 화해의 망각으로 건네주어야 할 과거의 무게는 각각 무엇일까?'
+        ]
+      },
+      {
+        id: 'ATLAS-012',
+        category: '성경 연구',
+        title: '예수님 시대 갈릴리의 지리',
+        subtitle: '상·하부 갈릴리의 지형, 갈릴리 호수의 복음의 삼각형, 그리고 1세기 유대인 마을의 고고학',
+        period: '1세기 CE (4 BCE–39 CE) · 상·하부 갈릴리',
+        summary: '해수면 아래 210m 갈릴리 호수의 미기후, 나사렛에서 가버나움으로의 사역 거점 이동, 막달라 1세기 회당과 메노라 석재, 그리고 이방의 갈릴리 통념을 뒤집은 고고학 표지.',
+        keywords: ['복음의 삼각형', '막달라 석재', '가버나움', '세포리스', '벳새다 논쟁'],
+        quote: {
+          text: '1세기 갈릴리는 이방인들이 섞여 살던 외딴 시골이 아니라, 석제 정결 용기와 미크베, 회당을 지키며 예루살렘 성전을 바라보던 유대인 농부와 어부들의 땅이었다.',
+          author: '현대 갈릴리 성서고고학 종합 (Mark Chancey · Sean Freyne)'
+        },
+        travel: '나사렛의 조용한 산간 농촌에서 내려와 호수 북서안의 교통·국경 세관 요충지 가버나움을 사역 본부로 삼으신 예수의 발걸음은, 호수 서안(유대인 다수 지역)과 동안(헤롯 빌립·이방 데가볼리 지역)의 정치·문화 국경을 넘나드는 월경의 동선이었습니다. 2009년 막달라에서 발굴된 1세기 회당과 예루살렘 성전 메노라가 새겨진 막달라 석재는 1세기 갈릴리의 생생한 유대적 정체성을 증언합니다.',
+        concepts: [
+          '상부 vs 하부 갈릴리: 험준한 산지(상부)와 해변길 지선이 통과하는 비옥한 구릉·계곡(하부)',
+          '갈릴리 호수(-210m)와 복음의 삼각형: 갑작스러운 돌풍 기상과 가버나움·벳새다·고라신 거점',
+          '유대인 정체성 4대 고고학 표지: 석제 정결 용기, 미크베, 돼지 뼈 부재, 1세기 회당',
+          '헤롯 안티파스의 도시화(세포리스·디베랴): 지근거리 두 신도시 미방문의 정치·사회적 배경',
+          '벳새다 위치 논쟁: 호숫가 엘-아라지(2022년 베드로 비문 모자이크) vs 내륙 엣-텔'
+        ],
+        works: '복음서 갈릴리 본문(마 4·11장, 막 1·4–6장, 요 2·6장), 요세푸스 《유대 전쟁사》 3권, Mark Chancey 《The Myth of a Gentile Galilee》(2002), 막달라·가버나움·엘-아라지 발굴 보고',
+        debate: '고도 헬라화 갈릴리 가설의 퇴조와 유대인 다수 갈릴리 주류 확립, 벳새다(엘-아라지 vs 엣-텔) 및 가나(키르벳 가나 vs 카프르 칸나) 최종 비정 경합.',
+        connections: ['CHRONOLOGY-014', 'DAILY-LIFE-014'],
+        questions: [
+          '화려한 신도시 세포리스와 디베랴 대신 평범한 어촌과 국경 세관 마을 가버나움을 중심 무대로 삼으신 공간적 선택은 오늘 나에게 어떤 시선을 건네는가?',
+          '유대인 마을(서안)과 이방인 데가볼리(동안)를 배로 오가며 경계를 넘나든 갈릴리 호수의 동선처럼, 내 삶에서 익숙한 울타리를 넘어 건너가 보아야 할 경계는 어디인가?',
+          '막달라 1세기 회당의 메노라 석재처럼, 지리적 거리와 상관없이 한 공동체의 정체성과 중심을 붙들어 주는 나의 핵심 상징과 기억의 자리는 무엇인가?'
+        ]
+      },
+      {
+        id: 'CHRONOLOGY-014',
+        category: '성경 연구',
+        title: '다윗·솔로몬 통일왕국 연대와 셰숑크 1세 원정',
+        subtitle: '아시리아 일식·이집트 카르나크 비문·방사성탄소 편년으로 읽는 기원전 10세기',
+        period: 'c. 1050–925 BCE · 이스라엘·유다·이집트',
+        summary: '763 BCE 아시리아 일식에서 고정된 853/841 BCE 역산 왕국 분열(931/930 BCE), 이집트 셰숑크 1세(시삭) 가나안 원정(c. 925 BCE), 그리고 철기 IIA 방사성탄소 편년 논쟁.',
+        keywords: ['931/930 BCE 분열', '셰숑크 1세 원정', '카르나크 비문', '텔 단 석비', '철기 IIA 편년'],
+        quote: {
+          text: '아시리아 기록에서 역산한 르호보암 제5년(926/925 BCE)과 독립된 이집트 제22왕조 셰숑크 1세의 원정 연대(c. 925 BCE)는 오차 범위 1–2년 이내에서 교차 일치한다.',
+          author: '성서 연대기 동기화 핵심 근거 (Edwin Thiele · Kenneth Kitchen)'
+        },
+        travel: '기원전 11세기 중반부터 10세기 후반까지 약 150년간 이집트와 아시리아가 모두 물러난 고대 근동의 권력 공백기 속에서 다윗과 솔로몬의 통일왕국이 성장했습니다. 그러나 솔로몬 사후 불과 5년 만에 이집트 셰숑크 1세(성경의 시삭)가 가나안 150여 성읍을 휩쓴 카르나크 비문과 므깃도 석비 파편은, 성경 역사가 세계사 절대 연표에 단단히 맞물리는 결정적 동기화 지점이 됩니다.',
+        concepts: [
+          '763 BCE 일식과 853/841 BCE 고정점: 아합(카르카르)과 예후(검은 오벨리스크)에서 역산한 931/930 BCE 분열',
+          '셰숑크 1세(시삭) 원정(c. 925 BCE): 카르나크 부바스티스 문 비문·므깃도 석비와 왕상 14:25 교차 확증',
+          '텔 단 석비(c. 840–825 BCE): 성경 외 최초로 남유다 왕조를 다윗의 집으로 공인한 아람어 비문',
+          '철기 IIA 방사성탄소 편년 논쟁: 핀켈슈타인의 저연대설(c. 920 BCE) vs 마자르의 수정 전통연대설(c. 980 BCE)',
+          '사울 통치 연수(삼상 13:1) 손상과 다윗·솔로몬 40년 개산치 논쟁'
+        ],
+        works: '카르나크 부바스티스 문 비문, 므깃도 셰숑크 1세 석비, 텔 단 석비, Edwin Thiele(1983), Kenneth Kitchen(2003), Amihai Mazar(2005/2011), Israel Finkelstein(1996/2013)',
+        debate: '카르나크 지명 목록의 예루살렘 미등재 이유, 므깃도·하솔·게셀 6실 성문의 10세기 솔로몬 vs 9세기 오므리 귀속 논쟁, 2024년 다윗 성 PNAS 방사성탄소 연구.',
+        connections: ['ATLAS-012', 'DAILY-LIFE-014', 'CIVILIZATION-013'],
+        questions: [
+          '성경 본문과 이집트·아시리아 비문, 방사성탄소 데이터를 서로 대조하며 확증된 사실과 논쟁 중인 추정을 정직하게 구분하는 태도는 나의 신앙과 역사 이해에 어떤 유익을 주는가?',
+          '거대 제국이 잠시 물러난 짧은 평화의 공백기에 피어난 통일왕국과, 분열 직후 찾아온 셰숑크 1세의 위기는 공동체의 내적 화합에 대해 무엇을 일깨워 주는가?',
+          '역사적 증거가 단번에 모든 퍼즐을 채워 주지 않는 불확실성 앞에서, 성급한 단정 대신 겸손하고 성실한 탐구를 이어 간다는 것은 어떤 태도일까?'
+        ]
+      },
+      {
+        id: 'DAILY-LIFE-014',
+        category: '성경 연구',
+        title: '성경 시대의 노예제와 종속 노동',
+        subtitle: '고대 이스라엘의 부채 종살이에서 1세기 로마 노예제와 빌레몬서의 형제 공동체까지',
+        period: '철기 시대 이스라엘 ~ 1세기 로마 제국',
+        summary: '고대 이스라엘의 소농 가내 부채 종살이(6년 해방·도망 노예 송환 금지)와 1세기 로마의 대규모 노예 사회(폼페이 노예의 방·델피 해방 비문·소 플리니우스 서신·빌레몬서)의 시대적 구분.',
+        keywords: ['부채 종살이', '안식년 해방', '로마 노예제', '폼페이 노예의 방', '빌레몬서'],
+        quote: {
+          text: '이제는 종과 같이 대하지 아니하고 종 이상으로 곧 사랑받는 형제로 둘 자라.',
+          author: '사도 바울, 빌레몬서 1장 16절'
+        },
+        travel: '성경 시대의 노예제는 18–19세기 인종 기반 대서양 노예제와 본질적으로 달랐으며, 철기 시대 이스라엘과 1세기 로마 제국 사이에도 거대한 구조적 차이가 있었습니다. 구약 율법은 함무라비 법전의 도망 노예 은닉 사형 규정과 정반대로 도망 노예 송환을 금지하고 6년 해방을 명했고, 1세기 로마의 거대한 노예 사회 한가운데서 바울은 노예 오네시모를 주인 빌레몬에게 "사랑받는 형제"로 돌려보내며 기존 질서 안에 내적 전복의 씨앗을 심었습니다.',
+        concepts: [
+          '소농 부채 종살이(이스라엘) vs 대규모 노예제 사회(1세기 로마 인구 15–30%)의 결정적 구분',
+          '구약 율법의 인도적 제한: 6년 안식년 해방, 신체 상해 시 즉각 해방, 도망 노예 송환 금지(신 23:15)',
+          '폼페이 치비타 줄리아나 노예의 방(2021–2023 발굴): 1세기 로마 노예 가족의 실제 열악한 주거 실물',
+          '델피 신성 해방 비문과 페쿨리움: 값을 치르고 자유인이 되는 해방 노예(리베르투스) 관습',
+          '소 플리니우스 서신(9.21)과 빌레몬서: 주인의 친구 중재 관습 속에서 형제애로 나아가는 초대 교회'
+        ],
+        works: '출 21장·신 15·23장·렘 34장·느 5장·고전 7장·빌레몬서, 함무라비 법전, 엘레판티네 타무트 해방 파피루스, 세네카 《도덕 서한집》 47, Keith Bradley(1994), Gregory Chirichigno(1993)',
+        debate: '고린도전서 7:21(자유를 택하라 vs 현 신분 유지) 번역 논쟁, 오네시모의 도망 노예설 vs 주인의 친구 중재 요청설(Peter Lampe), 바울의 법적 해방 요청 여부.',
+        connections: ['ATLAS-012', 'CHRONOLOGY-014'],
+        questions: [
+          '고대 이스라엘의 율법 이상(6년 해방)과 예레미야 34장의 현실(해방 후 다시 잡아들임) 사이의 간극을 보며, 오늘 우리 사회의 선언된 가치와 실제 삶 사이에는 어떤 간극이 있는가?',
+          '기존의 불평등한 구조 안에서 노예 오네시모를 "종 이상으로 곧 사랑받는 형제"로 부른 빌레몬서의 언어는, 오늘 나의 관계 속에서 지위와 역할을 넘어 사람을 존중하는 태도에 무엇을 묻는가?',
+          '역사적 맥락을 무시하고 현대의 잣대로 과거를 단죄하지도, 반대로 과거의 고통을 미화하지도 않는 균형 잡힌 시선은 어떻게 기를 수 있을까?'
+        ]
+      }
+    
+,
+      {
+        id: 'ATLAS-CITY-014',
+        category: '성경 연구',
+        title: '고대 도시: 게셀 (Gezer)',
+        subtitle: '해안 평야와 예루살렘 산지를 잇는 쉐펠라 북부의 고대 관문 성읍',
+        period: '청동기 시대 ~ 헬레니즘 시대 · 텔 게제르',
+        summary: '지중해 연안로와 예루살렘 산지 계곡 통로가 만나는 길목에서 가나안·이집트·이스라엘·헬레니즘 시대의 층위와 고대 농업 달력을 품은 관문 성읍.',
+        keywords: ['쉐펠라 관문', '거석 열주', '게셀 달력', '솔로몬 요새', '텔 게제르'],
+        quote: {
+          text: '해안과 산지가 만나는 길목에 자리한 도시는 언제나 교역과 변화, 그리고 시대의 긴장이 교차하는 자리였다.',
+          author: '성경 아틀라스 · 게셀(Gezer) 탐색 노트'
+        },
+        travel: '텔 게제르는 지중해 연안 평야에서 예루살렘 중앙 산지로 오가는 길목의 쉐펠라 북단 구릉에 자리합니다. 여러 세력이 오가는 교통의 요충지였기 때문에 중기 청동기의 거석 열주, 철기 시대의 방어 유구, 농사 주기를 기록한 게셀 달력, 헬레니즘 경계 비문 등 다층적인 흔적이 쌓였습니다.',
+        concepts: [
+          '쉐펠라 북부 관문: 해안 간선로와 산지 계곡 통로가 만나는 전략적 길목',
+          '중기 청동기 거석 열주: 고대 가나안 의례·기념 공간을 보여 주는 대표 유구',
+          '게셀 달력: 파종·수확·과일 수확 등 농경 작업 순서로 계절의 흐름을 담은 고대 명문',
+          '성경 본문과 고고학의 대화: 여호수아·열왕기상 기록과 층위·유물을 구분해 살피는 시선'
+        ],
+        works: '여호수아 10·12·16장, 열왕기상 9:15–17, 맥알리스터·데버·울프·오티즈 발굴 보고',
+        debate: '철기 시대 성문·성벽 유구의 층위 편년 논쟁과 문헌 기록·물질문화의 해석 경계.',
+        connections: ['ATLAS-012', 'CHRONOLOGY-014', 'DAILY-LIFE-014'],
+        questions: [
+          '해안과 산지가 만나는 길목의 도시처럼, 교차로에 선 공간이 공동체에 주는 기회와 과제는 무엇인가?',
+          '오래된 유물과 성경의 지명을 함께 읽을 때, 우리가 놓치지 말아야 할 균형 감각은 무엇일까?',
+          '내 삶의 일상에서도 여러 길이 만나는 자리에서 신중하게 선택해야 할 기준은 무엇인가?'
+        ]
+      },
+      {
+        id: 'ANCIENT-TEXT-015',
+        category: '성경 연구',
+        title: '실로암 터널 비문',
+        subtitle: '기원전 8세기 말 예루살렘 암반 수로 관통의 순간을 담은 고대 히브리어 금석문',
+        period: 'c. 701 BCE 직전 · 예루살렘',
+        summary: '기혼 샘에서 실로암 못까지 533m 암반을 양쪽에서 뚫어 한가운데서 만난 석공들의 극적인 순간을 고대 히브리어로 새긴 금석문.',
+        keywords: ['실로암 터널', '기혼 샘', '고대 히브리어', '히스기야 수로', '금석문'],
+        quote: {
+          text: '양쪽에서 뚫고 들어오던 두 손길이 마침내 서로의 소리를 듣고 맞닿았을 때, 물길이 열렸다.',
+          author: '실로암 터널 비문 · 고대 히브리어 금석문 맥락'
+        },
+        travel: '기원전 8세기 말 예루살렘에서는 성 밖 기혼 샘의 물을 성 안 실로암 못으로 끌어들이기 위해 단단한 석회암 암반 아래로 긴 수로를 뚫었습니다. 왕의 거창한 승전 선언 대신, 양쪽에서 파 들어오던 두 작업반이 서로의 소리를 들으며 마침내 관통한 현장의 순간을 남긴 이 비문은 고대 기술과 사람의 숨결을 가까이 느끼게 합니다.',
+        concepts: [
+          '양방향 암반 굴착: 기혼 샘과 실로암 못을 잇는 약 533m 지하 수로 토목 사업',
+          '현장의 숨결: 왕의 업적 찬양보다 굴착이 관통되던 순간을 전하는 고대 히브리어 금석문',
+          '문헌과 유물의 대조: 열왕기하 20:20·역대하 32:30의 기록과 실제 수로 유구의 만남'
+        ],
+        works: '열왕기하 20:20, 역대하 32:30, 실로암 터널 비문(이스탄불 고고학 박물관 소장 · 현장 복제판)',
+        debate: '수로 굴착 공법과 시공 단계, 성경 기록과의 세부 연대·층위 대조 연구.',
+        connections: ['ATLAS-012', 'CHRONOLOGY-014', 'ATLAS-CITY-014'],
+        questions: [
+          '거대한 역사 기록 속에서 이름 없는 현장의 숨결이 남긴 울림은 우리에게 무엇을 말해 주는가?',
+          '어둠 속에서 서로의 소리를 들으며 한 지점에서 만났다는 이야기는 협력과 신뢰에 대해 무엇을 비추는가?',
+          '오래된 돌에 새겨진 짧은 글귀를 읽으며 오늘 나에게 남는 여운은 무엇인가?'
+        ]
+      }
+];
+
+    // ============================================================
+    // 상태 관리 (localStorage 연동)
+    // ============================================================
+    const STORAGE_KEYS = {
+      theme: 'jude_os_bookcafe_theme',
+      bookmarks: 'jude_os_bookcafe_bookmarks',
+      memos: 'jude_os_bookcafe_memos'
+    };
+
+    let state = {
+      theme: localStorage.getItem(STORAGE_KEYS.theme) || 'day',
+      activeCategory: '전체',
+      searchQuery: '',
+      bookmarksOnly: false,
+      bookmarks: JSON.parse(localStorage.getItem(STORAGE_KEYS.bookmarks) || '[]'),
+      memos: JSON.parse(localStorage.getItem(STORAGE_KEYS.memos) || '{}'),
+      featuredId: STUDIES[0].id,
+      randomItem: null,
+      activeModalId: null
+    };
+
+    // 유틸리티: 토스트 표시 (alert 미사용)
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // 테마 적용
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(STORAGE_KEYS.theme, theme);
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      if (theme === 'night') {
+        icon.textContent = '☀️';
+        label.textContent = '따스한 낮 모드';
+      } else {
+        icon.textContent = '🕯️';
+        label.textContent = '밤 램프 모드';
+      }
+    }
+
+    // 북마크 토글
+    function toggleBookmark(id, event) {
+      if (event) event.stopPropagation();
+      const exists = state.bookmarks.includes(id);
+      if (exists) {
+        state.bookmarks = state.bookmarks.filter(b => b !== id);
+        showToast('서재 찜 목록에서 해제했습니다.');
+      } else {
+        state.bookmarks.push(id);
+        showToast('내 독서 노트에 서가를 찜했습니다.');
+      }
+      localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(state.bookmarks));
+      updateDrawerBadge();
+      renderCards();
+      if (state.activeModalId === id) updateModalBookmarkBtn(id);
+    }
+
+    // 내 독서 노트 배지 업데이트 (북마크 + 메모 수)
+    function updateDrawerBadge() {
+      const memoKeys = Object.keys(state.memos).filter(k => state.memos[k] && state.memos[k].trim().length > 0);
+      const uniqueCount = new Set([...state.bookmarks, ...memoKeys]).size;
+      document.getElementById('drawerBadgeCount').textContent = uniqueCount;
+    }
+
+    // ============================================================
+    // 히어로: 오늘의 추천 서가 & 오늘의 사유 한 잔
+    // ============================================================
+    function renderFeatured(id) {
+      const item = STUDIES.find(s => s.id === id) || STUDIES[0];
+      state.featuredId = item.id;
+      document.getElementById('featuredMeta').textContent = `${item.id} · ${item.category} · ${item.period}`;
+      document.getElementById('featuredTitle').textContent = item.title;
+      document.getElementById('featuredSummary').textContent = item.summary;
+      const tagsEl = document.getElementById('featuredTags');
+      tagsEl.innerHTML = item.keywords.slice(0, 4).map(kw =>
+        `<span class="text-[11px] px-2.5 py-0.5 rounded-full" style="background-color: var(--bg-subtle); color: var(--text-secondary);">#${kw}</span>`
+      ).join('');
+    }
+
+    function pickRandomFeatured(e) {
+      if (e) e.stopPropagation();
+      const others = STUDIES.filter(s => s.id !== state.featuredId);
+      const next = others[Math.floor(Math.random() * others.length)];
+      renderFeatured(next.id);
+    }
+
+    function drawRandomThought() {
+      const pool = [];
+      STUDIES.forEach(s => {
+        if (s.quote && s.quote.text) {
+          pool.push({ type: '원전 인용', text: `"${s.quote.text}"`, source: `${s.title} (${s.id})`, id: s.id });
+        }
+        s.questions.forEach(q => {
+          pool.push({ type: '사유 질문', text: q, source: `${s.title} · ${s.category}`, id: s.id });
+        });
+      });
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      state.randomItem = picked;
+      document.getElementById('randomTypeBadge').textContent = picked.type;
+      document.getElementById('randomQuoteText').textContent = picked.text;
+      document.getElementById('randomQuoteSource').textContent = `— ${picked.source}`;
+    }
+
+    // ============================================================
+    // 분야별 필터 탭 렌더링
+    // ============================================================
+    function renderCategoryTabs() {
+      const categories = Object.keys(CATEGORY_META);
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = categories.map(cat => {
+        const count = cat === '전체' ? STUDIES.length : STUDIES.filter(s => s.category === cat).length;
+        const isActive = state.activeCategory === cat;
+        const meta = CATEGORY_META[cat];
+        const activeStyle = isActive
+          ? `background-color: ${meta.color}; color: #FAF6F0; border-color: ${meta.color};`
+          : `background-color: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border-soft);`;
+        return `
+          <button type="button" data-category="${cat}"
+                  class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition hover:opacity-90"
+                  style="${activeStyle}">
+            ${cat} <span class="opacity-80 ml-0.5">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.cat-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.category;
+          renderCategoryTabs();
+          renderCards();
+        });
       });
     }
 
-    async function removeBookFromShelf(item) {
-      if (!confirm(`「${item.title}」을(를) 서가에서 빼낼까요?`)) return;
-      setExtraItems(getExtraItems().filter(i => i.id !== item.id));
-      setRemovedIds([...getRemovedIds(), item.id]);
-      setRemovedItems([item, ...getRemovedItems().filter(i => i.id !== item.id)]);
-      lastRemovedItem = item;
-      document.getElementById('readerBackdrop').classList.remove('open');
-      await loadLibrary();
-      showToast(`「${item.title}」을(를) 서가에서 빼냈습니다.`);
+    // ============================================================
+    // 북카드 그리드 렌더링
+    // ============================================================
+    function getFilteredStudies() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return STUDIES.filter(s => {
+        if (state.activeCategory !== '전체' && s.category !== state.activeCategory) return false;
+        if (state.bookmarksOnly && !state.bookmarks.includes(s.id)) return false;
+        if (!q) return true;
+        const haystack = [
+          s.id, s.category, s.title, s.subtitle, s.period, s.summary,
+          s.travel, s.works, s.debate, ...s.keywords, ...s.concepts
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
     }
 
-    async function restoreBookToShelf(item) {
-      setRemovedIds(getRemovedIds().filter(id => id !== item.id));
-      setRemovedItems(getRemovedItems().filter(i => i.id !== item.id));
-      const extras = getExtraItems().filter(i => i.id !== item.id);
-      extras.push(item);
-      setExtraItems(extras);
-      await loadLibrary();
-      renderArchiveList();
-    }
+    function renderCards() {
+      const list = getFilteredStudies();
+      const grid = document.getElementById('cardsGrid');
+      const empty = document.getElementById('emptyState');
+      document.getElementById('resultCountLabel').textContent =
+        `${state.activeCategory} · ${list.length}편의 서가`;
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastMsg').textContent = msg;
-      toast.classList.add('show');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 5500);
-    }
-
-    document.getElementById('btnUndoRemove').onclick = async () => {
-      if (!lastRemovedItem) return;
-      const item = lastRemovedItem;
-      lastRemovedItem = null;
-      document.getElementById('toast').classList.remove('show');
-      await restoreBookToShelf(item);
-    };
-
-    function renderArchiveList() {
-      const listEl = document.getElementById('archiveList');
-      const actionsEl = document.getElementById('archiveActions');
-      const items = getRemovedItems();
-      if (items.length === 0) {
-        listEl.innerHTML = '<p style="text-align:center;padding:28px 10px;color:var(--text-muted);">서가에서 빼낸 책이 없습니다.</p>';
-        actionsEl.style.display = 'none';
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
         return;
       }
-      actionsEl.style.display = 'flex';
-      listEl.innerHTML = '';
-      items.forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'removed-item';
-        row.innerHTML = `<div class="removed-item-info"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.categoryLabel)} · ${escapeHtml(item.id)}</span></div><button class="btn btn-primary" style="padding:6px 11px;font-size:0.8rem;">다시 꽂기</button>`;
-        row.querySelector('button').onclick = () => restoreBookToShelf(item);
-        listEl.appendChild(row);
-      });
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(s => {
+        const meta = CATEGORY_META[s.category] || { color: '#7A2635', bg: '#F6E9EC' };
+        const isBookmarked = state.bookmarks.includes(s.id);
+        const hasMemo = state.memos[s.id] && state.memos[s.id].trim().length > 0;
+        return `
+          <article onclick="openModal('${s.id}')"
+                   class="surface-card book-card book-spine rounded-2xl p-6 pl-7 flex flex-col justify-between cursor-pointer"
+                   style="--spine-color: ${meta.color};">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full shrink-0"
+                        style="background-color: ${meta.bg}; color: ${meta.color};">${s.category}</span>
+                  <span class="text-[11px] font-mono truncate" style="color: var(--text-muted);">${s.id}</span>
+                </div>
+                <button type="button" onclick="toggleBookmark('${s.id}', event)" aria-label="서재 찜하기"
+                        class="w-8 h-8 rounded-full flex items-center justify-center text-sm transition hover:scale-110 shrink-0"
+                        style="background-color: var(--bg-subtle); color: ${isBookmarked ? '#7A2635' : 'var(--text-muted)'};">
+                  ${isBookmarked ? '★' : '☆'}
+                </button>
+              </div>
+
+              <p class="text-[11px] font-medium mb-1" style="color: var(--accent-camel);">${s.period}</p>
+              <h3 class="font-editorial text-lg font-bold leading-snug mb-1.5" style="color: var(--text-primary);">${s.title}</h3>
+              <p class="text-xs font-medium mb-3 line-clamp-2" style="color: var(--text-secondary);">${s.subtitle}</p>
+              <p class="text-xs leading-relaxed line-clamp-3 mb-4" style="color: var(--text-muted);">${s.summary}</p>
+            </div>
+
+            <div class="pt-3.5 border-t flex items-center justify-between gap-2" style="border-color: var(--border-soft);">
+              <div class="flex flex-wrap gap-1">
+                ${s.keywords.slice(0, 3).map(kw =>
+                  `<span class="text-[10px] px-2 py-0.5 rounded-md" style="background-color: var(--bg-subtle); color: var(--text-secondary);">#${kw}</span>`
+                ).join('')}
+              </div>
+              ${hasMemo ? `<span class="text-[11px] shrink-0" style="color: var(--accent-sage);" title="작성한 사유 메모 있음">✍️ 메모</span>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    function pickRandomQuestion() {
-      const pool = [];
-      libraryData.items.forEach(item => (item.questions || []).forEach(q => pool.push({ q, title: item.title, item })));
-      const qEl = document.getElementById('dailyQuestion');
-      const sEl = document.getElementById('dailySource');
-      if (pool.length === 0) { qEl.textContent = '현재 서가에 꽂힌 책이 없습니다.'; sEl.textContent = '-'; return; }
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
-      qEl.textContent = `“${chosen.q}”`;
-      sEl.textContent = `— ${chosen.title}`;
-      sEl.style.cursor = 'pointer';
-      sEl.onclick = () => openReader(chosen.item);
+    // ============================================================
+    // 몰입형 '서재 열람실' 모달
+    // ============================================================
+    function updateModalBookmarkBtn(id) {
+      const isBookmarked = state.bookmarks.includes(id);
+      document.getElementById('modalBookmarkIcon').textContent = isBookmarked ? '★' : '☆';
+      document.getElementById('modalBookmarkIcon').style.color = isBookmarked ? '#7A2635' : 'inherit';
+      document.getElementById('modalBookmarkText').textContent = isBookmarked ? '찜한 서가' : '서재 찜하기';
     }
 
-    function splitMainAndMeta(rawMd, fallbackItem) {
-      let md = (rawMd || '').replace(/\r\n/g, '\n');
-      const metaMatch = md.match(/(?:^|\n)#{1,4}\s*메타데이터[^\n]*\n([\s\S]*)$/);
-      let metaMd = '';
-      if (metaMatch) {
-        metaMd = metaMatch[1].trim();
-        md = md.slice(0, metaMatch.index).replace(/\n---\s*$/, '').trim();
-      }
-      if (!/^#\s+/m.test(md) && fallbackItem?.title) md = `# ${fallbackItem.title}\n\n` + md;
-      return { mainMd: md, metaMd };
-    }
+    function openModal(id) {
+      const item = STUDIES.find(s => s.id === id);
+      if (!item) return;
+      state.activeModalId = id;
+      const meta = CATEGORY_META[item.category] || { color: '#7A2635', bg: '#F6E9EC' };
 
-    function renderCafeMarkdown(md) {
-      if (!md) return '';
-      let src = md.replace(/\r\n/g, '\n');
-      src = src.replace(/^#{2,4}\s+(.+)$/gm, '<h2>$1</h2>');
-      src = src.replace(/^#\s+(.+)$/gm, '<h1>$1</h1>');
+      const badge = document.getElementById('modalCategoryBadge');
+      badge.textContent = item.category;
+      badge.style.backgroundColor = meta.bg;
+      badge.style.color = meta.color;
 
-      let html = escapeHtml(src);
-      html = html.replace(/&lt;h1&gt;([\s\S]*?)&lt;\/h1&gt;/g, '<h1>$1</h1>');
-      html = html.replace(/&lt;h2&gt;([\s\S]*?)&lt;\/h2&gt;/g, '<h2>$1</h2>');
-      html = html.replace(/^&gt;\s?(.*)$/gm, '<blockquote>$1</blockquote>');
-      html = html.replace(/^---$/gm, '');
-      html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-      html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
-      html = html.replace(/`([^`]+)`/g, '<code style="background:var(--code-bg);padding:2px 6px;border-radius:5px;font-size:0.86em;">$1</code>');
+      document.getElementById('modalResearchId').textContent = item.id;
+      document.getElementById('modalPeriod').textContent = item.period;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalSubtitle').textContent = item.subtitle;
 
-      html = html.replace(/^\s*[-*]\s+(.*)$/gm, '<li>$1</li>');
-      html = html.replace(/^\s*\d+\.\s+(.*)$/gm, '<li class="ol-item">$1</li>');
-      html = html.replace(/(<li class="ol-item">.*<\/li>\n?)+/g, m => `<ol>${m.replace(/ class="ol-item"/g, '')}</ol>`);
-      html = html.replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`);
+      document.getElementById('modalKeywords').innerHTML = item.keywords.map(kw =>
+        `<span class="text-xs px-2.5 py-1 rounded-full" style="background-color: var(--bg-subtle); color: var(--text-secondary);">#${kw}</span>`
+      ).join('');
 
-      return html.split(/\n{2,}/).map(chunk => {
-        const t = chunk.trim();
-        if (!t) return '';
-        if (/^<(h1|h2|ul|ol|blockquote)/.test(t)) return t;
-        return `<p>${t.replace(/\n+/g, '<br />')}</p>`;
-      }).join('\n');
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function openReader(item) {
-      currentItem = item;
-      document.getElementById('readerBadge').textContent = item.categoryLabel;
-      document.getElementById('readerId').textContent = item.id;
-      document.getElementById('readerDate').textContent = item.date || '';
-      document.getElementById('readerTitle').textContent = item.title;
-      document.getElementById('readerSub').textContent = `${item.subtitle || ''} · ${item.period || ''}`;
-
-      const { mainMd, metaMd } = splitMainAndMeta(item.content || item.summary, item);
-      document.getElementById('readerContent').innerHTML = renderCafeMarkdown(mainMd);
-
-      const metaBtn = document.getElementById('btnToggleMeta');
-      const metaPanel = document.getElementById('readerMetaPanel');
-      const metaBody = document.getElementById('readerMetaBody');
-      metaPanel.classList.remove('open');
-      if (metaMd) {
-        metaBtn.style.display = 'inline-flex';
-        metaBtn.textContent = '📋 메타데이터 보기';
-        metaBody.innerHTML = renderCafeMarkdown(metaMd);
+      // 인용문
+      const quoteBox = document.getElementById('modalQuoteBox');
+      if (item.quote && item.quote.text) {
+        quoteBox.classList.remove('hidden');
+        document.getElementById('modalQuoteText').textContent = `"${item.quote.text}"`;
+        document.getElementById('modalQuoteAuthor').textContent = `— ${item.quote.author}`;
       } else {
-        metaBtn.style.display = 'none';
+        quoteBox.classList.add('hidden');
       }
 
-      const refBox = document.getElementById('readerCrossRefs');
-      const refChips = document.getElementById('crossRefChips');
-      refChips.innerHTML = '';
-      const refs = item.crossRefs || [];
-      if (refs.length > 0) {
-        refBox.style.display = 'block';
-        refs.forEach(refId => {
-          const target = libraryData.items.find(i => i.id === refId);
-          const chip = document.createElement('button');
-          chip.className = 'ref-chip';
-          chip.textContent = target ? `${refId} · ${target.title}` : refId;
-          chip.onclick = () => { if (target) openReader(target); };
-          refChips.appendChild(chip);
-        });
-      } else {
-        refBox.style.display = 'none';
-      }
+      // ① 5분 핵심 여행
+      document.getElementById('modalTravel').textContent = item.travel;
 
-      const memoEl = document.getElementById('memoTextarea');
-      memoEl.value = localStorage.getItem('jude_memo_' + item.id) || '';
-      document.getElementById('memoStatus').textContent = '자동 저장 준비';
-      document.getElementById('readerBackdrop').classList.add('open');
-      document.querySelector('#readerBackdrop .modal-body').scrollTop = 0;
+      // ② 핵심 개념
+      document.getElementById('modalConcepts').innerHTML = item.concepts.map((c, idx) => `
+        <li class="surface-subtle rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed flex gap-2.5">
+          <span class="font-editorial font-bold shrink-0" style="color: var(--accent-navy);">0${idx + 1}</span>
+          <span style="color: var(--text-primary);">${c}</span>
+        </li>
+      `).join('');
+
+      // ③ 원전 & 쟁점
+      document.getElementById('modalWorks').textContent = item.works;
+      document.getElementById('modalDebate').textContent = item.debate;
+
+      // ④ 연결된 서가 (클릭 시 즉시 이동)
+      const connEl = document.getElementById('modalConnections');
+      const connectedItems = (item.connections || []).map(cid => STUDIES.find(s => s.id === cid)).filter(Boolean);
+      connEl.innerHTML = connectedItems.map(c => {
+        const cMeta = CATEGORY_META[c.category] || { color: '#3D5A4C', bg: '#E8F0EC' };
+        return `
+          <button type="button" onclick="openModal('${c.id}')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition hover:-translate-y-0.5"
+                  style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary);">
+            <span class="w-2 h-2 rounded-full" style="background-color: ${cMeta.color};"></span>
+            <span>${c.title}</span>
+            <span class="text-[11px]" style="color: var(--text-muted);">(${c.category}) →</span>
+          </button>
+        `;
+      }).join('');
+
+      // ⑤ 사유 질문 3개
+      document.getElementById('modalQuestions').innerHTML = item.questions.map((q, i) => `
+        <li class="flex gap-2.5">
+          <span class="font-editorial font-bold shrink-0" style="color: var(--accent-burgundy);">Q${i + 1}.</span>
+          <span>${q}</span>
+        </li>
+      `).join('');
+
+      // 개인 사유 메모 불러오기
+      const memoInput = document.getElementById('modalMemoInput');
+      memoInput.value = state.memos[id] || '';
+      document.getElementById('memoSavedStatus').textContent = state.memos[id] ? '저장된 메모 불러옴' : '자동 저장 대기';
+
+      updateModalBookmarkBtn(id);
+
+      const modal = document.getElementById('readerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('modalScrollBody').scrollTop = 0;
     }
 
-    document.getElementById('btnToggleMeta').onclick = () => {
-      const panel = document.getElementById('readerMetaPanel');
-      const btn = document.getElementById('btnToggleMeta');
-      const opened = panel.classList.toggle('open');
-      btn.textContent = opened ? '📋 메타데이터 숨기기' : '📋 메타데이터 보기';
-    };
-    document.getElementById('btnRemoveFromReader').onclick = () => { if (currentItem) removeBookFromShelf(currentItem); };
-    document.getElementById('memoTextarea').addEventListener('input', e => {
-      if (!currentItem) return;
-      localStorage.setItem('jude_memo_' + currentItem.id, e.target.value);
-      document.getElementById('memoStatus').textContent = '자동 저장됨 ✓';
-      renderShelf();
-    });
-    document.getElementById('btnExportMemo').onclick = () => {
-      if (!currentItem) return;
-      const memo = document.getElementById('memoTextarea').value.trim();
-      const blob = new Blob([`# 사유 메모 — ${currentItem.title}\n\n${memo}\n`], { type: 'text/markdown;charset=utf-8' });
+    function closeModal() {
+      const modal = document.getElementById('readerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      state.activeModalId = null;
+    }
+
+    // ============================================================
+    // '내 책상 위 독서 노트' 서랍 (Drawer) & Markdown 내보내기
+    // ============================================================
+    function renderDrawer() {
+      const bList = document.getElementById('drawerBookmarksList');
+      const mList = document.getElementById('drawerMemosList');
+      document.getElementById('drawerBookmarkCount').textContent = `${state.bookmarks.length}편`;
+
+      if (state.bookmarks.length === 0) {
+        bList.innerHTML = `<p class="text-xs py-3 px-4 rounded-xl surface-subtle" style="color: var(--text-muted);">아직 찜한 서가가 없습니다. 카드 우측 상단의 ☆ 버튼을 눌러 담아 보세요.</p>`;
+      } else {
+        bList.innerHTML = state.bookmarks.map(id => {
+          const s = STUDIES.find(x => x.id === id);
+          if (!s) return '';
+          return `
+            <div class="surface-subtle rounded-xl p-3 flex items-center justify-between gap-2">
+              <button type="button" onclick="closeDrawer(); openModal('${s.id}')" class="text-left min-w-0 flex-1">
+                <p class="text-[11px]" style="color: var(--accent-camel);">${s.category} · ${s.id}</p>
+                <p class="font-editorial text-sm font-bold truncate">${s.title}</p>
+              </button>
+              <button type="button" onclick="toggleBookmark('${s.id}'); renderDrawer();" class="text-xs px-2 py-1 rounded" style="color: var(--text-muted);">해제</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const memoEntries = Object.entries(state.memos).filter(([, v]) => v && v.trim().length > 0);
+      document.getElementById('drawerMemoCount').textContent = `${memoEntries.length}건`;
+
+      if (memoEntries.length === 0) {
+        mList.innerHTML = `<p class="text-xs py-3 px-4 rounded-xl surface-subtle" style="color: var(--text-muted);">작성한 사유 메모가 아직 없습니다. 서재 열람실 하단에서 나만의 생각을 기록해 보세요.</p>`;
+      } else {
+        mList.innerHTML = memoEntries.map(([id, text]) => {
+          const s = STUDIES.find(x => x.id === id);
+          if (!s) return '';
+          return `
+            <div onclick="closeDrawer(); openModal('${s.id}')" class="surface-subtle rounded-xl p-3.5 cursor-pointer hover:opacity-90">
+              <p class="text-[11px] font-medium mb-1" style="color: var(--accent-sage);">${s.title} (${s.id})</p>
+              <p class="text-xs leading-relaxed line-clamp-3 whitespace-pre-line" style="color: var(--text-secondary);">${text}</p>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function openDrawer() {
+      renderDrawer();
+      document.getElementById('notesDrawerBackdrop').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      document.getElementById('notesDrawerBackdrop').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Markdown 파일 다운로드 유틸리티
+    function downloadMarkdown(filename, content) {
+      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `MEMO_${currentItem.id}.md`; a.click(); URL.revokeObjectURL(url);
-    };
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`${filename} 파일로 저장했습니다.`);
+    }
 
-    document.getElementById('searchInput').addEventListener('input', renderShelf);
-    document.getElementById('btnRandomCup').onclick = pickRandomQuestion;
-    document.getElementById('btnCloseReader').onclick = () => document.getElementById('readerBackdrop').classList.remove('open');
-    document.getElementById('readerBackdrop').onclick = e => { if (e.target.id === 'readerBackdrop') e.target.classList.remove('open'); };
-    document.getElementById('btnArchive').onclick = () => { renderArchiveList(); document.getElementById('archiveBackdrop').classList.add('open'); };
-    document.getElementById('btnCloseArchive').onclick = () => document.getElementById('archiveBackdrop').classList.remove('open');
-    document.getElementById('archiveBackdrop').onclick = e => { if (e.target.id === 'archiveBackdrop') e.target.classList.remove('open'); };
-    document.getElementById('btnRestoreAll').onclick = async () => {
-      const items = getRemovedItems();
-      const map = new Map(getExtraItems().map(i => [i.id, i]));
-      items.forEach(i => map.set(i.id, i));
-      setExtraItems(Array.from(map.values())); setRemovedIds([]); setRemovedItems([]);
-      await loadLibrary(); renderArchiveList();
-    };
-    document.getElementById('btnPurgeArchive').onclick = () => { setRemovedItems([]); renderArchiveList(); };
+    function exportSingleMemo() {
+      const item = STUDIES.find(s => s.id === state.activeModalId);
+      if (!item) return;
+      const memo = (state.memos[item.id] || '').trim();
+      const md = [
+        `# ${item.title} (${item.id})`,
+        `- **분야:** ${item.category} | **시대/지역:** ${item.period}`,
+        `- **핵심 요약:** ${item.summary}`,
+        '',
+        `## 캡틴의 사유 질문`,
+        ...item.questions.map((q, i) => `${i + 1}. ${q}`),
+        '',
+        `## 나의 사유 메모`,
+        memo || '(아직 작성된 메모가 없습니다.)',
+        ''
+      ].join('\n');
+      downloadMarkdown(`JudeLeeOS_Note_${item.id}.md`, md);
+    }
 
-    document.getElementById('btnImport').onclick = () => document.getElementById('importBackdrop').classList.add('open');
-    document.getElementById('btnCloseImport').onclick = () => document.getElementById('importBackdrop').classList.remove('open');
-    document.getElementById('importBackdrop').onclick = e => { if (e.target.id === 'importBackdrop') e.target.classList.remove('open'); };
-    document.getElementById('btnPickFiles').onclick = () => document.getElementById('filePicker').click();
-    document.getElementById('filePicker').onchange = async e => {
-      const extra = getExtraItems();
-      for (const file of e.target.files) {
-        const text = await file.text();
-        if (file.name.endsWith('.json')) {
-          const parsed = JSON.parse(text);
-          (Array.isArray(parsed) ? parsed : (parsed.items || [])).forEach(it => extra.push(it));
-        } else {
-          extra.push({
-            id: `NOTE-${Date.now().toString().slice(-4)}`, filename: file.name,
-            category: 'etc', categoryLabel: '기타 교양', title: file.name.replace(/\.md$/i, ''),
-            subtitle: '교양 노트', period: new Date().toISOString().slice(0, 10), date: new Date().toISOString().slice(0, 10),
-            summary: text.replace(/[#*>`-]/g, '').trim().slice(0, 140), questions: [], crossRefs: [], content: text
+    function exportAllNotes() {
+      const memoEntries = Object.entries(state.memos).filter(([, v]) => v && v.trim().length > 0);
+      if (state.bookmarks.length === 0 && memoEntries.length === 0) {
+        showToast('내보낼 북마크나 사유 메모가 아직 없습니다.');
+        return;
+      }
+      const lines = [
+        `# Jude Lee OS — 캡틴의 인문학 북카페 독서 노트`,
+        `> 내보내기 일시: ${new Date().toLocaleString('ko-KR')}`,
+        '',
+        `## 🔖 찜한 서가 (${state.bookmarks.length}편)`
+      ];
+      state.bookmarks.forEach(id => {
+        const s = STUDIES.find(x => x.id === id);
+        if (s) lines.push(`- [${s.id}] **${s.title}** (${s.category}) — ${s.subtitle}`);
+      });
+      lines.push('', `## ✍️ 나의 사유 메모 (${memoEntries.length}건)`);
+      memoEntries.forEach(([id, text]) => {
+        const s = STUDIES.find(x => x.id === id);
+        if (s) {
+          lines.push('', `### [${s.id}] ${s.title} (${s.category})`, text.trim());
+        }
+      });
+      downloadMarkdown(`JudeLeeOS_BookCafe_ReadingNotes.md`, lines.join('\n'));
+    }
+
+    // ============================================================
+    // 이벤트 바인딩 및 초기화
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(state.theme);
+      renderFeatured(STUDIES[0].id);
+      drawRandomThought();
+      renderCategoryTabs();
+      renderCards();
+      updateDrawerBadge();
+
+      // 테마 전환
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        applyTheme(state.theme === 'day' ? 'night' : 'day');
+      });
+
+      // 히어로 추천 서가
+      document.getElementById('featuredCard').addEventListener('click', () => openModal(state.featuredId));
+      document.getElementById('shuffleFeaturedBtn').addEventListener('click', pickRandomFeatured);
+
+      // 오늘의 사유 한 잔
+      document.getElementById('drawRandomBtn').addEventListener('click', drawRandomThought);
+      document.getElementById('openRandomSourceBtn').addEventListener('click', () => {
+        if (state.randomItem) openModal(state.randomItem.id);
+      });
+
+      // 검색창
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        clearBtn.classList.toggle('hidden', !state.searchQuery);
+        renderCards();
+      });
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.searchQuery = '';
+        clearBtn.classList.add('hidden');
+        renderCards();
+      });
+
+      // 찜한 서가만 보기 토글
+      const bmFilterBtn = document.getElementById('filterBookmarksOnlyBtn');
+      bmFilterBtn.addEventListener('click', () => {
+        state.bookmarksOnly = !state.bookmarksOnly;
+        bmFilterBtn.style.backgroundColor = state.bookmarksOnly ? 'var(--accent-burgundy-soft)' : 'transparent';
+        bmFilterBtn.style.color = state.bookmarksOnly ? 'var(--accent-burgundy)' : 'var(--text-secondary)';
+        bmFilterBtn.style.borderColor = state.bookmarksOnly ? 'var(--accent-burgundy)' : 'var(--border-strong)';
+        renderCards();
+      });
+
+      // 필터 초기화
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.activeCategory = '전체';
+        state.searchQuery = '';
+        state.bookmarksOnly = false;
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        bmFilterBtn.style.backgroundColor = 'transparent';
+        bmFilterBtn.style.color = 'var(--text-secondary)';
+        bmFilterBtn.style.borderColor = 'var(--border-strong)';
+        renderCategoryTabs();
+        renderCards();
+      });
+
+      // 모달 제어
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('readerModal').addEventListener('click', e => {
+        if (e.target.id === 'readerModal') closeModal();
+      });
+      document.getElementById('modalBookmarkBtn').addEventListener('click', () => {
+        if (state.activeModalId) toggleBookmark(state.activeModalId);
+      });
+
+      // 메모 자동 저장
+      document.getElementById('modalMemoInput').addEventListener('input', e => {
+        if (!state.activeModalId) return;
+        state.memos[state.activeModalId] = e.target.value;
+        localStorage.setItem(STORAGE_KEYS.memos, JSON.stringify(state.memos));
+        document.getElementById('memoSavedStatus').textContent = '방금 자동 저장됨 ✓';
+        updateDrawerBadge();
+        renderCards();
+      });
+      document.getElementById('downloadSingleMdBtn').addEventListener('click', exportSingleMemo);
+
+      // 서랍 제어
+      document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      document.getElementById('notesDrawerBackdrop').addEventListener('click', e => {
+        if (e.target.id === 'notesDrawerBackdrop') closeDrawer();
+      });
+      document.getElementById('exportAllMdBtn').addEventListener('click', exportAllNotes);
+
+      // ESC 키로 모달/서랍 닫기
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (state.activeModalId) closeModal();
+          else closeDrawer();
+        }
+      });
+
+    // 서가에서 책 빼기 & 새 책 꽂기 & library.json 연동
+    const REMOVED_KEY = 'jude_os_bookcafe_removed_ids';
+    const CUSTOM_BOOKS_KEY = 'jude_os_bookcafe_custom_books';
+    let removedIds = JSON.parse(localStorage.getItem(REMOVED_KEY) || '[]');
+    let customBooks = JSON.parse(localStorage.getItem(CUSTOM_BOOKS_KEY) || '[]');
+
+    function getActiveStudies() {
+      const merged = [...STUDIES, ...customBooks];
+      const map = new Map();
+      merged.forEach(item => {
+        if (!removedIds.includes(item.id)) map.set(item.id, item);
+      });
+      return Array.from(map.values());
+    }
+
+    function removeStudyFromShelf(id) {
+      const target = getActiveStudies().find(s => s.id === id);
+      if (!target) return;
+      if (!confirm(`「${target.title}」 서가를 서가에서 빼낼까요?`)) return;
+      customBooks = customBooks.filter(s => s.id !== id);
+      localStorage.setItem(CUSTOM_BOOKS_KEY, JSON.stringify(customBooks));
+      if (!removedIds.includes(id)) {
+        removedIds.push(id);
+        localStorage.setItem(REMOVED_KEY, JSON.stringify(removedIds));
+      }
+      closeModal();
+      refreshBookCafeUI();
+      showToast(`「${target.title}」을(를) 서가에서 빼냈습니다.`);
+    }
+
+    function refreshBookCafeUI() {
+      const active = getActiveStudies();
+      const first = active[0] || STUDIES[0];
+      renderFeatured(first.id);
+      renderCategoryTabs();
+      renderCards();
+      updateDrawerBadge();
+    }
+
+    // 기존 STUDIES 참조를 getActiveStudies()로 감싸는 패치
+    (function patchBookCafe() {
+      const origGetFiltered = window.getFilteredStudies;
+      window.getFilteredStudies = function() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return getActiveStudies().filter(s => {
+          if (state.activeCategory !== '전체' && s.category !== state.activeCategory) return false;
+          if (state.bookmarksOnly && !state.bookmarks.includes(s.id)) return false;
+          if (!q) return true;
+          return [s.id, s.category, s.title, s.subtitle, s.period, s.summary, s.travel, s.works, s.debate, ...(s.keywords || []), ...(s.concepts || [])]
+            .join(' ').toLowerCase().includes(q);
+        });
+      };
+
+      const origOpenModal = window.openModal;
+      window.openModal = function(id) {
+        const found = getActiveStudies().find(s => s.id === id);
+        if (!found) { showToast('해당 서가는 현재 서가에 없습니다.'); return; }
+        if (!STUDIES.some(s => s.id === id)) STUDIES.push(found);
+        return origOpenModal(id);
+      };
+
+      const addModal = document.getElementById('addBookModal');
+      document.getElementById('openAddBookBtn').addEventListener('click', () => {
+        addModal.classList.remove('hidden'); addModal.classList.add('flex');
+      });
+      document.getElementById('closeAddBookBtn').addEventListener('click', () => {
+        addModal.classList.add('hidden'); addModal.classList.remove('flex');
+      });
+      addModal.addEventListener('click', e => {
+        if (e.target.id === 'addBookModal') { addModal.classList.add('hidden'); addModal.classList.remove('flex'); }
+      });
+
+      document.getElementById('pickMdFileBtn').addEventListener('click', () => document.getElementById('mdFileInput').click());
+      document.getElementById('mdFileInput').addEventListener('change', async e => {
+        for (const file of e.target.files) {
+          const text = await file.text();
+          const title = file.name.replace(/\.(md|txt|json)$/i, '').replace(/_/g, ' ');
+          const id = `CAFE-${Date.now().toString().slice(-4)}`;
+          removedIds = removedIds.filter(x => x !== id);
+          localStorage.setItem(REMOVED_KEY, JSON.stringify(removedIds));
+          customBooks.push({
+            id, category: '사상사', title, subtitle: '서가에 새로 꽂은 교양 노트',
+            period: new Date().toISOString().slice(0, 10),
+            summary: text.replace(/[#*>`-]/g, '').trim().slice(0, 140) || title,
+            keywords: ['북카페', '교양탐색'],
+            quote: null,
+            travel: text.replace(/^#.*
++/, '').slice(0, 600) || title,
+            concepts: ['핵심 맥락 이해', '일상 속 사유 연결'],
+            works: file.name, debate: '개인 교양 탐색 기록',
+            connections: [], questions: [`「${title}」을(를) 읽으며 오늘 떠오른 생각은 무엇인가?`]
           });
         }
-      }
-      setExtraItems(extra);
-      document.getElementById('importLog').textContent = '서가에 추가되었습니다 ✓';
-      await loadLibrary();
-    };
-
-    document.getElementById('btnAddPaste').onclick = async () => {
-      const t = document.getElementById('pasteTitle').value.trim() || '새 교양 노트';
-      const b = document.getElementById('pasteBody').value.trim();
-      if (!b) return;
-      const extra = getExtraItems();
-      extra.push({
-        id: `NOTE-${Date.now().toString().slice(-4)}`, filename: `${t}.md`,
-        category: 'etc', categoryLabel: '기타 교양', title: t, subtitle: '교양 노트',
-        period: new Date().toISOString().slice(0, 10), date: new Date().toISOString().slice(0, 10),
-        summary: b.replace(/[#*>`-]/g, '').trim().slice(0, 140), questions: [], crossRefs: [], content: `# ${t}\n\n${b}`
+        localStorage.setItem(CUSTOM_BOOKS_KEY, JSON.stringify(customBooks));
+        addModal.classList.add('hidden'); addModal.classList.remove('flex');
+        refreshBookCafeUI();
+        showToast('새 책이 서가에 꽂혔습니다.');
       });
-      setExtraItems(extra);
-      document.getElementById('pasteTitle').value = ''; document.getElementById('pasteBody').value = '';
-      document.getElementById('importLog').textContent = '1권이 서가에 꽂혔습니다 ✓';
-      await loadLibrary();
-    };
 
-    document.getElementById('btnExportJson').onclick = () => {
-      const blob = new Blob([JSON.stringify({
-        libraryName: libraryData.libraryName, updatedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
-        totalCount: libraryData.items.length, items: libraryData.items
-      }, null, 2)], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'library.json'; a.click(); URL.revokeObjectURL(url);
-    };
+      document.getElementById('saveNewBookBtn').addEventListener('click', () => {
+        const title = document.getElementById('newBookTitle').value.trim();
+        const body = document.getElementById('newBookBody').value.trim();
+        if (!title && !body) { showToast('제목이나 내용을 입력해 주세요.'); return; }
+        const finalTitle = title || '새 교양 노트';
+        const id = `CAFE-${Date.now().toString().slice(-4)}`;
+        customBooks.push({
+          id, category: '사상사', title: finalTitle, subtitle: '서가에 새로 꽂은 교양 노트',
+          period: new Date().toISOString().slice(0, 10),
+          summary: (body || finalTitle).slice(0, 140),
+          keywords: ['북카페', '사유노트'],
+          quote: null, travel: body || finalTitle,
+          concepts: ['핵심 주제 탐색'], works: '개인 북카페 노트', debate: '교양 탐색',
+          connections: [], questions: [`「${finalTitle}」에서 가장 마음에 남은 문장은 무엇인가?`]
+        });
+        localStorage.setItem(CUSTOM_BOOKS_KEY, JSON.stringify(customBooks));
+        document.getElementById('newBookTitle').value = '';
+        document.getElementById('newBookBody').value = '';
+        addModal.classList.add('hidden'); addModal.classList.remove('flex');
+        refreshBookCafeUI();
+        showToast(`「${finalTitle}」을(를) 서가에 꽂았습니다.`);
+      });
 
-    const themeBtn = document.getElementById('btnTheme');
-    function applyTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      localStorage.setItem('jude_cafe_theme', t);
-      themeBtn.textContent = t === 'dark' ? '☀️ 낮 페이퍼' : '🌙 밤 램프';
-    }
-    applyTheme(localStorage.getItem('jude_cafe_theme') || 'light');
-    themeBtn.onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      document.getElementById('modalRemoveBookBtn').addEventListener('click', () => {
+        if (state.activeModalId) removeStudyFromShelf(state.activeModalId);
+      });
 
-    loadLibrary();
+      document.getElementById('exportLibraryJsonBtn').addEventListener('click', () => {
+        const items = getActiveStudies();
+        const blob = new Blob([JSON.stringify({
+          libraryName: 'Jude Lee OS — 캡틴의 인문학 북카페',
+          updatedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+          totalCount: items.length,
+          items
+        }, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'library.json'; a.click(); URL.revokeObjectURL(url);
+        showToast('library.json 파일을 내려받았습니다.');
+      });
+
+      refreshBookCafeUI();
+    })();
+
+    });
   </script>
 </body>
 </html>

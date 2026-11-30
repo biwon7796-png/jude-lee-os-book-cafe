@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Jude Lee OS — 인문학 북카페 library.json 자동 빌드 스크립트
+Jude Lee OS — 캡틴의 인문학 북카페 library.json 자동 빌드 스크립트 (확장판)
 사용법:
     python build_library.py
     python build_library.py --src ./research --out ./library.json
@@ -28,7 +28,10 @@ CATEGORY_MAP = [
     ("GREAT_QUESTIONS", {"key": "questions",    "label": "위대한 질문",     "prefix": "GREAT-QUESTIONS"}),
     ("CHRONOLOGY",      {"key": "bible",        "label": "성경 · 연대기",   "prefix": "CHRONOLOGY"}),
     ("DAILY_LIFE",      {"key": "bible",        "label": "성경 · 생활문화", "prefix": "DAILY_LIFE"}),
+    ("ATLAS_CITY",      {"key": "bible",        "label": "성경 · 고대도시", "prefix": "ATLAS-CITY"}),
     ("ATLAS",           {"key": "bible",        "label": "성경 아틀라스",   "prefix": "ATLAS"}),
+    ("ARCHAEOLOGY",     {"key": "bible",        "label": "성경 고고학",     "prefix": "ARCHAEOLOGY"}),
+    ("ANCIENT_TEXT",    {"key": "bible",        "label": "고대 근동 원전",  "prefix": "ANCIENT-TEXT"}),
 ]
 
 
@@ -37,7 +40,6 @@ def detect_category(filename: str, content: str):
     for token, info in CATEGORY_MAP:
         if upper.startswith(token) or f"{token}_" in upper or f"{token}-" in upper:
             return info
-    # 내용 기반 보조 추론
     for token, info in CATEGORY_MAP:
         if re.search(rf"\b{token}[-_]\d+", content):
             return info
@@ -49,65 +51,63 @@ def extract_meta_field(content: str, keys):
         pattern = rf"^\s*[-*]\s*\*\*{re.escape(key)}\s*:?\*\*\s*:?\s*(.+)$"
         m = re.search(pattern, content, flags=re.MULTILINE)
         if m:
-            val = m.group(1).strip().strip("`")
-            return val
+            return m.group(1).strip().strip("`")
     return ""
 
 
 def extract_title(filename: str, content: str):
-    # 메타데이터에서 명칭 추출 우선
+    # YAML/헤더 스타일 (city: 실로 (Shiloh))
+    m_city = re.search(r"\bcity:\s*([^\n]+)", content)
+    if m_city:
+        return f"고대 도시: {m_city.group(1).strip()}"
+
     meta_title = extract_meta_field(
         content,
         [
             "인물명", "작품명", "사조명", "건축물 명칭", "사상 명칭",
             "이론·개념 명칭", "발견 또는 이론의 명칭", "원전 제목",
             "문명 및 문화권 명칭", "신화 또는 상징 명칭", "question_title",
-            "연구 주제", "사건의 명칭", "연구 제목",
+            "연구 주제", "사건의 명칭", "유물·유적 명칭", "원전 명칭", "연구 제목",
         ],
     )
     if meta_title:
-        # 괄호 앞 핵심 제목 정리 (너무 길면 절단하지 않고 유지하되 백틱 제거)
         return re.sub(r"\s*\([^)]*원어[^)]*\)", "", meta_title).strip()
 
-    # 첫 번째 H1 제목 활용
     m = re.search(r"^#\s+(.+)$", content, flags=re.MULTILINE)
     if m:
         h1 = m.group(1).strip()
-        if not re.match(r"^[A-Z_]+_\d+_", h1):
+        if not re.match(r"^[A-Z_]+_(?:\d+_)?", h1):
             return h1
 
-    # 파일명에서 추출
     stem = Path(filename).stem
     parts = stem.split("_")
     if len(parts) >= 3 and re.match(r"^\d{8}$", parts[-1]):
+        if parts[0].upper() == "ATLAS" and parts[1].upper() == "CITY":
+            return " ".join(parts[2:-1])
         return " ".join(parts[2:-1]) if re.match(r"^\d+$", parts[1]) else " ".join(parts[1:-1])
     return stem.replace("_", " ")
 
 
 def extract_summary(content: str):
-    # 핵심 요약 필드 우선
-    for key in ["핵심 요약", "핵심 주장", "핵심 원리", "주요 인문학적 주제"]:
+    for key in ["핵심 요약", "핵심 주장", "핵심 원리", "주요 인문학적 주제", "선정 사유"]:
         val = extract_meta_field(content, [key])
         if val:
             return val[:240] + ("..." if len(val) > 240 else "")
 
-    # 5분 여행 섹션 첫 문단 추출
     m = re.search(r"^##\s+.*5분.*\n+([^\n#]+)", content, flags=re.MULTILINE)
     if m:
         text = re.sub(r"\*\*|\*", "", m.group(1).strip())
         return text[:220] + ("..." if len(text) > 220 else "")
 
-    # 일반 첫 문단
     for line in content.splitlines():
         s = line.strip()
-        if s and not s.startswith("#") and not s.startswith("*") and not s.startswith("-") and not s.startswith("|") and not s.startswith(">"):
+        if s and not s.startswith(("#", "*", "-", "|", ">", "title:")):
             clean = re.sub(r"\*\*|\*", "", s)
             return clean[:220] + ("..." if len(clean) > 220 else "")
-    return "인문학 연구 보고서"
+    return "인문학 · 성경 연구 보고서"
 
 
 def extract_questions(content: str):
-    # 사유 질문 섹션 찾기
     m = re.search(
         r"^#{2,3}\s+.*(?:사유|생각할 질문|나를 이해하는 질문|작품을 읽는 세 가지 질문|과학적 사고를 배우는 질문|나의 감상 질문|나의 문명 탐험 질문).*?\n([\s\S]*?)(?=\n#{2,3}\s+|\Z)",
         content,
@@ -122,7 +122,7 @@ def extract_questions(content: str):
 
 def extract_cross_refs(content: str, own_id: str):
     refs = sorted(set(re.findall(
-        r"\b(?:PHILOSOPHER|LITERATURE|AESTHETICS|ARCHITECTURE|IDEAS|PSYCHOLOGY|SCIENCE|GREAT-BOOKS|CIVILIZATION|MYTHOLOGY|GREAT-QUESTIONS|CHRON)-\d{3}\b",
+        r"\b(?:PHILOSOPHER|LITERATURE|AESTHETICS|ARCHITECTURE|IDEAS|PSYCHOLOGY|SCIENCE|GREAT-BOOKS|CIVILIZATION|MYTHOLOGY|GREAT-QUESTIONS|CHRON|ATLAS-CITY|ARCHAEOLOGY|ANCIENT-TEXT)-\d{3}\b",
         content,
     )))
     return [r for r in refs if r != own_id]
@@ -148,7 +148,6 @@ def extract_id(filename: str, content: str, cat_info: dict, idx: int):
 def build_library(src_dir: str, out_file: str):
     src_path = Path(src_dir)
     if not src_path.exists():
-        print(f"[안내] '{src_dir}' 폴더가 없어 새로 생성합니다.")
         src_path.mkdir(parents=True, exist_ok=True)
 
     md_files = sorted(src_path.rglob("*.md"))
@@ -170,11 +169,11 @@ def build_library(src_dir: str, out_file: str):
         title = extract_title(fp.name, content)
         period = extract_meta_field(
             content,
-            ["시대", "생몰 연대", "형성 시기", "발견 시기", "집필 및 상연 시기", "전승 시기", "해당 시대와 지역", "발표 시기"],
+            ["시대", "생몰 연대", "형성 시기", "발견 시기", "집필 및 상연 시기", "전승 시기", "해당 시대와 지역", "발표 시기", "제작 연대"],
         ) or "인문학 아카이브"
         subtitle = extract_meta_field(
             content,
-            ["국가 및 지역", "지역 및 문화권", "문화권과 지역", "관련 과학 분야", "연구 분야", "작가", "저자"],
+            ["국가 및 지역", "지역 및 문화권", "문화권과 지역", "관련 과학 분야", "연구 분야", "작가", "저자", "출토지 및 소장처"],
         ) or cat["label"]
 
         items.append({
@@ -192,7 +191,6 @@ def build_library(src_dir: str, out_file: str):
             "content": content,
         })
 
-    # 최신 날짜 및 ID 내림차순 정렬
     items.sort(key=lambda x: (x["date"], x["id"]), reverse=True)
 
     payload = {
