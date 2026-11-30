@@ -48,7 +48,7 @@
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.8;
       transition: background-color 0.3s ease, color 0.3s ease;
       min-height: 100vh;
     }
@@ -399,7 +399,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       width: 100%;
-      max-width: 900px;
+      max-width: 920px;
       max-height: 88vh;
       display: flex;
       flex-direction: column;
@@ -423,25 +423,55 @@
       flex-shrink: 0;
     }
     .modal-body {
-      padding: 26px 30px;
+      padding: 28px 32px;
       overflow-y: auto;
       flex: 1;
     }
-    .md-content h1, .md-content h2, .md-content h3 {
-      margin-top: 22px;
+
+    /* 메타데이터 숨김/표시 */
+    .meta-panel {
+      display: none;
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+    .meta-panel.open { display: block; }
+    .meta-panel-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--camel);
       margin-bottom: 10px;
-      line-height: 1.4;
+      font-family: 'Noto Serif KR', serif;
     }
 
-    .meta-hidden { display: none; }
-    .meta-reveal .meta-hidden { display: block; }
-
-    .md-content h1 { font-size: 1.45rem; margin-top: 0; }
-    .md-content h2 { font-size: 1.2rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    .md-content h3 { font-size: 1.03rem; }
-    .md-content p { margin-bottom: 12px; font-size: 0.95rem; }
-    .md-content ul, .md-content ol { margin: 8px 0 14px 22px; }
-    .md-content li { margin-bottom: 6px; font-size: 0.94rem; }
+    .md-content h1, .md-content h2, .md-content h3 {
+      margin-top: 24px;
+      margin-bottom: 12px;
+      line-height: 1.42;
+    }
+    .md-content h1 { font-size: 1.48rem; margin-top: 0; }
+    .md-content h2 {
+      font-size: 1.18rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .md-content h3 { font-size: 1.04rem; color: var(--text); }
+    .md-content p {
+      margin-bottom: 13px;
+      font-size: 0.96rem;
+      line-height: 1.82;
+    }
+    .md-content ul, .md-content ol {
+      margin: 10px 0 16px 22px;
+    }
+    .md-content li {
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      line-height: 1.76;
+    }
     .md-content blockquote {
       border-left: 3px solid var(--accent);
       background: var(--bg-soft);
@@ -623,7 +653,7 @@
         <h2>시대와 문명을 가로지르는<br />캡틴의 개인 인문학 서재</h2>
         <p>
           철학·문학·미학·건축·사상사·심리학·과학사·문명사·신화·성경 연구를 한곳에 모았습니다.
-          로컬 <code>research/</code> 폴더에 <code>.md</code> 파일을 넣고 빼며 <code>build_library.py</code>를 실행하거나, 화면에서 직접 책을 꽂고 빼낸 뒤 <code>library.json</code>으로 내보낼 수 있습니다.
+          로컬 <code>research/</code> 폴더(하위 폴더 포함)에 <code>.md</code> 파일을 넣고 빼며 <code>build_library.py</code>를 실행하거나, 화면에서 직접 책을 꽂고 빼낸 뒤 <code>library.json</code>으로 내보낼 수 있습니다.
         </p>
         <div class="stats-row">
           <span>수록 연구 <strong id="statTotal">0</strong>편</span>
@@ -672,13 +702,17 @@
           <p id="readerSub" style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;"></p>
         </div>
         <div class="modal-header-actions">
-          <button class="btn" id="btnToggleMeta" title="문서 뒤쪽 메타데이터 보기/숨기기">📋 메타데이터</button>
+          <button class="btn" id="btnToggleMeta" title="문서 메타데이터 보기/숨기기">📋 메타데이터 보기</button>
           <button class="btn btn-danger" id="btnRemoveFromReader" title="이 연구를 서가에서 빼내기">🗑 서가에서 빼기</button>
           <button class="btn" id="btnCloseReader">닫기 ✕</button>
         </div>
       </div>
       <div class="modal-body">
         <div class="md-content" id="readerContent"></div>
+        <div class="meta-panel" id="readerMetaPanel">
+          <div class="meta-panel-title">📋 메타데이터 (Notion 이관용 구조화)</div>
+          <div class="md-content" id="readerMetaBody"></div>
+        </div>
         <div class="cross-refs" id="readerCrossRefs" style="display:none;">
           <div style="font-size:0.84rem; font-weight:700; margin-bottom:6px;">🔗 연결된 서재 자산</div>
           <div id="crossRefChips"></div>
@@ -811,7 +845,6 @@
     function getRemovedItems() { return JSON.parse(localStorage.getItem(KEY_REMOVED_ITEMS) || '[]'); }
     function setRemovedItems(arr) { localStorage.setItem(KEY_REMOVED_ITEMS, JSON.stringify(arr)); }
 
-    // 1. 데이터 로드 (./library.json + localStorage 추가분 병합 - 빼낸 ID 제외)
     async function loadLibrary() {
       let baseItems = [];
       try {
@@ -822,7 +855,7 @@
           baseItems = Array.isArray(json.items) ? json.items : [];
         }
       } catch (e) {
-        console.warn('library.json fetch skipped (local file mode or missing):', e);
+        console.warn('library.json fetch skipped:', e);
       }
 
       const removedSet = new Set(getRemovedIds());
@@ -849,7 +882,6 @@
       const removedCount = getRemovedItems().length;
       document.getElementById('removedCountBadge').textContent = `(${removedCount})`;
 
-      // 현재 선택된 카테고리가 비어 있으면 전체로 복귀
       if (activeCategory !== 'all' && !libraryData.items.some(i => i.category === activeCategory)) {
         activeCategory = 'all';
       }
@@ -947,22 +979,14 @@
       });
     }
 
-    // 2. 서가에서 책 빼기 & 되돌리기 & 보관함 복원
     async function removeBookFromShelf(item) {
       if (!confirm(`「${item.title}」 연구를 서가에서 빼낼까요?\n(빼낸 책은 상단의 [📦 빼낸 책] 보관함에서 언제든 다시 꽂을 수 있습니다.)`)) {
         return;
       }
-
-      // extraItems에서 제거
-      const extras = getExtraItems().filter(i => i.id !== item.id);
-      setExtraItems(extras);
-
-      // removedIds에 추가 (library.json 항목도 숨김 유지)
+      setExtraItems(getExtraItems().filter(i => i.id !== item.id));
       const rIds = getRemovedIds();
       rIds.push(item.id);
       setRemovedIds(rIds);
-
-      // 복원용 보관함에 저장 (중복 방지)
       const rItems = getRemovedItems().filter(i => i.id !== item.id);
       rItems.unshift(item);
       setRemovedItems(rItems);
@@ -974,15 +998,11 @@
     }
 
     async function restoreBookToShelf(item) {
-      // removedIds에서 제거
       setRemovedIds(getRemovedIds().filter(id => id !== item.id));
-      // removedItems에서 제거
       setRemovedItems(getRemovedItems().filter(i => i.id !== item.id));
-      // extraItems에 복원(원래 library.json에 없던 추가본이었을 경우 대비)
       const extras = getExtraItems().filter(i => i.id !== item.id);
       extras.push(item);
       setExtraItems(extras);
-
       await loadLibrary();
       renderArchiveList();
     }
@@ -1076,16 +1096,44 @@
       sEl.onclick = () => openReader(chosen.item);
     }
 
-    // 3. 간결한 마크다운 렌더러
+    // 본문과 메타데이터 분리 (메타데이터는 뒤로 숨김 처리)
+    function splitMainAndMeta(rawMd) {
+      let md = (rawMd || '').replace(/\r\n/g, '\n');
+
+      // 첫 번째 줄이 'GREAT_BOOKS_002_플라톤_국가_20261117' 같은 파일명 단독 줄이면 깔끔하게 정리
+      md = md.replace(/^(?:PHILOSOPHER|LITERATURE|AESTHETICS|ARCHITECTURE|IDEAS|PSYCHOLOGY|SCIENCE|GREAT_BOOKS|CIVILIZATION|MYTHOLOGY|GREAT_QUESTIONS|CHRONOLOGY|DAILY_LIFE|ATLAS_CITY|ATLAS|ARCHAEOLOGY|ANCIENT_TEXT)_[A-Za-z0-9_가-힣]+\s*\n+/i, '');
+
+      // '메타데이터 (Notion 이관용 구조화)' 또는 '## 메타데이터...' 블록 분리
+      const metaHeaderRegex = /(?:^|\n)(?:#{1,3}\s*)?(?:부록:\s*문서 관리 및 이관용\s*)?메타데이터(?:\s*\([^)]*\))?[^\n]*\n([\s\S]*?)(?=\n---(?:\n|$)|\n#{1,3}\s+1\.\s+|\n##\s+(?:5분|원전|작품|연구|사상|건축|발견)[^\n]*\n|$)/;
+      const m = md.match(metaHeaderRegex);
+      if (m) {
+        const metaText = m[1].trim();
+        const mainText = (md.slice(0, m.index) + md.slice(m.index + m[0].length))
+          .replace(/^\s*---\s*\n+/, '')
+          .replace(/\n{3,}/g, '\n\n')
+          .trim();
+        return { mainMd: mainText || md, metaMd: metaText };
+      }
+      return { mainMd: md, metaMd: '' };
+    }
+
+    // 문단/줄바꿈/리스트/표/인용문 마크다운 렌더러 (글뭉치 방지)
     function renderMarkdown(md) {
       if (!md) return '';
-      let html = escapeHtml(md);
+      let src = md.replace(/\r\n/g, '\n');
 
+      // 빈 줄 없이 이어지는 메타/항목 라벨 라인('원전 제목:', '저자:', '핵심 개념:' 등) 앞에 줄바꿈 확보
+      src = src.replace(/([^\n])\n((?:연구 ID|원전 제목|저자|시대|지역 및 문화권|주요 철학 분야|핵심 개념|논증 구조|사용한 원전 판본|관련 인문학 자산|참고문헌|검증 상태)\s*:)/g, '$1\n\n$2');
+
+      let html = escapeHtml(src);
+
+      // 코드 블록
       html = html.replace(/```[\s\S]*?```/g, m => {
         const inner = m.replace(/^```[^\n]*\n?/, '').replace(/```$/, '');
         return `<pre><code>${inner}</code></pre>`;
       });
 
+      // 표
       html = html.replace(/((?:^\|.+\|\n?)+)/gm, block => {
         const rows = block.trim().split('\n').filter(r => !/^\|[\s:|-]+\|$/.test(r));
         if (rows.length === 0) return block;
@@ -1097,29 +1145,35 @@
         return `<table>${trs}</table>`;
       });
 
+      // 인용구
       html = html.replace(/^&gt;\s?(.*)$/gm, '<blockquote>$1</blockquote>');
+
+      // 제목
       html = html.replace(/^###\s+(.*)$/gm, '<h3>$1</h3>');
       html = html.replace(/^##\s+(.*)$/gm, '<h2>$1</h2>');
       html = html.replace(/^#\s+(.*)$/gm, '<h1>$1</h1>');
+
+      // 구분선
       html = html.replace(/^---$/gm, '<hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />');
+
+      // 강조 및 인라인 코드
       html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
       html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
-      html = html.replace(/`([^`]+)`/g, '<code style="background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:0.86em;">$1</code>');
+      html = html.replace(/`([^`]+)`/g, '<code style="background:var(--code-bg);padding:2px 6px;border-radius:5px;font-size:0.86em;">$1</code>');
+
+      // 글머리 기호(*, -) 및 번호 목록(1.)을 각각 개별 문단/항목으로 분리
       html = html.replace(/^\s*[-*]\s+(.*)$/gm, '<li>$1</li>');
-      html = html.replace(/^\s*\d+\.\s+(.*)$/gm, '<li>$1</li>');
+      html = html.replace(/^\s*\d+\.\s+(.*)$/gm, '<li class="ol-item">$1</li>');
+      html = html.replace(/(<li class="ol-item">.*<\/li>\n?)+/g, m => `<ol>${m.replace(/ class="ol-item"/g, '')}</ol>`);
       html = html.replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`);
+
+      // 문단 단위로 나누되, 한 문단 안에서도 단일 줄바꿈은 <br />로 살려 글뭉치를 막음
       html = html.split(/\n{2,}/).map(chunk => {
         const t = chunk.trim();
         if (!t) return '';
         if (/^<(h1|h2|h3|ul|ol|table|blockquote|pre|hr)/.test(t)) return t;
-        return `<p>${t.replace(/\n/g, '<br />')}</p>`;
+        return `<p>${t.replace(/\n+/g, '<br />')}</p>`;
       }).join('\n');
-
-      // 메타데이터 섹션(## 메타데이터... 또는 ## 부록: 문서 관리 및 이관용 메타데이터...)을 뒤로 숨김 처리
-      html = html.replace(
-        /(<h2>(?:메타데이터[^<]*|부록:[^<]*메타데이터[^<]*)<\/h2>[\s\S]*?)(?=<hr \/>|<h2>|$)/g,
-        '<div class="meta-section meta-hidden">$1</div>'
-      );
 
       return html;
     }
@@ -1131,7 +1185,6 @@
         .replace(/>/g, '&gt;');
     }
 
-    // 4. 열람실 모달
     function openReader(item) {
       currentItem = item;
       document.getElementById('readerBadge').textContent = item.categoryLabel;
@@ -1139,7 +1192,23 @@
       document.getElementById('readerDate').textContent = item.date || '';
       document.getElementById('readerTitle').textContent = item.title;
       document.getElementById('readerSub').textContent = `${item.subtitle || ''} · ${item.period || ''}`;
-      document.getElementById('readerContent').innerHTML = renderMarkdown(item.content || item.summary);
+
+      const { mainMd, metaMd } = splitMainAndMeta(item.content || item.summary);
+      document.getElementById('readerContent').innerHTML = renderMarkdown(mainMd);
+
+      const metaBtn = document.getElementById('btnToggleMeta');
+      const metaPanel = document.getElementById('readerMetaPanel');
+      const metaBody = document.getElementById('readerMetaBody');
+      metaPanel.classList.remove('open');
+
+      if (metaMd) {
+        metaBtn.style.display = 'inline-flex';
+        metaBtn.textContent = '📋 메타데이터 보기';
+        metaBody.innerHTML = renderMarkdown(metaMd);
+      } else {
+        metaBtn.style.display = 'none';
+        metaBody.innerHTML = '';
+      }
 
       const refBox = document.getElementById('readerCrossRefs');
       const refChips = document.getElementById('crossRefChips');
@@ -1166,18 +1235,16 @@
       memoEl.value = localStorage.getItem('jude_memo_' + item.id) || '';
       document.getElementById('memoStatus').textContent = '자동 저장 준비';
 
-      const contentEl = document.getElementById('readerContent');
-      contentEl.classList.remove('meta-reveal');
-      document.getElementById('btnToggleMeta').textContent = '📋 메타데이터 보기';
       document.getElementById('readerBackdrop').classList.add('open');
       document.querySelector('#readerBackdrop .modal-body').scrollTop = 0;
     }
 
-
     document.getElementById('btnToggleMeta').onclick = () => {
-      const contentEl = document.getElementById('readerContent');
-      const isShown = contentEl.classList.toggle('meta-reveal');
-      document.getElementById('btnToggleMeta').textContent = isShown ? '📋 메타데이터 숨기기' : '📋 메타데이터 보기';
+      const panel = document.getElementById('readerMetaPanel');
+      const btn = document.getElementById('btnToggleMeta');
+      const opened = panel.classList.toggle('open');
+      btn.textContent = opened ? '📋 메타데이터 숨기기' : '📋 메타데이터 보기';
+      if (opened) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     };
 
     document.getElementById('btnRemoveFromReader').onclick = () => {
@@ -1198,24 +1265,23 @@
       downloadFile(`MEMO_${currentItem.id}.md`, md, 'text/markdown;charset=utf-8');
     };
 
-    // 5. .md / library.json 브라우저 직접 파싱 & 추가
     function parseMarkdownFile(filename, text) {
       const upper = filename.toUpperCase();
       let catKey = 'etc', catLabel = '기타 연구', prefix = 'NOTE';
       for (const [tok, k, lbl] of CATEGORY_PREFIXES) {
         if (upper.includes(tok)) { catKey = k; catLabel = lbl; prefix = tok.replace('_', '-'); break; }
       }
-      const idMatch = text.match(/\*\*(?:자료 ID|연구 ID|research_id|event_id)\s*:?\*\*\s*:?\s*`?([^\n`]+)`?/);
+      const idMatch = text.match(/(?:\*\*)?(?:자료 ID|연구 ID|research_id|event_id)(?:\*\*)?\s*:?\s*`?([^\n`]+)`?/);
       const numMatch = filename.match(/_(\d{3})_/);
       const id = idMatch ? idMatch[1].trim() : (numMatch ? `${prefix}-${numMatch[1]}` : `${prefix}-${Date.now().toString().slice(-4)}`);
 
-      const titleMatch = text.match(/\*\*(?:인물명|작품명|사조명|건축물 명칭|사상 명칭|이론·개념 명칭|발견 또는 이론의 명칭|원전 제목|문명 및 문화권 명칭|신화 또는 상징 명칭|question_title|연구 주제|사건의 명칭)\s*:?\*\*\s*:?\s*(.+)/);
-      const title = titleMatch ? titleMatch[1].trim() : filename.replace(/\.md$/i, '').replace(/_/g, ' ');
+      const titleMatch = text.match(/(?:\*\*)?(?:인물명|작품명|사조명|건축물 명칭|사상 명칭|이론·개념 명칭|발견 또는 이론의 명칭|원전 제목|문명 및 문화권 명칭|신화 또는 상징 명칭|question_title|연구 주제|사건의 명칭)(?:\*\*)?\s*:?\s*(.+)/);
+      const title = titleMatch ? titleMatch[1].trim().replace(/\s*\([^)]*원어[^)]*\)/, '') : filename.replace(/\.md$/i, '').replace(/_/g, ' ');
 
       const dateMatch = filename.match(/(20\d{2})(\d{2})(\d{2})/);
       const date = dateMatch ? `${dateMatch[1]}-${dateMatch[2]}-${dateMatch[3]}` : new Date().toISOString().slice(0, 10);
 
-      const summaryMatch = text.match(/\*\*(?:핵심 요약|핵심 주장|핵심 원리|주요 인문학적 주제)\s*:?\*\*\s*:?\s*(.+)/);
+      const summaryMatch = text.match(/(?:\*\*)?(?:핵심 요약|핵심 주장|핵심 원리|주요 인문학적 주제|논증 구조)(?:\*\*)?\s*:?\s*(.+)/);
       const summary = summaryMatch ? summaryMatch[1].trim().slice(0, 220) : text.replace(/[#*>`-]/g, '').trim().slice(0, 180);
 
       const refs = Array.from(new Set(text.match(/\b(?:PHILOSOPHER|LITERATURE|AESTHETICS|ARCHITECTURE|IDEAS|PSYCHOLOGY|SCIENCE|GREAT-BOOKS|CIVILIZATION|MYTHOLOGY|GREAT-QUESTIONS|CHRON|ATLAS-CITY|ARCHAEOLOGY|ANCIENT-TEXT)-\d{3}\b/g) || []))
@@ -1267,7 +1333,6 @@
       URL.revokeObjectURL(url);
     }
 
-    // 이벤트 연결
     document.getElementById('searchInput').addEventListener('input', renderShelf);
     document.getElementById('btnRandomCup').onclick = pickRandomQuestion;
     document.getElementById('btnCloseReader').onclick = () => document.getElementById('readerBackdrop').classList.remove('open');
@@ -1313,7 +1378,6 @@
       downloadFile('library.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
     };
 
-    // 테마 전환
     const themeBtn = document.getElementById('btnTheme');
     function applyTheme(t) {
       document.documentElement.setAttribute('data-theme', t);
