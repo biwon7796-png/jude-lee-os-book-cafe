@@ -245,14 +245,14 @@
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-3"
              style="background-color: var(--accent-camel-soft); color: var(--accent-camel);">
           <span>☕</span>
-          <span>PRIVATE ARCHIVE · 12개 연구실 · 총 179편의 인문학 서재</span>
+          <span>PRIVATE ARCHIVE · 12개 연구실 · 총 184편의 인문학 서재</span>
         </div>
         <h2 class="font-editorial text-2xl sm:text-4xl font-bold leading-snug mb-3" style="color: var(--text-primary);">
           철학·문학·예술·건축·과학·성경 역사가<br class="hidden sm:inline" />
           한 잔의 사유로 만나는 개인 서재
         </h2>
         <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
-          시대를 가로지르는 179편의 연구 기록을 종이책처럼 천천히 펼쳐 보세요. 각 서가의 교차 링크를 따라가며 질문하고, 나만의 사유 메모를 책상 위에 차곡차곡 쌓아 둘 수 있습니다.
+          시대를 가로지르는 184편의 연구 기록을 종이책처럼 천천히 펼쳐 보세요. 각 서가의 교차 링크를 따라가며 질문하고, 나만의 사유 메모를 책상 위에 차곡차곡 쌓아 둘 수 있습니다.
         </p>
       </div>
 
@@ -260,7 +260,7 @@
       <div class="flex items-center gap-3 shrink-0">
         <div class="surface-subtle rounded-2xl px-4 py-3 text-center">
           <p class="text-[11px]" style="color: var(--text-muted);">수록 연구</p>
-          <p class="font-editorial text-xl font-bold" style="color: var(--accent-burgundy);">179편</p>
+          <p class="font-editorial text-xl font-bold" style="color: var(--accent-burgundy);">184편</p>
         </div>
         <div class="surface-subtle rounded-2xl px-4 py-3 text-center">
           <p class="text-[11px]" style="color: var(--text-muted);">연구 분야</p>
@@ -268,7 +268,7 @@
         </div>
         <div class="surface-subtle rounded-2xl px-4 py-3 text-center">
           <p class="text-[11px]" style="color: var(--text-muted);">사유 질문</p>
-          <p class="font-editorial text-xl font-bold" style="color: var(--accent-sage);">537개</p>
+          <p class="font-editorial text-xl font-bold" style="color: var(--accent-sage);">552개</p>
         </div>
       </div>
     </div>
@@ -344,7 +344,10 @@
     <div class="surface-card rounded-2xl p-4 sm:p-5">
       <!-- 검색바 -->
       <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
-        <div class="relative flex-1">
+        <div class="flex items-center gap-2 flex-1 min-w-0">
+        <!-- '전체' 탭: 검색창 앞에 배치 (JS로 렌더링) -->
+        <div id="allCategoryTab" class="shrink-0"></div>
+        <div class="relative flex-1 min-w-0">
           <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
@@ -356,8 +359,9 @@
           <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs px-1.5 py-0.5 rounded"
                   style="color: var(--text-muted);">✕</button>
         </div>
+        </div>
         <div class="flex items-center justify-between sm:justify-end gap-3 text-xs shrink-0" style="color: var(--text-muted);">
-          <span id="resultCountLabel">전체 179편의 서가</span>
+          <span id="resultCountLabel">전체 184편의 서가</span>
           <button id="filterBookmarksOnlyBtn" type="button"
                   class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-medium transition"
                   style="border-color: var(--border-strong); color: var(--text-secondary);">
@@ -368,7 +372,7 @@
       </div>
 
       <!-- 분야별 필터 탭 -->
-      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
         <!-- JS로 동적 렌더링 -->
       </div>
     </div>
@@ -379,7 +383,7 @@
        ============================================================ -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
     <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- JS로 179편 카드 렌더링 -->
+      <!-- JS로 184편 카드 렌더링 -->
     </div>
 
     <!-- 검색 결과 없음 안내 -->
@@ -574,7 +578,7 @@
   </div>
 
   <!-- ============================================================
-       애플리케이션 데이터 (179편 전편 수록) 및 인터랙션 스크립트
+       애플리케이션 데이터 (184편 전편 수록) 및 인터랙션 스크립트
        ============================================================ -->
   <script>
     // 분야별 스타일 정의 (머스타드 옐로우 계열 미사용)
@@ -594,7 +598,7 @@
       '성경 연구': { color: '#2F5249', bg: '#E7F0ED' }
     };
 
-    // 179편의 연구 데이터
+    // 184편의 연구 데이터
     const STUDIES = [
       {
         id: 'PHILOSOPHER-013',
@@ -2590,7 +2594,7 @@
         ],
         works: '칼 로저스 《내담자 중심 치료》(1951), 〈치료적 성격 변화의 필요충분조건〉(1957), 《진정한 사람되기》(1961), APA 관계 메타분석(Norcross & Lambert, 2019)',
         debate: '3대 관계 태도의 효과는 강한 근거(A)이나 위스콘신 조현병 연구(1967) 등에서 중증 장애의 단독 충분조건은 아님이 확인됨; 롤로 메이의 낙관주의·악의 문제 비판 및 문화적 적용 한계.',
-        connections: ['GREAT-BOOKS-013', 'GREAT-QUESTIONS-013'],
+        connections: ['GREAT-BOOKS-013', 'GREAT-QUESTIONS-013', 'PSYCHOLOGY-014'],
         questions: [
           '어린 시절이나 살아오면서 내 안에 굳어진 문장 가운데 "나는 [ ____ ]할 때만 가치 있는 사람이다"라는 숨겨진 조건이 있다면 무엇인가?',
           '지금 내가 가장 서둘러 고치고 싶어서 다그치고 있는 약점 하나를 판단하지 않고 잠시 있는 그대로 바라보아 줄 때 어떤 새로운 마음이 올라오는가?',
@@ -4272,7 +4276,7 @@
         ],
         works: '카이로 이집트 박물관 CG 34025 / JE 31408, Kitchen KRI IV 12–19(1982), Wilson 역 ANET 376–378(1969), Hoffmeier 역 COS 2.6(2000), Michael G. Hasel 《Domination and Resistance》(1998)',
         debate: '출애굽 후기 연대설(13세기) vs 전기 연대설(15세기, 왕상 6:1)과의 정합성, 메르넵타 가나안 원정의 실재 여부(Redford의 문학적 클리셰설 vs Kitchen·Hoffmeier·Rainey), 당시 이스라엘의 정확한 위치와 규모.',
-        connections: ['ATLAS-CITY-001', 'CHRONOLOGY-014', 'ANCIENT-TEXT-002', 'ATLAS-CITY-009', 'ATLAS-CITY-011', 'CHRONOLOGY-002'],
+        connections: ['ATLAS-CITY-001', 'CHRONOLOGY-014', 'ANCIENT-TEXT-002', 'ATLAS-CITY-009', 'ATLAS-CITY-011', 'CHRONOLOGY-002', 'CHRONOLOGY-013'],
         questions: [
           '거대한 제국의 승전 선전 속 한 줄로 처음 등장한 \'이스라엘\'처럼, 남이 쓴 기록 안에서 작게 언급될 뿐인 나의 자리는 어떤 의미를 지닐 수 있을까?',
           '성벽도 왕궁도 없이 \'사람들\'로 불린 초기 이스라엘을 떠올릴 때, 공동체를 공동체답게 만드는 것은 건물과 제도인가, 함께 사는 사람들인가?',
@@ -4301,7 +4305,7 @@
         ],
         works: '수 11:1–15·12:19·19:36, 삿 4:2·17·23–24, 왕상 9:15, 왕하 15:29, 마리 왕실 문서(ARM), 아마르나 서신 EA 148·227·228, 야딘 발굴(1955–58, 1968–69), Hazor V–VII 보고서(1997·2012·2017)',
         debate: '13세기 파괴의 주체(야딘·벤-토르의 이스라엘 정복설 vs 주커만·핑켈슈타인의 내부 반란·복합 붕괴설), 사사기 4장 \'하솔 왕 야빈\'과 고고학 층위의 연대기 조화 문제, X층 성문의 솔로몬(10세기) vs 9세기 귀속 논쟁.',
-        connections: ['ATLAS-CITY-001', 'ANCIENT-TEXT-001', 'CHRONOLOGY-014', 'ATLAS-CITY-003'],
+        connections: ['ATLAS-CITY-001', 'ANCIENT-TEXT-001', 'CHRONOLOGY-014', 'ATLAS-CITY-003', 'CHRONOLOGY-011'],
         questions: [
           '"그 모든 나라의 머리"였던 거대한 도시가 무너진 뒤 다시는 예전 규모로 세워지지 않았다는 사실은, 크기와 위세에 기대는 안전함에 대해 무엇을 묻는가?',
           '같은 파괴층을 두고 외부 정복과 내부 붕괴라는 서로 다른 해석이 맞서는 것을 보며, 내 삶의 무너짐을 해석할 때 바깥 원인과 안쪽 균열을 함께 살피려면 어떤 시선이 필요할까?',
@@ -4446,7 +4450,7 @@
         ],
         works: '테일러 프리즘 BM 91032, 시카고 프리즘 OIM A2793, 예루살렘 프리즘 IM 71.072, RINAP 3/1 Text 22 (Grayson & Novotny, 2012), ANET 287–288, COS 2.119B, 라삼 실린더 BM 22502, 왕하 18–19장·대하 32장·사 36–37장',
         debate: '조공 은 300달란트(성경) vs 800달란트(프리즘)의 차이, 포로 200,150명 수치의 과장 여부, 단일 원정설 vs 이중 원정설(디르하가 즉위 연대 문제), 아시리아 진영 재앙(왕하 19:35)과 헤로도토스 들쥐 전승의 역사적 실체.',
-        connections: ['ATLAS-CITY-004', 'ANCIENT-TEXT-002', 'ANCIENT-TEXT-003', 'ATLAS-CITY-007', 'ANCIENT-TEXT-014', 'ARCHAEOLOGY-007'],
+        connections: ['ATLAS-CITY-004', 'ANCIENT-TEXT-002', 'ANCIENT-TEXT-003', 'ATLAS-CITY-007', 'ANCIENT-TEXT-014', 'ARCHAEOLOGY-007', 'CHRONOLOGY-012'],
         questions: [
           '모든 것을 자랑하던 연대기가 예루살렘에 대해서만은 침묵한 것처럼, 화려한 기록의 빈틈에서 오히려 진실이 드러난 경험이 있는가?',
           '마흔여섯 성읍이 무너지고 수도만 고립된 히스기야의 자리에서, 나는 사방이 막힌 듯한 순간에 무엇을 붙들고 버텨 왔는가?',
@@ -5055,7 +5059,7 @@
         ],
         works: '왕하 17:1–6, 24·18:9–12, 사 20:1, 바빌로니아 연대기 I(BM 92502, ABC 1), 아시리아 에포님 목록(Millard, SAAS 2, 1994), 사르곤 2세 님루드 프리즘(ND 2601+3401+3417)과 코르사바드 비문, 사마리아 발굴(하버드 1908–1910, 합동 발굴 1931–1935), Hayim Tadmor(1958, JCS 12), Bob Becking 《The Fall of Samaria》(1992), Edwin Thiele 《The Mysterious Numbers of the Hebrew Kings》(1983)',
         debate: '722년 샬마네세르 5세의 함락과 720년 사르곤 2세의 재정복을 나눈 타드모르의 이중 정복설, 즉위년 계산법 차이로 사르곤이 선왕의 업적을 자기 것으로 삼았다는 틸레·겔브의 해석, 사르곤 주도의 단일 과정으로 본 베킹·갈릴, 메소포타미아(니산월)와 이스라엘·유다 역법의 차이에서 생기는 722/721년의 1년 차이, 히스기야 제6년(왕하 18:10)과 제14년(18:13) 사이의 긴장, 이집트 왕 \'소\'의 정체.',
-        connections: ['ATLAS-CITY-013', 'ANCIENT-TEXT-011', 'ANCIENT-TEXT-013'],
+        connections: ['ATLAS-CITY-013', 'ANCIENT-TEXT-011', 'ANCIENT-TEXT-013', 'CHRONOLOGY-012'],
         questions: [
           '호세아는 강대국 사이에서 조공을 끊고 이집트에 기대는 외교적 도박을 했고, 그 끝은 왕국의 멸망이었다. 위기 앞에서 나는 어디에 기대어 살길을 찾고 있는가?',
           '성경은 이 사건을 연대와 군사의 기록을 넘어 언약을 저버린 결과로 해석한다(왕하 17:7–23). 내 삶에 일어난 무너짐을 나는 원인과 결과만이 아니라 하나님과의 관계 안에서 돌아보고 있는가?',
@@ -5345,7 +5349,7 @@
         ],
         works: '창 23장·49:29–33·50:1–14, 신 21:23·34:8, 민 19:16, 렘 16:7, 막 5:38–40, 눅 7:11–15, 요 11:17–44·19:38–42, 마 27:57–60, 요세푸스 《아피온 반박문》 2.205, 미쉬나 《케투보트》 4:4, 《세마호트》, 케테프 힌놈 철기 시대 무덤(가브리엘 바르카이), 가야바 가족 무덤과 납골함(1990, 이스라엘 박물관), 기브앗 하미브타르 요하난의 납골함(1968), 여리고 제2성전기 공동묘지(레이첼 하클릴리), L. Y. Rahmani 《A Catalogue of Jewish Ossuaries》(1994), Jodi Magness 《Stone and Dung, Oil and Spit》(2011)',
         debate: '1세기 석회암 납골함이 급속히 유행한 이유는 바리새파의 육체 부활 신앙과 속죄 신학 때문인가(라흐마니), 로마·헬레니즘의 개인 기념 문화와 석회암 가공 기술·경제 때문인가(매그니스·파인), 철기 시대 무덤의 토기·등잔·음식 그릇은 죽은 자를 위한 공양인가 장례 의례의 흔적인가, 1세기 무덤 900여 기 중 둥근 굴림돌은 극소수라는 점(\'둥근 굴림돌\'의 일반화 주의), 구약 장면에 1세기 납골함을 그려 넣는 시대 혼동.',
-        connections: ['ARCHAEOLOGY-004', 'CHRONOLOGY-003', 'DAILY-LIFE-001'],
+        connections: ['ARCHAEOLOGY-004', 'CHRONOLOGY-003', 'DAILY-LIFE-001', 'DAILY-LIFE-010'],
         questions: [
           '나사로의 무덤 앞에서 부활을 아시는 예수님도 눈물을 흘리셨다(요 11:35). 나는 슬픔을 서둘러 덮으려 하는가, 아니면 예수님처럼 함께 울어 줄 줄 아는가?',
           '성경 시대의 애도는 혼자 감당하는 감정이 아니라 이웃이 위로의 떡과 잔을 들고 찾아오는 공동체의 일이었다. 지금 내 곁에서 홀로 슬픔을 견디고 있는 이웃은 누구인가?',
@@ -5786,6 +5790,151 @@
           '씨 뿌리는 자는 길가와 돌밭과 가시떨기에도 씨를 뿌렸다(막 4:3–8). 지금 내 마음은 어떤 밭이며, 말씀이 뿌리내리지 못하게 하는 돌과 가시는 무엇인가?',
           '광야의 목자는 양을 위해 물과 풀을 찾아 앞서 걸었다. "여호와는 나의 목자시니"라고 고백할 때, 나는 그분의 인도를 얼마나 따라 걷고 있는가?'
         ]
+      },
+      {
+        id: 'CHRONOLOGY-011',
+        category: '성경 연구',
+        title: '함무라비와 고대 근동 연대기 논쟁',
+        subtitle: '금성 점토판과 아나톨리아의 나이테 — 아브라함의 세계를 어느 세기에 놓을 것인가',
+        period: '함무라비 재위 c. 1792–1750 BCE (중연대·학계 표준) · 고연대 1848–1806 · 저연대 1728–1686 · 초저연대 1696–1654',
+        summary: '우르 제3왕조가 무너진 뒤 아모리계 왕조들이 일어선 기원전 2천년기 전반, 바빌론의 함무라비와 아시리아의 샴시-아다드 1세, 마리의 짐리-림, 가나안 하솔의 왕이 같은 시대를 살았다. 연명록과 왕명표가 만든 상대 연대의 뼈대를 절대 연도에 고정하는 단서는 암미사두카의 금성 점토판과 아나톨리아 궁전 목재의 나이테. 고·중·저·초저 연대 사이에서 2016년 연륜·방사성탄소 연구가 중연대를 지지한 과정과 족장 시대 연대의 스펙트럼.',
+        keywords: ['함무라비', '마리 문서', '암미사두카의 금성 점토판', '중연대', '연륜연대학'],
+        quote: {
+          text: '여호와께서 아브람에게 이르시되 너는 너의 고향과 친척과 아버지의 집을 떠나 내가 네게 보여 줄 땅으로 가라.',
+          author: '창세기 12장 1절'
+        },
+        travel: '아브라함이 떠난 세계는 텅 빈 사막이 아니었습니다. 유프라테스강 중류의 마리 왕궁에서는 2만여 점의 점토판이 나왔는데, 거기에는 왕과 외교관과 장군들이 주고받은 편지가 빼곡합니다. 바빌론의 함무라비, 아시리아의 샴시-아다드 1세, 마리의 짐리-림, 그리고 가나안 북부 하솔의 왕까지, 한 시대를 함께 산 왕들이 서로 사신을 보내고 주석을 사고팔았습니다. 그런데 이 시대가 정확히 몇 년 전이었는지는 오랫동안 수수께끼였습니다. 왕들의 순서는 연명록으로 알 수 있었지만, 그것을 기원전 몇 년에 못 박을 기준이 부족했기 때문입니다. 학자들은 함무라비의 후손 암미사두카 시대에 금성이 언제 뜨고 졌는지 적어 둔 점토판과, 튀르키예 아나톨리아 궁전 들보에 남은 나이테를 맞추어 그 연대를 찾아 왔습니다.',
+        concepts: [
+          '상대 연대기의 뼈대: 바빌론 연명록과 왕명표, 마리 림무 연대기, 아시리아 왕명표로 확인된 함무라비·샴시-아다드 1세·짐리-림의 동시대성',
+          '네 가지 연대 체계: 고연대(1848–1806)·중연대(1792–1750)·저연대(1728–1686)·초저연대(1696–1654), 바빌론 함락 1651·1595·1531·1499 BCE',
+          '암미사두카의 금성 점토판(에누마 아누 엔릴 제63판): 56년 또는 64년마다 비슷하게 되풀이되는 금성 관측 패턴의 한계',
+          '아나톨리아의 나이테: 퀼테페(카네시)와 아젬회위크 궁전 목재의 연륜·방사성탄소 통합 분석(Manning et al. 2016)이 중연대를 지지',
+          '족장 시대의 스펙트럼: 성경 내부 연수의 문자적 합산, 중기 청동기 아모리 이주 배경설, 철기 시대 요소를 근거로 한 후대 편집설'
+        ],
+        works: '창 11:27–12:9·14장·23장, 왕상 6:1, 출 12:40, 함무라비 법전 석비(루브르), 마리 왕궁 문서(ARM), 암미사두카의 금성 점토판(BM 121034 등), 바빌론 왕명표 B, 아시리아 왕명표(코르사바드 사본), 히타이트 텔리피누 칙령, Erica Reiner & David Pingree 《Babylonian Planetary Omens 1》(1975), Martha Roth 《Law Collections from Mesopotamia and Asia Minor》(1997), Wolfgang Heimpel 《Letters to the King of Mari》(2003), Marc Van De Mieroop 《King Hammurabi of Babylon》(2005), Manning et al. (2016, PLOS ONE), Barjamovic, Hertel & Larsen 《Ups and Downs at Kanesh》(2012)',
+        debate: '연륜·방사성탄소와 카네시 림무 연명록 복원에 근거한 중연대 주류 합의(매닝·바르야모비치·벤호프) vs 1595 BCE 이후 카시트 초기의 공백을 줄여 저연대·초저연대를 주장한 가슈와 구르자디안(1998) vs 금성 점토판의 통계 적합도만으로 고연대를 지지한 후버(1982), 중연대와 8년 차이의 \'하중연대\'(1784–1742) 사이의 미세 논쟁, 바빌로니아 암흑기의 길이, 아브라함을 어느 세기에 놓을 것인가(문자적 합산·중기 청동기·후대 편집)의 학술적 경계.',
+        connections: ['ATLAS-CITY-002', 'CHRONOLOGY-010', 'CHRONOLOGY-002'],
+        questions: [
+          '아브라함은 왕들이 사신을 주고받던 화려한 문명의 한복판에서 "보여 줄 땅"이라는 약속 하나만 붙들고 떠났다. 내가 익숙한 \'우르\'를 떠나지 못하게 붙잡는 것은 무엇인가?',
+          '함무라비는 법전을 돌에 새겨 정의를 세우려 했지만, 하나님은 한 가정을 불러 열방이 복을 받게 하셨다(창 12:3). 나는 세상을 바꾸는 힘을 제도에서 찾는가, 부르심에 응답하는 한 사람에게서 찾는가?',
+          '학자들은 수십 년의 차이를 두고 정직하게 논쟁하며 증거를 쌓아 간다. 성경의 역사를 읽을 때 나는 확실한 것과 아직 열려 있는 것을 구분하는 겸손을 가지고 있는가?'
+        ]
+      },
+      {
+        id: 'CHRONOLOGY-012',
+        category: '성경 연구',
+        title: '산헤립의 유다 원정과 701년 연대기',
+        subtitle: '히스기야 제십사년 — 라기스는 무너지고 예루살렘은 남은 해, 아시리아 연대기와 열왕기를 나란히 읽다',
+        period: '705 BCE 산헤립 즉위 → 701 BCE 제3차 원정(라기스 함락·예루살렘 봉쇄) → 681 BCE 니느웨 암살',
+        summary: '사마리아 함락 뒤 사르곤 2세가 전사하자 레반트 전역이 들고일어났고, 히스기야도 반아시리아 동맹에 섰다. 바빌론과 자그로스를 진압한 산헤립은 701년 시돈·아스글론·에그론을 꺾고 엘데게에서 이집트군을 물리친 뒤 라기스를 함락했다. 에포님 연대기와 763년 일식으로 고정된 701년, 라기스 제3층 파괴층과 라멜렉 항아리, 라삼 원통과 테일러 프리즘, 은 300달란트와 800달란트의 차이, 히스기야 제14년과 디르하가를 둘러싼 연대 논쟁.',
+        keywords: ['산헤립', '히스기야 제14년', '라기스 제3층', '라멜렉 인장', '테일러 프리즘'],
+        quote: {
+          text: '히스기야 왕 제십사년에 앗수르의 왕 산헤립이 올라와서 유다의 모든 견고한 성읍들을 쳐서 점령하매.',
+          author: '열왕기하 18장 13절'
+        },
+        travel: '기원전 705년, 아시리아의 왕 사르곤 2세가 전장에서 죽자 제국 곳곳에서 반란이 터졌습니다. 유다의 히스기야도 아시리아에 바치던 조공을 끊었습니다. 그는 예루살렘에 넓은 성벽을 쌓고, 바위를 뚫어 기혼 샘의 물을 성 안 실로암 못으로 끌어들이는 터널을 팠습니다. 701년, 동쪽의 반란을 진압한 산헤립이 마침내 서쪽으로 내려왔습니다. 페니키아와 블레셋의 도시들이 차례로 무너졌고, 유다 제2의 도시 라기스도 거대한 공성 경사로 앞에 함락되었습니다. 산헤립은 히스기야를 "새장에 갇힌 새처럼" 예루살렘에 가두었다고 자랑했지만, 끝내 예루살렘을 함락했다고는 쓰지 못했습니다. 대신 니느웨 궁전의 벽 전체를 라기스 함락 장면으로 채웠습니다. 열왕기는 그 밤 여호와의 사자가 앗수르 진영을 쳤다고 증언합니다.',
+        concepts: [
+          '701년의 절대 연대: 아시리아 에포님(림무) 연대기와 763년 6월 15일 부르-사갈레 일식으로 고정된 산헤립 제3차 원정',
+          '고고학의 증언: 라기스 제3층 파괴층과 아시리아 공성 경사로, 유다 전역의 라멜렉("왕에게 속한") 인장 항아리, 넓은 성벽과 실로암 터널',
+          '아시리아 원전: 라삼 원통(700 BCE)·테일러 프리즘의 "새장에 갇힌 새", 46개 성읍 정복, 은 800달란트와 금 30달란트의 조공',
+          '열왕기의 두 단락: 조공 납부의 연대기적 요약(왕하 18:13–16)과 랍사게의 연설·이사야의 예언·구원의 서사(18:17–19:37)',
+          '히스기야 제14년 문제: 사마리아 함락(722)이 히스기야 제6년이라는 왕하 18:9–10과의 13–14년 시차, 공동 통치설과 단독 즉위설'
+        ],
+        works: '왕하 18:13–20:21, 사 22:8–11·36–39장, 대하 32:1–33, 미 1:8–16, 산헤립의 라삼 원통(700 BCE, 대영박물관), 테일러 프리즘(대영박물관)·시카고 프리즘(오리엔탈 연구소)·예루살렘 프리즘(이스라엘 박물관), 니느웨 남서궁전 라기스 부조(대영박물관), 실로암 비문, 라멜렉 인장 항아리, 헤로도토스 《역사》 2.141, Grayson & Novotny 《The Royal Inscriptions of Sennacherib》(RINAP 3/1, 2012), Mordechai Cogan 《The Raging Torrent》(2015), David Ussishkin 《The Conquest of Lachish by Sennacherib》(1982), William Gallagher 《Sennacherib\'s Campaign to Judah》(1999), Lester Grabbe 편 《Like a Bird in a Cage》(2003)',
+        debate: '히스기야의 즉위를 716/715 BCE 단독 즉위로 보는 틸레식 계산 vs 729/728 BCE 공동 통치를 포함하는 키친·맥폴의 해법 vs 본문 편집과 수치 재구성으로 보는 나다브 나아만·타드모르·그래비, 디르하가가 690년에 즉위했다는 점을 근거로 688년경 2차 원정을 상정한 올브라이트·브라이트·셰아 vs 701년 당시 디르하가는 왕자로서 군대를 이끌었다는 주류의 반박(키친·갤러거), 은 300달란트와 800달란트의 차이, 예루살렘이 함락되지 않은 원인(역병·이집트군·조공 협상)과 헤로도토스의 쥐 이야기.',
+        connections: ['ANCIENT-TEXT-004', 'ARCHAEOLOGY-007', 'ATLAS-CITY-007', 'CHRONOLOGY-001'],
+        questions: [
+          '랍사게는 "네가 무엇을 의뢰하느냐"고 조롱했다(왕하 18:19). 압도적인 힘 앞에서 나의 믿음을 흔드는 목소리는 무엇이며, 나는 무엇을 의뢰하고 있는가?',
+          '히스기야는 산헤립의 편지를 받고 그것을 여호와 앞에 펴 놓고 기도했다(왕하 19:14). 내 마음을 짓누르는 \'편지\'를 나는 어디에 펼쳐 놓고 있는가?',
+          '산헤립은 라기스 함락은 궁전 벽 가득 새겼지만 예루살렘 함락은 끝내 기록하지 못했다. 세상의 기록이 침묵하는 자리에서 하나님이 지키신 일들을 나는 기억하고 있는가?'
+        ]
+      },
+      {
+        id: 'CHRONOLOGY-013',
+        category: '성경 연구',
+        title: '메르넵타 석비와 후기 청동기 붕괴',
+        subtitle: '"이스라엘은 황폐하였다" — 1208년의 첫 이름과 1177년의 대격변, 그 폐허 위에 세워진 산지 마을들',
+        period: '메르넵타 석비 c. 1208 BCE · 후기 청동기 붕괴 c. 1200–1150 BCE · 중앙 산지 철기 I기 촌락 c. 1200–1000 BCE',
+        summary: '메르넵타 제5년 여름에 새겨진 승전비의 마지막 세 줄에서 \'이스라엘\'이라는 이름이 성경 밖 기록에 처음 등장한다. 도시가 아니라 사람들을 나타내는 한정 부호, 카르나크 벽 부조의 재분석, 게셀의 메르넵타 카르투슈. 그로부터 한 세대 뒤 우가리트가 불타고 히타이트 제국이 무너졌으며, 람세스 3세는 해양 민족과 싸웠다. 블레셋의 해안 정착과 가나안 중앙 산지에 열 배로 늘어난 소박한 촌락들, 그리고 사사 시대의 배경.',
+        keywords: ['메르넵타 석비', '후기 청동기 붕괴', '해양 민족(블레셋)', '메디네트 하부', '철기 I기 산지 촌락'],
+        quote: {
+          text: '그 때에 이스라엘에 왕이 없으므로 사람이 각기 자기의 소견에 옳은 대로 행하였더라.',
+          author: '사사기 21장 25절'
+        },
+        travel: '1896년 이집트 테베, 플린더스 페트리는 메르넵타 장제전 터에서 높이 3미터가 넘는 검은 화강암 석비를 발견했습니다. 대부분은 리비아의 침공을 물리친 승리의 노래였지만, 끝의 세 줄에 가나안의 이름들이 나옵니다. 아스글론, 게셀, 야노암, 그리고 "이스라엘은 황폐하였고 그 씨가 없다." 다른 이름에는 도시를 뜻하는 표시가 붙었지만, 이스라엘에는 사람들의 무리를 뜻하는 표시가 붙어 있었습니다. 성벽을 가진 나라가 아니라 한 백성으로 처음 이름을 드러낸 순간입니다. 그리고 불과 한 세대 뒤, 동지중해의 오래된 질서가 한꺼번에 무너졌습니다. 우가리트의 왕궁 가마에는 구원을 청하는 마지막 편지가 구워지지 못한 채 남았고, 히타이트의 수도는 버려졌습니다. 그 혼란 속에서 가나안 중앙 산지에는 작은 마을들이 하나둘 생겨나기 시작했습니다.',
+        concepts: [
+          '메르넵타 석비의 연대: "제5년 여름 제3월 제3일"의 기년과 람세스 2세 1279년 즉위·1213년 사망으로 산출한 c. 1208 BCE',
+          '한정 부호의 증언: 아스글론·게셀·야노암에는 도시국가 표시, 이스라엘에는 사람·집단 표시 — 정착 중인 민족 집단으로서의 이스라엘',
+          '메르넵타의 가나안 원정: 카르나크 벽 부조 재분석(프랭크 유르코, 1986), 게셀의 메르넵타 카르투슈와 아마다 비문의 "게셀을 정복한 자"',
+          '후기 청동기 붕괴(c. 1200–1150): 우가리트 함락, 하투사의 쇠퇴, 람세스 3세 제8년(c. 1177) 메디네트 하부의 해양 민족 전투',
+          '새 시대의 지도: 블레셋의 해안 평야 정착, 이집트 수비대의 철수(c. 1130), 중앙 산지 철기 I기 촌락의 급증과 사사 시대'
+        ],
+        works: '출 1–15장, 수 10–12장, 삿 1–5장·21:25, 삼상 4–6장·13:19–22, 메르넵타 석비(카이로 박물관 CG 34025), 카르나크 신전 벽 부조, 메디네트 하부 람세스 3세 신전 비문, 우가리트 최후의 서한들, 아마다 비문, 베를린 받침대 부조(ÄM 21687), Miriam Lichtheim 《Ancient Egyptian Literature 2》(1976), Kenneth Kitchen 《Ramesside Inscriptions》 4권, ANET, Eric Cline 《1177 B.C.: The Year Civilization Collapsed》(rev. 2021), Bronk Ramsey et al. (2010, Science), William Dever 《Who Were the Early Israelites and Where Did They Come From?》(2003), Israel Finkelstein 《The Archaeology of the Israelite Settlement》(1988)',
+        debate: '석비의 \'이스라엘\'이 실재한 민족 집단을 가리킨다는 폭넓은 합의 속에서, 1208년의 이스라엘을 13세기 출애굽 직후의 정착 집단으로 보는 후기 연대설 vs 이미 사사 시대 중반에 들어선 지파 연합으로 보는 초기 연대설 vs 가나안 내부에서 형성된 집단으로 보는 토착 기원·점진 정착 모델(데버·핑켈스타인), "그 씨가 없다"를 자손의 전멸로 읽는 전통 해석 vs 곡식 종자의 파괴로 읽는 하셀(1994), 메르넵타의 실제 가나안 원정 여부(레드퍼드의 회의론), 베를린 받침대의 더 이른 \'이스라엘\' 판독(판 데어 펜 외, 2010)을 둘러싼 논쟁, 붕괴의 원인(가뭄·지진·체제 붕괴의 연쇄).',
+        connections: ['ANCIENT-TEXT-001', 'CHRONOLOGY-002', 'ATLAS-CITY-011'],
+        questions: [
+          '이스라엘은 성벽 도시가 아니라 \'사람들\'이라는 표시로 역사에 처음 이름을 남겼다. 나의 신앙 공동체는 건물과 제도보다 사람들의 연합으로 기억되고 있는가?',
+          '거대한 제국들이 한 세대 만에 무너진 폐허 위에서 하나님은 산지의 작은 마을들을 통해 새 일을 시작하셨다. 내 삶의 무너진 자리에서 하나님이 시작하시는 작은 일은 무엇인가?',
+          '사사기는 "각기 자기의 소견에 옳은 대로" 행하던 시대로 끝난다. 혼란한 시대에 나는 무엇을 옳고 그름의 기준으로 삼고 있는가?'
+        ]
+      },
+      {
+        id: 'DAILY-LIFE-010',
+        category: '성경 연구',
+        title: '성경 시대의 정결과 부정 관습',
+        subtitle: '부정은 죄가 아니다 — 레위기의 정결법에서 1세기의 미크베와 돌항아리까지',
+        period: '철기 시대 II기·페르시아 시대 (기원전 10–5세기) · 제2성전기 후기와 초기 로마 시대 (기원전 2세기 말–기원후 70)',
+        summary: '타호르(정결)와 타메(부정)는 위생이나 도덕적 선악이 아니라 성소에 나아갈 수 있는 상태를 가리키는 제의적 범주였다. 출산과 장례와 부부 생활처럼 누구나 겪는 삶의 일이 부정의 원인이었고, 씻고 저녁까지 기다리면 회복되었다. 제의적 부정과 도덕적 부정의 구분, 붉은 암송아지 재의 물, 1세기 계단식 침수조 미크베와 부정을 받지 않는 석회암 돌그릇, 가나의 돌항아리와 손 씻기 논쟁, 예수께서 만지신 나병환자와 혈루증 여인.',
+        keywords: ['정결과 부정(타호르·타메)', '미크베', '석회암 돌그릇', '붉은 암송아지', '제의적 부정과 도덕적 부정'],
+        quote: {
+          text: '거기에 유대인의 정결 예식을 따라 두세 통 드는 돌항아리 여섯이 놓였는지라.',
+          author: '요한복음 2장 6절'
+        },
+        travel: '1세기 갈릴리 가나의 혼인 잔치 마당 한쪽에는 사람 허리 높이의 하얀 석회암 항아리 여섯 개가 놓여 있었습니다. 왜 하필 돌항아리였을까요? 레위기는 부정한 것이 흙으로 구운 그릇 안에 떨어지면 그 그릇을 깨뜨리라고 합니다. 그런데 돌은 부정을 받지 않는 재질로 여겨졌기 때문에, 정결 예식에 쓸 물을 담기에 가장 알맞았습니다. 같은 시대 예루살렘 성전으로 오르는 남쪽 계단 아래에는 바위를 파고 회반죽을 바른 계단식 물웅덩이, 미크베가 줄지어 있었습니다. 순례자들은 한쪽 계단으로 내려가 온몸을 물에 담근 뒤 다른 쪽 계단으로 올라 성전으로 향했습니다. 여기서 기억할 것은, 부정이 곧 죄가 아니었다는 사실입니다. 아기를 낳은 어머니도, 부모를 장사 지낸 아들도 잠시 부정해졌습니다. 정결법은 사람을 정죄하는 법이 아니라, 거룩하신 하나님 앞에 나아가는 길을 알려 주는 법이었습니다.',
+        concepts: [
+          '타호르와 타메: 위생이나 도덕이 아니라 성소와 제의에 나아갈 수 있는가를 가르는 제의적 상태의 범주',
+          '제의적 부정과 도덕적 부정: 출산·부부 관계·시체 접촉 같은 피할 수 없는 부정과, 우상숭배·살인·성적 범죄로 땅을 더럽히는 부정의 구분',
+          '부정의 등급과 회복: 씻고 저녁까지 기다리는 일일 부정, 7일 부정과 출산(레 12장), 붉은 암송아지 재의 물로 씻는 시체 부정(민 19장)',
+          '미크베(계단식 침수조): 암반을 파고 회반죽을 바른 침수조, 내려가고 올라가는 계단을 나눈 칸막이, 빗물과 샘물 같은 자연수',
+          '석회암 돌그릇: 토기와 달리 부정을 받지 않는다고 여겨진 재질, 가나의 돌항아리와 1세기 유대·갈릴리 가정의 식탁'
+        ],
+        works: '레 11–15장·18:24–30, 민 19장, 막 1:40–45·5:25–34·7:1–5, 눅 2:22–24·10:31–32, 요 2:6, 행 21:23–26, 사해 사본(1QS 《공동체 규율》, 11QT 《성전 두루마리》, 4QMMT), 아리스테아스 서한 305–306, 필론 《특수법》, 요세푸스 《유대 고대사》 3.261–264·《유대 전쟁사》 2.129–138, 미쉬나 〈토호로트〉(켈림·미크바오트·야다임·파라·니다), 예루살렘 남쪽 계단과 상부 도시의 미크베, 쿰란 유적의 수로와 침수조, 갈릴리 레이나·세포리스·막달라의 석회암 공방, Jacob Milgrom 《Leviticus 1–16》(1991), Jonathan Klawans 《Impurity and Sin in Ancient Judaism》(2000), E. P. Sanders 《Judaism: Practice and Belief》(1992), Yonatan Adler 《The Origins of Judaism》(2022)',
+        debate: '1세기 갈릴리 농민까지 미크베와 돌그릇을 일상적으로 썼다는 광범위 확산설(샌더스·데인스·아들러) vs 그것이 곧 모든 이의 바리새파식 식탁 정결 준수를 뜻하지는 않는다는 제한적·다양성 강조설(뉴스너·밀러), 계단식 미크베와 돌그릇이 기원전 2세기 말 하스몬 시대에야 등장한다는 아들러(2022)의 층위 재검토와 그 함의, 예수께서 정결법 자체를 폐하셨는가 아니면 그 안에서 부정의 근원을 마음으로 옮기셨는가(막 7:15)에 대한 해석의 차이.',
+        connections: ['DAILY-LIFE-004', 'DAILY-LIFE-003', 'ARCHAEOLOGY-003'],
+        questions: [
+          '아기를 낳은 어머니도 부모를 장사 지낸 아들도 잠시 부정해졌지만, 그것은 죄가 아니었다. 나는 연약함과 죄를 혼동하여 나 자신이나 다른 사람을 정죄하고 있지 않은가?',
+          '예수님은 부정하다고 여겨진 나병환자에게 손을 내밀어 만지셨다(막 1:41). 오늘 우리 공동체가 \'부정하다\'며 손대기를 꺼리는 사람은 누구인가?',
+          '"밖에서 사람에게로 들어가는 것은 능히 사람을 더럽게 할 수 없다"(막 7:15). 나는 겉의 정결을 지키는 데 마음을 쓰는 만큼 마음에서 나오는 것을 살피고 있는가?'
+        ]
+      },
+      {
+        id: 'PSYCHOLOGY-014',
+        category: '심리학',
+        title: '문화 간 심리학',
+        subtitle: '\'사람의 마음은 원래 이렇다\'는 말 앞에서 — WEIRD 표본을 넘어 마음과 문화의 대화로',
+        period: '1990년대–현재 · 마커스와 기타야마(1991), 니스벳(2003), 헨릭·하이네·노렌자얀(2010)',
+        summary: '심리학 교과서의 \'보편적 인간\'은 대부분 서구·고학력·산업화·부유·민주주의 사회의 대학생이었다. 헨릭·하이네·노렌자얀이 WEIRD 표본 편향을 짚은 뒤, 심리학은 자기를 이해하는 방식과 생각하는 방식이 문화에 따라 어떻게 달라지는지를 본격적으로 묻기 시작했다. 독립적 자기와 상호의존적 자기, 분석적 사고와 전체적 사고, 그리고 차이를 우열이 아닌 다양성으로 읽는 태도.',
+        keywords: ['WEIRD 표본', '독립적 자기해석', '상호의존적 자기해석', '분석적·전체적 사고', '문화 심리학'],
+        quote: {
+          text: 'WEIRD 사회의 사람들은 인류를 대표하는 표본이 아니라, 오히려 가장 특이한 집단 가운데 하나일 수 있다.',
+          author: '헨릭·하이네·노렌자얀, 〈세상에서 가장 WEIRD한 사람들?〉 (2010)의 요지'
+        },
+        travel: '수족관 그림을 보여 주고 무엇을 보았는지 물으면, 어떤 사람은 가장 크고 빠른 물고기부터 말하고 어떤 사람은 물빛과 수초와 바위부터 이야기합니다. 리처드 니스벳은 이런 차이를 \'분석적 사고\'와 \'전체적 사고\'라고 불렀습니다. 대상을 떼어 내 규칙으로 보는 눈과, 맥락과 관계의 흐름 속에서 함께 보는 눈입니다. 우리는 흔히 \'사람의 마음은 원래 이런 것\'이라고 말하지만, 그 기준이 특정 문화권의 경험에 기대고 있지는 않은지 돌아볼 필요가 있습니다. 2010년 헨릭과 동료들은 심리학 연구의 대부분이 서구의 대학생들에게서 얻은 자료였다는 사실을 지적하며, 그들이 오히려 인류 가운데 가장 독특한 집단일 수 있다고 경고했습니다. 문화 간 심리학은 내 마음의 \'기본값\'을 낯설게 바라보게 하는 거울입니다.',
+        concepts: [
+          'WEIRD 표본 성찰: 서구·고학력·산업화·부유·민주주의 사회의 자료를 인류 전체의 기본값으로 단정하지 않으려는 방법론적 반성',
+          '독립적 자기해석: 개인의 자율성과 고유한 내적 속성을 중심으로 자신을 이해하는 방식(마커스와 기타야마, 1991)',
+          '상호의존적 자기해석: 관계와 역할, 맥락 속의 조화를 중심으로 자신을 이해하는 방식',
+          '분석적 사고와 전체적 사고: 대상을 분리해 범주와 규칙으로 보는 경향과, 맥락과 관계의 흐름 속에서 함께 보는 경향(니스벳)',
+          '차이를 다양성으로: 문화적 차이를 우열이 아니라 인간 마음의 폭으로 이해하고, 한 사람 안의 두 경향이 함께 어우러짐을 보는 태도'
+        ],
+        works: 'Hazel Markus & Shinobu Kitayama, "Culture and the Self"(Psychological Review, 1991), Richard Nisbett 《생각의 지도》(2003), Joseph Henrich, Steven Heine & Ara Norenzayan, "The Weirdest People in the World?"(Behavioral and Brain Sciences, 2010), Joseph Henrich 《위어드》(2020), Geert Hofstede 《세계의 문화와 조직》, Harry Triandis 《Individualism and Collectivism》(1995), Steven Heine 《Cultural Psychology》',
+        debate: '문화적 차이가 깊고 안정적인 사고 양식의 차이인가 아니면 상황에 따라 쉽게 바뀌는 것인가(문화 프라이밍 연구), 동양·서양이나 개인주의·집단주의 같은 큰 이분법이 한 문화 안의 다양성과 세대 차이를 가리지 않는가, 국가 단위 비교의 고정관념 위험, WEIRD 비판 이후에도 여전히 편중된 표본과 재현성 문제, 보편적 인간 본성과 문화적 다양성 사이의 균형.',
+        connections: ['PSYCHOLOGY-013', 'IDEAS-013', 'PSYCHOLOGY-012'],
+        questions: [
+          '내가 당연한 \'상식\'이라고 여긴 생각 중, 내가 자란 문화와 환경의 영향을 받은 부분은 무엇일까?',
+          '스스로 서는 힘과 관계 속에서 연결되는 힘은 내 안에서 어떻게 어우러지고 있을까?',
+          '나와 다르게 생각하고 느끼는 사람을 만날 때, 나는 그 차이를 틀림으로 판단하는가, 내 시야를 넓혀 주는 거울로 받아들이는가?'
+        ]
       }
     ];
 
@@ -5907,7 +6056,8 @@
     function renderCategoryTabs() {
       const categories = Object.keys(CATEGORY_META);
       const container = document.getElementById('categoryTabs');
-      container.innerHTML = categories.map(cat => {
+      const allContainer = document.getElementById('allCategoryTab');
+      const tabHtml = cat => {
         const count = cat === '전체' ? STUDIES.length : STUDIES.filter(s => s.category === cat).length;
         const isActive = state.activeCategory === cat;
         const meta = CATEGORY_META[cat];
@@ -5916,14 +6066,17 @@
           : `background-color: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border-soft);`;
         return `
           <button type="button" data-category="${cat}"
-                  class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition hover:opacity-90"
+                  class="cat-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition hover:opacity-90"
                   style="${activeStyle}">
             ${cat} <span class="opacity-80 ml-0.5">${count}</span>
           </button>
         `;
-      }).join('');
+      };
+      // '전체'는 검색창 앞에, 나머지 분야는 아래 탭 줄에 렌더링
+      allContainer.innerHTML = tabHtml('전체');
+      container.innerHTML = categories.filter(cat => cat !== '전체').map(tabHtml).join('');
 
-      container.querySelectorAll('.cat-tab').forEach(btn => {
+      [allContainer, container].flatMap(el => [...el.querySelectorAll('.cat-tab')]).forEach(btn => {
         btn.addEventListener('click', () => {
           state.activeCategory = btn.dataset.category;
           renderCategoryTabs();
