@@ -187,8 +187,11 @@
   <header class="sticky top-0 z-30 backdrop-blur-md border-b transition-colors"
           style="background-color: color-mix(in srgb, var(--bg-page) 88%, transparent); border-color: var(--border-soft);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- 브랜드 로고 -->
-      <div class="flex items-center gap-3 min-w-0">
+      <!-- 브랜드 로고 (클릭 시 맨 위로) -->
+      <a href="#" id="brandHome" title="맨 위로" aria-label="맨 위로 이동"
+         onclick="event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' });"
+         class="flex items-center gap-3 min-w-0 cursor-pointer rounded-xl transition hover:opacity-85 focus:outline-none focus-visible:ring-2"
+         style="--tw-ring-color: var(--accent-burgundy);">
         <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm"
              style="background-color: var(--accent-burgundy); color: #FAF6F0;">
           <!-- 북카페 찻잔 & 책 아이콘 -->
@@ -204,7 +207,7 @@
             Jude Lee OS — 캡틴의 인문학 북카페
           </h1>
         </div>
-      </div>
+      </a>
 
       <!-- 우측 유틸리티 버튼 -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
